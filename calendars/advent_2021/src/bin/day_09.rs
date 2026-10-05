@@ -1,3 +1,4 @@
+use aoc_prelude::swiss_knife::matrix_traversal::neighbors::adjacent_neighbors;
 use macros::{AocInput, aoc, part, sample};
 
 #[derive(AocInput)]
@@ -31,20 +32,11 @@ fn part_one(
         'outer: for col in 0..ncols {
             let height = grid[row][col];
 
-            let deltas: Vec<(i64, i64)> = vec![
-                (row as i64 - 1, col as i64),
-                (row as i64 + 1, col as i64),
-                (row as i64, col as i64 - 1),
-                (row as i64, col as i64 + 1),
-            ];
+            let deltas = adjacent_neighbors(grid, (row, col));
 
-            for (new_row, new_col) in deltas {
-                if new_row < 0 || new_col < 0 {
-                    continue;
-                }
-
-                if let Some(r) = grid.get(new_row as usize)
-                    && let Some(&v) = r.get(new_col as usize)
+            for (new_row, new_col) in deltas.iter().step_by(2) {
+                if let Some(r) = grid.get(*new_row)
+                    && let Some(&v) = r.get(*new_col)
                     && height >= v
                 {
                     continue 'outer;

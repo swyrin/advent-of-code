@@ -1,141 +1,105 @@
-/// Return all adjacents of a position.
+/// Return all valid adjacents of a position on a grid, clock-wise from 1200.
 ///
-/// Direct adjacents only, unless `include_diagonals` is `true`.
+/// # Parameters
 ///
-/// Set `valid_only` to `true` if you don't to have `None` in either places,
-/// which signify an overflow.
-pub fn adjacent_neighbors(
-    r: usize,
-    c: usize,
-    include_diagonals: bool,
-    valid_only: bool,
-) -> Vec<(Option<usize>, Option<usize>)> {
-    let mut output = vec![
-        (Some(r), c.checked_sub(1)), // left
-        (r.checked_add(1), Some(c)), // bot
-        (Some(r), c.checked_add(1)), // right
-        (r.checked_sub(1), Some(c)), // top
+/// - `grid` is the reference grid to look onto.
+/// - `starting` is the `(y, x)` / `(row, col)` coordinate to get neighbors.
+///
+/// # Notes
+///
+/// You may want to use [`.iter().step_by(2)`] to get only direct ones.
+pub fn adjacent_neighbors<T>(grid: &[Vec<T>], starting: (usize, usize)) -> Vec<(usize, usize)> {
+    let (r, c) = starting;
+
+    let output = [
+        (r.checked_sub(1), Some(c)),          // upper
+        (r.checked_sub(1), c.checked_add(1)), // upper-right
+        (Some(r), c.checked_add(1)),          // right
+        (r.checked_add(1), c.checked_add(1)), // lower-right
+        (r.checked_add(1), Some(c)),          // lower
+        (r.checked_add(1), c.checked_sub(1)), // lower-left
+        (Some(r), c.checked_sub(1)),          // left
+        (r.checked_sub(1), c.checked_sub(1)), // upper-left
     ];
 
-    if include_diagonals {
-        output.push((r.checked_sub(1), c.checked_sub(1))); // top-left
-        output.push((r.checked_add(1), c.checked_sub(1))); // bot-left
-        output.push((r.checked_add(1), c.checked_add(1))); // bot-right
-        output.push((r.checked_sub(1), c.checked_add(1))); // top-right
-    }
+    let nrow = grid.len();
+    let ncol = grid[0].len();
 
-    if valid_only {
-        output.into_iter().filter(|(r, c)| r.is_some() && c.is_some()).collect()
-    } else {
-        output
-    }
+    output
+        .iter()
+        .filter(|(r, c)| r.is_some() && c.is_some())
+        .map(|(a, b)| {
+            // I would be disappointed at Rust
+            // if this shit even panics.
+            let a = a.unwrap();
+            let b = b.unwrap();
+
+            (a, b)
+        })
+        .filter(|(r, c)| {
+            let r_in_grid = *r < nrow;
+            let c_in_grid = *c < ncol;
+
+            r_in_grid && c_in_grid
+        })
+        .collect()
 }
 
 #[cfg(test)]
 mod test {
     use super::*;
 
+    fn create_reference_grid() -> Vec<Vec<i32>> {
+        vec![vec![0; 10]; 10]
+    }
+
     #[test]
-    fn direct_neighbors() {
-        assert_eq!(adjacent_neighbors(5, 5, false, false), vec![
-            (Some(5), Some(4)), // left
-            (Some(6), Some(5)), // bottom
-            (Some(5), Some(6)), // right
-            (Some(4), Some(5)), // top
+    fn middle_of_no_where() {
+        assert_eq!(adjacent_neighbors(&create_reference_grid(), (5, 5)), vec![
+            (4, 5), // top
+            (4, 6), // top-right
+            (5, 6), // right
+            (6, 6), // bottom-right
+            (6, 5), // bottom
+            (6, 4), // bottom-left
+            (5, 4), // left
+            (4, 4), // top-left
         ]);
     }
 
     #[test]
-    fn direct_and_diagonal_neighbors() {
-        assert_eq!(adjacent_neighbors(5, 5, true, false), vec![
-            (Some(5), Some(4)), // left
-            (Some(6), Some(5)), // bottom
-            (Some(5), Some(6)), // right
-            (Some(4), Some(5)), // top
-            (Some(4), Some(4)), // top-left
-            (Some(6), Some(4)), // bottom-left
-            (Some(6), Some(6)), // bottom-right
-            (Some(4), Some(6)), // top-right
+    fn top_left() {
+        assert_eq!(adjacent_neighbors(&create_reference_grid(), (0, 0)), vec![
+            (0, 1), // right
+            (1, 1), // bottom-right
+            (1, 0), // bottom
         ]);
     }
 
     #[test]
-    fn top_left_filters_invalid_neighbors() {
-        assert_eq!(adjacent_neighbors(0, 0, false, true), vec![
-            (Some(1), Some(0)), // bottom
-            (Some(0), Some(1)), // right
+    fn bottom_left() {
+        assert_eq!(adjacent_neighbors(&create_reference_grid(), (9, 0)), vec![
+            (8, 0), // top
+            (8, 1), // top-right
+            (9, 1), // right
         ]);
     }
 
     #[test]
-    fn top_left_filters_invalid_diagonal_neighbors() {
-        assert_eq!(adjacent_neighbors(0, 0, true, true), vec![
-            (Some(1), Some(0)), // bottom
-            (Some(0), Some(1)), // right
-            (Some(1), Some(1)), // bottom-right
+    fn top_right() {
+        assert_eq!(adjacent_neighbors(&create_reference_grid(), (0, 9)), vec![
+            (1, 9), // bottom
+            (1, 8), // bottom-left
+            (0, 8), // left
         ]);
     }
 
     #[test]
-    fn preserves_invalid_neighbors_when_valid_only_is_false() {
-        assert_eq!(adjacent_neighbors(0, 0, false, false), vec![
-            (Some(0), None),    // left
-            (Some(1), Some(0)), // bottom
-            (Some(0), Some(1)), // right
-            (None, Some(0)),    // top
-        ]);
-    }
-
-    #[test]
-    fn top_left_corner_with_diagonals() {
-        assert_eq!(adjacent_neighbors(0, 0, true, false), vec![
-            (Some(0), None),    // left
-            (Some(1), Some(0)), // bottom
-            (Some(0), Some(1)), // right
-            (None, Some(0)),    // top
-            (None, None),       // top-left
-            (Some(1), None),    // bottom-left
-            (Some(1), Some(1)), // bottom-right
-            (None, Some(1)),    // top-right
-        ]);
-    }
-
-    #[test]
-    fn handles_usize_max_boundary() {
-        let max = usize::MAX;
-
-        assert_eq!(adjacent_neighbors(max, max, false, false), vec![
-            (Some(max), Some(max - 1)), // left
-            (None, Some(max)),          // bottom overflow
-            (Some(max), None),          // right overflow
-            (Some(max - 1), Some(max)), // top
-        ]);
-    }
-
-    #[test]
-    fn handles_usize_max_boundary_with_diagonals() {
-        let max = usize::MAX;
-
-        assert_eq!(adjacent_neighbors(max, max, true, false), vec![
-            (Some(max), Some(max - 1)),
-            (None, Some(max)),
-            (Some(max), None),
-            (Some(max - 1), Some(max)),
-            (Some(max - 1), Some(max - 1)),
-            (None, Some(max - 1)),
-            (None, None),
-            (Some(max - 1), None),
-        ]);
-    }
-
-    #[test]
-    fn valid_only_removes_all_overflowing_neighbors_at_bottom_right() {
-        let max = usize::MAX;
-
-        assert_eq!(adjacent_neighbors(max, max, true, true), vec![
-            (Some(max), Some(max - 1)),
-            (Some(max - 1), Some(max)),
-            (Some(max - 1), Some(max - 1)),
+    fn bottom_right() {
+        assert_eq!(adjacent_neighbors(&create_reference_grid(), (9, 9)), vec![
+            (8, 9), // top
+            (9, 8), // left
+            (8, 8), // top-left
         ]);
     }
 }
