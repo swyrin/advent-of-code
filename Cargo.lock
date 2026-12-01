@@ -38,6 +38,11 @@ dependencies = [
 [[package]]
 name = "advent_2026"
 version = "0.1.0"
+dependencies = [
+ "aoc_prelude",
+ "macros",
+ "macros_impl",
+]
 
 [[package]]
 name = "advent_of_code"
