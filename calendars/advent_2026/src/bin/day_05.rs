@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 
 use aoc_prelude::itertools::{self, Itertools};
 use macros::{AocInput, aoc, part, sample};
@@ -100,6 +100,96 @@ fn part_one(
             }
         }
 
+        if !screen_value.is_empty() {
+            let contestant = screen_value.parse::<u32>().unwrap();
+
+            if contestant == 0 {
+                continue;
+            }
+
+            the_finals.insert(contestant);
+        }
+    }
+
+    the_finals.iter().sum::<u32>()
+}
+
+#[part]
+#[sample(input = "[9] [*9] [/2] [1->9] [oct] [bksp]", expected = "35332647")]
+fn part_two(
+    Input {
+        operations,
+    }: &Input,
+) -> impl std::fmt::Display {
+    let mut reachable_screens: HashSet<String> = HashSet::from([String::from("0")]);
+    let mut queue: VecDeque<String> = VecDeque::from([String::from("0")]);
+
+    // TL;DR BFS.
+    //
+    // I really think Eric loves BFS as a whole?
+    while let Some(screen_value) = queue.pop_front() {
+        for operation in operations.iter() {
+            let mut changed = screen_value.clone();
+
+            match operation {
+                Operation::Append(x) => {
+                    changed.push_str(format!("{x}").as_str());
+                },
+                Operation::Backspace => {
+                    let x = changed.pop();
+
+                    if x.is_none() {
+                        changed = String::from("0")
+                    }
+                },
+                Operation::MultiplyBy(x) => {
+                    if changed.is_empty() {
+                        changed = String::from("0");
+                    }
+
+                    let number = changed.parse::<u32>().unwrap();
+                    let postvalue = number * x;
+
+                    changed = format!("{postvalue}");
+                },
+                Operation::DivideBy(x) => {
+                    if changed.is_empty() {
+                        changed = String::from("0");
+                    }
+
+                    let number = changed.parse::<u32>().unwrap();
+                    let postvalue = number / x;
+
+                    changed = format!("{postvalue}");
+                },
+                Operation::ChangeAllDigitTo(from, to) => {
+                    let from_shadow = format!("{from}");
+                    let to_shadow = format!("{to}");
+
+                    changed = changed.replace(&from_shadow, &to_shadow);
+                },
+                Operation::ToOctal => {
+                    if changed.is_empty() {
+                        changed = String::from("0");
+                    }
+
+                    let number = changed.parse::<u32>().unwrap();
+                    let oct = format!("{:o}", number);
+
+                    changed = oct;
+                },
+            }
+
+            // "In this case, the fancy microwave's screen can only display at most four digits"
+            if changed.len() <= 4 && reachable_screens.insert(changed.clone()) {
+                queue.push_back(changed);
+            }
+        }
+    }
+
+    let mut the_finals: HashSet<u32> = HashSet::new();
+
+    for screen_value in reachable_screens {
         if !screen_value.is_empty() {
             let contestant = screen_value.parse::<u32>().unwrap();
 
