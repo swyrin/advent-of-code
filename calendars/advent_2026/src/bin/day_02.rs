@@ -1,4 +1,4 @@
-use aoc_prelude::counter::{Counter};
+use aoc_prelude::counter::Counter;
 use macros::{AocInput, aoc, part, sample};
 
 aoc!();
@@ -53,7 +53,9 @@ fn part_one(
         let current_position = order.iter().position(|c| *c == current).unwrap();
         let next_position = order.iter().position(|c| c == color).unwrap();
 
-        if let Some(diff) = next_position.checked_sub(current_position) && diff > 0 {
+        if let Some(diff) = next_position.checked_sub(current_position)
+            && diff > 0
+        {
             total_steps += diff;
         } else {
             let color_length = order.len();
@@ -90,7 +92,7 @@ fn part_two(
     // - red -> vio is 5
     // hence the erratic ordering.
     let counter = colors.iter().collect::<Counter<_>>();
-    let mut new_order: Vec<Color> = vec![]; 
+    let mut new_order: Vec<Color> = vec![];
 
     for _ in 0..counter[&Color::Red] {
         new_order.push(Color::Red);
@@ -115,7 +117,7 @@ fn part_two(
     for _ in 0..counter[&Color::Orange] {
         new_order.push(Color::Orange);
     }
-    // 
+    //
 
     let mut total_steps = 0usize;
     let mut current = Color::Red;
@@ -124,7 +126,9 @@ fn part_two(
         let current_position = order.iter().position(|c| *c == current).unwrap();
         let next_position = order.iter().position(|c| c == color).unwrap();
 
-        if let Some(diff) = next_position.checked_sub(current_position) && diff > 0 {
+        if let Some(diff) = next_position.checked_sub(current_position)
+            && diff > 0
+        {
             total_steps += diff;
         } else {
             let color_length = order.len();
