@@ -24,10 +24,7 @@ struct Input {
             "b" => Color::Blue,
             "v" => Color::Violet
         };
-        
-        line(color+)
-    
-    
+        line(color+)    
     )]
     pub(crate) colors: Vec<Color>,
 }
