@@ -1,0 +1,141 @@
+use aoc_prelude::counter::{Counter};
+use macros::{AocInput, aoc, part, sample};
+
+aoc!();
+
+#[derive(PartialEq, Eq, Clone, Copy, Hash)]
+pub(crate) enum Color {
+    Red,
+    Orange,
+    Yellow,
+    Green,
+    Blue,
+    Violet,
+}
+
+#[derive(AocInput)]
+struct Input {
+    #[parse(
+        rule color: Color = {
+            "r" => Color::Red,
+            "o" => Color::Orange,
+            "y" => Color::Yellow,
+            "g" => Color::Green,
+            "b" => Color::Blue,
+            "v" => Color::Violet
+        };
+        
+        line(color+)
+    
+    
+    )]
+    pub(crate) colors: Vec<Color>,
+}
+
+#[part]
+#[sample(input = "obbvb", expected = "16")]
+#[sample(input = "roygbv", expected = "11")]
+#[sample(input = "vbgyor", expected = "30")]
+#[sample(input = "vvvvvv", expected = "35")]
+fn part_one(
+    Input {
+        colors,
+    }: &Input,
+) -> impl std::fmt::Display {
+    let mut total_steps = 0usize;
+
+    let order =
+        [Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet];
+
+    let mut current = Color::Red;
+
+    for color in colors.iter() {
+        let current_position = order.iter().position(|c| *c == current).unwrap();
+        let next_position = order.iter().position(|c| c == color).unwrap();
+
+        if let Some(diff) = next_position.checked_sub(current_position) && diff > 0 {
+            total_steps += diff;
+        } else {
+            let color_length = order.len();
+            let this_iteration = color_length - current_position - 1;
+
+            total_steps += this_iteration + next_position + 1;
+        }
+
+        let cl_clone = *color;
+        current = cl_clone;
+    }
+
+    total_steps
+}
+
+#[part]
+#[sample(input = "rybryb", expected = "32")]
+#[sample(input = "vrvbvg", expected = "33")]
+#[sample(input = "groovyyoyo", expected = "55")]
+#[sample(input = "roygbvroygbvroygbv", expected = "103")]
+fn part_two(
+    Input {
+        colors,
+    }: &Input,
+) -> impl std::fmt::Display {
+    let order =
+        [Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet];
+
+    // re-order:
+    //
+    // so basically: red first, then furthest colors gradually to the first
+    // since the opcode is for the _next_ occurence of color.
+    // - red -> red is 6 - a new cycle on the [`order`] array.
+    // - red -> vio is 5
+    // hence the erratic ordering.
+    let counter = colors.iter().collect::<Counter<_>>();
+    let mut new_order: Vec<Color> = vec![]; 
+
+    for _ in 0..counter[&Color::Red] {
+        new_order.push(Color::Red);
+    }
+
+    for _ in 0..counter[&Color::Violet] {
+        new_order.push(Color::Violet);
+    }
+
+    for _ in 0..counter[&Color::Blue] {
+        new_order.push(Color::Blue);
+    }
+
+    for _ in 0..counter[&Color::Green] {
+        new_order.push(Color::Green);
+    }
+
+    for _ in 0..counter[&Color::Yellow] {
+        new_order.push(Color::Yellow);
+    }
+
+    for _ in 0..counter[&Color::Orange] {
+        new_order.push(Color::Orange);
+    }
+    // 
+
+    let mut total_steps = 0usize;
+    let mut current = Color::Red;
+
+    for color in new_order.iter() {
+        let current_position = order.iter().position(|c| *c == current).unwrap();
+        let next_position = order.iter().position(|c| c == color).unwrap();
+
+        if let Some(diff) = next_position.checked_sub(current_position) && diff > 0 {
+            total_steps += diff;
+        } else {
+            let color_length = order.len();
+            let this_iteration = color_length - current_position - 1;
+
+            total_steps += this_iteration + next_position + 1;
+        }
+
+        let cl_clone = *color;
+        current = cl_clone;
+    }
+
+    total_steps
+}
