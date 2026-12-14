@@ -33,7 +33,7 @@ aoc!();
 fn part_one(
     Input {
         reports,
-    }: &Input,
+    }: Input,
 ) {
     reports.iter().filter(|report| is_safe(report)).count()
 }
@@ -51,7 +51,7 @@ fn part_one(
 fn part_two(
     Input {
         reports,
-    }: &Input,
+    }: Input,
 ) {
     reports
         .iter()

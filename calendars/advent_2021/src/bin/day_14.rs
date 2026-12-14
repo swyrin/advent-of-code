@@ -40,7 +40,7 @@ fn part_one(
     Input {
         seed_string,
         replacements,
-    }: &Input,
+    }: Input,
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
@@ -152,7 +152,7 @@ fn part_two(
     Input {
         seed_string,
         replacements,
-    }: &Input,
+    }: Input,
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();

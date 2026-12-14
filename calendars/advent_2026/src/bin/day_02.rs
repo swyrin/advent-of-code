@@ -37,7 +37,7 @@ struct Input {
 fn part_one(
     Input {
         colors,
-    }: &Input,
+    }: Input,
 ) {
     let mut total_steps = 0usize;
 
@@ -76,7 +76,7 @@ fn part_one(
 fn part_two(
     Input {
         colors,
-    }: &Input,
+    }: Input,
 ) {
     let order =
         [Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet];

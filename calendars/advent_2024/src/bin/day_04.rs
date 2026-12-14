@@ -54,11 +54,11 @@ MAMMMXMMMM
 MXMXAXMASX",
     expected = "18"
 )]
-fn part_one(
-    input @ Input {
+fn part_one(input: Input) {
+    let Input {
         grid,
-    }: &Input,
-) {
+    } = &input;
+
     const DIRECTIONS: [(isize, isize); 8] =
         [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)];
     const WORD: &[u8] = b"XMAS";
@@ -97,11 +97,11 @@ MAMMMXMMMM
 MXMXAXMASX",
     expected = "9"
 )]
-fn part_two(
-    input @ Input {
+fn part_two(input: Input) {
+    let Input {
         grid,
-    }: &Input,
-) {
+    } = &input;
+
     input
         .cells()
         .filter(|&(row, column)| {

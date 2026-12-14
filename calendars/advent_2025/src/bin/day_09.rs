@@ -24,7 +24,7 @@ aoc!();
 fn part_one(
     Input {
         points,
-    }: &Input,
+    }: Input,
 ) {
     points
         .iter()
@@ -54,7 +54,7 @@ fn part_one(
 fn part_two(
     Input {
         points,
-    }: &Input,
+    }: Input,
 ) {
     let points: Vec<Point> =
         points.iter().map(|&(x, y)| point! { x: x as f64, y: y as f64 }).collect();

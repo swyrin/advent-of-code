@@ -35,13 +35,13 @@ forward 2",
 fn part_one(
     Input {
         instructions,
-    }: &Input,
+    }: Input,
 ) {
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
 
     for inst in instructions {
-        match *inst {
+        match inst {
             Up(x) => depth_changes.push(-(x as i32)),
             Down(x) => depth_changes.push(x as i32),
             Forward(x) => horizontal_changes.push(x as i32),
@@ -67,14 +67,14 @@ forward 2",
 fn part_two(
     Input {
         instructions,
-    }: &Input,
+    }: Input,
 ) {
     let mut aim = 0;
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
 
     for inst in instructions {
-        match *inst {
+        match inst {
             Up(x) => aim -= x as i32,
             Down(x) => aim += x as i32,
             Forward(x) => {

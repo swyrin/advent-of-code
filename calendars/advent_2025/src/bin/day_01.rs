@@ -27,12 +27,12 @@ L82",
 fn part_one(
     Input {
         moves,
-    }: &Input,
+    }: Input,
 ) {
     let mut pos = 50;
     let mut count = 0;
 
-    for &(direction, amount) in moves {
+    for (direction, amount) in moves {
         match direction {
             'L' => {
                 pos = (pos - amount) % 100;
@@ -70,12 +70,12 @@ L82",
 fn part_two(
     Input {
         moves,
-    }: &Input,
+    }: Input,
 ) {
     let mut pos: i64 = 50;
     let mut count: i64 = 0;
 
-    for &(direction, amount) in moves {
+    for (direction, amount) in moves {
         let amount = amount as i64;
         count += amount / 100;
         let amount = amount % 100;

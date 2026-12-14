@@ -32,7 +32,7 @@ aoc!();
 fn part_one(
     Input {
         content,
-    }: &Input,
+    }: Input,
 ) {
     let mut required_columns = HashSet::new();
     let lines = content.lines();
@@ -94,7 +94,7 @@ fn part_one(
 fn part_two(
     Input {
         content,
-    }: &Input,
+    }: Input,
 ) {
     // how many rays reach x
     let mut rays: HashMap<usize, u128> = HashMap::new();

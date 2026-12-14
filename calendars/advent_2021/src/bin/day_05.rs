@@ -68,7 +68,7 @@ aoc!();
 fn part_one(
     Input {
         segments,
-    }: &Input,
+    }: Input,
 ) {
     let mut points: Vec<Point> = vec![];
 
@@ -100,7 +100,7 @@ fn part_one(
 fn part_two(
     Input {
         segments,
-    }: &Input,
+    }: Input,
 ) {
     let mut points: Vec<Point> = vec![];
 

@@ -76,9 +76,9 @@ Prize: X=18641, Y=10279",
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
-    total_cost(input, 0, Some(100))
+    total_cost(&input, 0, Some(100))
 }
 
 #[part]
@@ -103,7 +103,7 @@ Prize: X=18641, Y=10279",
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
-    total_cost(input, 10_000_000_000_000, None)
+    total_cost(&input, 10_000_000_000_000, None)
 }

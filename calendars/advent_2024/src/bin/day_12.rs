@@ -130,7 +130,7 @@ MMMISSJEEE",
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     input.regions().into_iter().map(|region| region.len() * perimeter(&region)).sum::<usize>()
 }
@@ -152,7 +152,7 @@ MMMISSJEEE",
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     input.regions().into_iter().map(|region| region.len() * side_count(&region)).sum::<usize>()
 }

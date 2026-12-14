@@ -119,7 +119,7 @@ aoc!();
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     let graph = input.graph();
     let mut total = 0;
@@ -155,7 +155,7 @@ fn part_one(
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     let graph = input.graph();
     let mut memo = HashMap::new();

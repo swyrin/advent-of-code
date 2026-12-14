@@ -54,7 +54,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
 fn part_one(
     Input {
         patterns,
-    }: &Input,
+    }: Input,
 ) {
     patterns
         .iter()
@@ -99,7 +99,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
 fn part_two(
     Input {
         patterns,
-    }: &Input,
+    }: Input,
 ) {
     let mut total = 0usize;
 

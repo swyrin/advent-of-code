@@ -13,7 +13,7 @@ pub fn aoc(input: TokenStream) -> TokenStream {
 
 /// Registers a solution function and generates its sample tests.
 ///
-/// A part must accept one shared reference and return a value that implements `Display`.
+/// A part must take its input by value and return a value that implements `Display`.
 /// Without a return type, `-> impl Display` is filled in.
 #[proc_macro_attribute]
 pub fn part(attribute: TokenStream, item: TokenStream) -> TokenStream {

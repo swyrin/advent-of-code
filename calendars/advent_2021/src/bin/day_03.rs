@@ -29,7 +29,7 @@ aoc!();
 fn part_one(
     Input {
         metrics,
-    }: &Input,
+    }: Input,
 ) {
     let transposed = transpose2(metrics.clone());
 
@@ -76,7 +76,7 @@ fn part_one(
 fn part_two(
     Input {
         metrics,
-    }: &Input,
+    }: Input,
 ) {
     let transposed = transpose2(metrics.clone());
 

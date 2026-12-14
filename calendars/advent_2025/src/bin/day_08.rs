@@ -65,9 +65,9 @@ aoc!();
 fn part_one(
     Input {
         points,
-    }: &Input,
+    }: Input,
 ) {
-    let edges = sorted_edges(points);
+    let edges = sorted_edges(&points);
     let connection_count = if points.len() == 20 { 10 } else { 1000 };
     let mut components = UnionFind::new(points.len());
 
@@ -110,9 +110,9 @@ fn part_one(
 fn part_two(
     Input {
         points,
-    }: &Input,
+    }: Input,
 ) {
-    let edges = sorted_edges(points);
+    let edges = sorted_edges(&points);
     let mut components = UnionFind::new(points.len());
     let mut component_count = points.len();
 

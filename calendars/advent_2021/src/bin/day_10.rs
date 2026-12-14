@@ -37,7 +37,7 @@ aoc!();
 fn part_one(
     Input {
         patterns,
-    }: &Input,
+    }: Input,
 ) {
     let mut total = 0;
 
@@ -52,22 +52,22 @@ fn part_one(
         let mut invalid: Option<char> = None;
 
         for ch in pattern {
-            if let Some(matched_opening) = bracket_map.get(ch) {
+            if let Some(matched_opening) = bracket_map.get(&ch) {
                 if stack_at_home.is_empty() {
-                    invalid = Some(*ch);
+                    invalid = Some(ch);
                     break;
                 }
 
                 let top = stack_at_home.last().unwrap();
 
                 if top != matched_opening {
-                    invalid = Some(*ch);
+                    invalid = Some(ch);
                     break;
                 } else {
                     stack_at_home.pop().unwrap();
                 }
             } else {
-                stack_at_home.push(*ch);
+                stack_at_home.push(ch);
             }
         }
 
@@ -98,7 +98,7 @@ fn part_one(
 fn part_two(
     Input {
         patterns,
-    }: &Input,
+    }: Input,
 ) {
     let mut scores = vec![];
 
@@ -117,7 +117,7 @@ fn part_two(
         let mut stack_at_home: Vec<char> = vec![];
 
         for ch in pattern {
-            if let Some(matched_opening) = open_bracket_map.get(ch) {
+            if let Some(matched_opening) = open_bracket_map.get(&ch) {
                 // no left-over opens
                 if stack_at_home.is_empty() {
                     // println!("Choked in middle\n");
@@ -134,7 +134,7 @@ fn part_two(
 
                 stack_at_home.pop().unwrap();
             } else {
-                stack_at_home.push(*ch);
+                stack_at_home.push(ch);
             }
         }
 

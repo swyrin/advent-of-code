@@ -38,7 +38,7 @@ iii: out",
 fn part_one(
     Input {
         entries,
-    }: &Input,
+    }: Input,
 ) {
     let mut graph = DiGraph::<String, ()>::new();
     let mut node_indices: HashMap<String, NodeIndex> = HashMap::new();
@@ -82,7 +82,7 @@ hhh: out",
 fn part_two(
     Input {
         entries,
-    }: &Input,
+    }: Input,
 ) {
     let connections: HashMap<_, _> =
         entries.iter().map(|entry| (entry.from.clone(), entry.neighbors.clone())).collect();

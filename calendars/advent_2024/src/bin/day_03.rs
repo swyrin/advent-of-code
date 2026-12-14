@@ -80,9 +80,9 @@ aoc!();
 fn part_one(
     Input {
         memory,
-    }: &Input,
+    }: Input,
 ) {
-    sum_multiplications(memory, false)
+    sum_multiplications(&memory, false)
 }
 
 #[part]
@@ -93,7 +93,7 @@ fn part_one(
 fn part_two(
     Input {
         memory,
-    }: &Input,
+    }: Input,
 ) {
-    sum_multiplications(memory, true)
+    sum_multiplications(&memory, true)
 }

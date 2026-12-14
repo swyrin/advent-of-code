@@ -38,7 +38,7 @@ aoc!();
 fn part_one(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
     let numbers = numbers.clone();
 
@@ -79,7 +79,7 @@ fn part_one(
 fn part_two(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
     let numbers = numbers.clone();
 

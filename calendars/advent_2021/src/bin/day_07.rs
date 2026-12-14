@@ -13,7 +13,7 @@ aoc!();
 fn part_one(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
     let mut sorted = numbers.clone();
     sorted.sort();
@@ -35,6 +35,6 @@ fn part_one(
 //     input = "16,1,2,0,4,2,7,1,2,14",
 //     expected = "168"
 // )]
-// fn part_two(Input { .. }: &Input) {
+// fn part_two(Input { .. }: Input) {
 //     420
 // }

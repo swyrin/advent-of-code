@@ -86,7 +86,7 @@ aoc!();
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     input.walk(None).1.len()
 }
@@ -108,7 +108,7 @@ fn part_one(
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     input
         .walk(None)

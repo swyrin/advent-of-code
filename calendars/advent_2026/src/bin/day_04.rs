@@ -43,7 +43,7 @@ o??v???y
 fn part_one(
     Input {
         sequences,
-    }: &Input,
+    }: Input,
 ) {
     let mut count = 0;
 
@@ -108,7 +108,7 @@ b?g??
 fn part_two(
     Input {
         sequences,
-    }: &Input,
+    }: Input,
 ) {
     let mut count = 0;
 

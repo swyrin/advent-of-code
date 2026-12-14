@@ -77,7 +77,7 @@ aoc!();
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
@@ -112,7 +112,7 @@ fn part_one(
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();

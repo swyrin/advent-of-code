@@ -15,11 +15,11 @@ aoc!();
 fn part_one(
     Input {
         ranges,
-    }: &Input,
+    }: Input,
 ) {
     let mut result = 0;
 
-    for &(head, tail) in ranges {
+    for (head, tail) in ranges {
         for i in head..=tail {
             let x = i.to_string();
             let l = x.len();
@@ -48,11 +48,11 @@ fn part_one(
 fn part_two(
     Input {
         ranges,
-    }: &Input,
+    }: Input,
 ) {
     let mut result = 0;
 
-    for &(head, tail) in ranges {
+    for (head, tail) in ranges {
         for i in head..=tail {
             let x = i.to_string();
             let l = x.len();

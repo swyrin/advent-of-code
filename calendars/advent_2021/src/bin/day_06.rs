@@ -62,9 +62,9 @@ aoc!();
 fn part_one(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
-    simulate(numbers, 80)
+    simulate(&numbers, 80)
 }
 
 #[part]
@@ -72,7 +72,7 @@ fn part_one(
 fn part_two(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
-    simulate(numbers, 256)
+    simulate(&numbers, 256)
 }

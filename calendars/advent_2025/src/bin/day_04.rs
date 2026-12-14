@@ -85,9 +85,9 @@ aoc!();
 fn part_one(
     Input {
         grid,
-    }: &Input,
+    }: Input,
 ) {
-    removable_rolls(grid).len()
+    removable_rolls(&grid).len()
 }
 
 #[part]
@@ -107,7 +107,7 @@ fn part_one(
 fn part_two(
     Input {
         grid,
-    }: &Input,
+    }: Input,
 ) {
     let mut grid = grid.clone();
     let mut destroy_count = 0;

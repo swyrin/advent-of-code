@@ -82,9 +82,9 @@ aoc!();
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
-    calibration_result(input, false)
+    calibration_result(&input, false)
 }
 
 #[part]
@@ -103,7 +103,7 @@ fn part_one(
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
-    calibration_result(input, true)
+    calibration_result(&input, true)
 }

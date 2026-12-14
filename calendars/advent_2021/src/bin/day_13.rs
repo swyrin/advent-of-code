@@ -70,7 +70,7 @@ fn part_one(
     Input {
         dots,
         folds,
-    }: &Input,
+    }: Input,
 ) {
     let mut dots = dots.clone();
 
@@ -158,7 +158,7 @@ fn full_sample_test(
     Input {
         dots,
         folds,
-    }: &Input,
+    }: Input,
 ) {
     let mut dots = dots.clone();
 
@@ -221,7 +221,7 @@ fn part_two(
     Input {
         dots,
         folds,
-    }: &Input,
+    }: Input,
 ) {
     let mut dots = dots.clone();
 

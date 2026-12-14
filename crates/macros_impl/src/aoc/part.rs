@@ -52,29 +52,22 @@ fn input_type(function: &ItemFn) -> syn::Result<Type> {
         return Err(Error::new_spanned(&signature.output, "#[part] functions must return Display"));
     }
 
-    let Some(syn::FnArg::Typed(argument)) = signature.inputs.first() else {
+    let (Some(syn::FnArg::Typed(argument)), 1) = (signature.inputs.first(), signature.inputs.len())
+    else {
         return Err(Error::new_spanned(
             &signature.inputs,
-            "#[part] functions must accept exactly one shared reference",
+            "#[part] functions must accept exactly one owned input",
         ));
     };
 
-    if signature.inputs.len() != 1 {
+    if matches!(argument.ty.as_ref(), Type::Reference(_)) {
         return Err(Error::new_spanned(
-            &signature.inputs,
-            "#[part] functions must accept exactly one shared reference",
+            &argument.ty,
+            "#[part] input must be owned, not a reference",
         ));
     }
 
-    let Type::Reference(reference) = argument.ty.as_ref() else {
-        return Err(Error::new_spanned(&argument.ty, "#[part] input must be a shared reference"));
-    };
-
-    if reference.mutability.is_some() {
-        return Err(Error::new_spanned(&argument.ty, "#[part] input must be a shared reference"));
-    }
-
-    Ok(*reference.elem.clone())
+    Ok(*argument.ty.clone())
 }
 
 /// Blanket the return type: a part without one returns `impl Display`.
@@ -104,7 +97,7 @@ fn generate(function: ItemFn, input_type: Type, samples: Vec<Sample>) -> TokenSt
                         .parse()
                         .unwrap_or_else(|_| panic!("Failed to parse sample input"));
 
-                    let actual = #function_name(&input);
+                    let actual = #function_name(input);
 
                     assert_eq!(
                         actual.to_string(),
@@ -148,7 +141,7 @@ fn generate(function: ItemFn, input_type: Type, samples: Vec<Sample>) -> TokenSt
                     panic!("Failed to parse input.txt for {}", #function_name_string)
                 });
 
-                let result = super::#function_name(&input);
+                let result = super::#function_name(input);
 
                 __aoc_assert_display(&result);
                 println!("Result of {}: {}", #function_name_string, result);
@@ -177,7 +170,7 @@ mod tests {
         let output = expand(quote! {}, quote! {
             #[sample(input = "1", expected = "1")]
             #[sample(input = "2", expected = "2")]
-            fn part_one(Input { value }: &Input) -> impl std::fmt::Display {
+            fn part_one(Input { value }: Input) -> impl std::fmt::Display {
                 value
             }
         })
@@ -194,7 +187,7 @@ mod tests {
     #[test]
     fn blankets_missing_return_with_display() {
         let output = expand(quote! {}, quote! {
-            fn part_one(input: &Input) {
+            fn part_one(input: Input) {
                 input.value
             }
         })
@@ -207,7 +200,7 @@ mod tests {
     #[test]
     fn keeps_explicit_return() {
         let output = expand(quote! {}, quote! {
-            fn part_one(input: &Input) -> u64 {
+            fn part_one(input: Input) -> u64 {
                 input.value
             }
         })
@@ -221,7 +214,7 @@ mod tests {
     #[test]
     fn rejects_unit_return() {
         let error = expand(quote! {}, quote! {
-            fn part_one(input: &Input) -> () {}
+            fn part_one(input: Input) -> () {}
         })
         .unwrap_err();
 
@@ -231,31 +224,43 @@ mod tests {
     #[test]
     fn rejects_extra_parameter() {
         let error = expand(quote! {}, quote! {
-            fn part_one(input: &Input, extra: usize) -> impl std::fmt::Display {
+            fn part_one(input: Input, extra: usize) {
                 input.value
             }
         })
         .unwrap_err();
 
-        assert!(error.to_string().contains("exactly one shared reference"));
+        assert!(error.to_string().contains("exactly one owned input"));
     }
 
     #[test]
-    fn rejects_mutable_input() {
+    fn rejects_shared_reference() {
         let error = expand(quote! {}, quote! {
-            fn part_one(input: &mut Input) -> impl std::fmt::Display {
+            fn part_one(input: &Input) {
                 input.value
             }
         })
         .unwrap_err();
 
-        assert!(error.to_string().contains("shared reference"));
+        assert!(error.to_string().contains("must be owned"));
+    }
+
+    #[test]
+    fn rejects_mutable_reference() {
+        let error = expand(quote! {}, quote! {
+            fn part_one(input: &mut Input) {
+                input.value
+            }
+        })
+        .unwrap_err();
+
+        assert!(error.to_string().contains("must be owned"));
     }
 
     #[test]
     fn rejects_attribute_arguments() {
         let error = expand(quote! { 1 }, quote! {
-            fn part_one(input: &Input) -> impl std::fmt::Display {
+            fn part_one(input: Input) {
                 input.value
             }
         })

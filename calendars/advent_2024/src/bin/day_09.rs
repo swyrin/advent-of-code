@@ -31,9 +31,9 @@ aoc!();
 fn part_one(
     Input {
         disk_map,
-    }: &Input,
+    }: Input,
 ) {
-    let mut disk = expand(disk_map);
+    let mut disk = expand(&disk_map);
 
     if !disk.is_empty() {
         let mut left = 0;
@@ -62,9 +62,9 @@ fn part_one(
 fn part_two(
     Input {
         disk_map,
-    }: &Input,
+    }: Input,
 ) {
-    let mut disk = expand(disk_map);
+    let mut disk = expand(&disk_map);
     let file_count = disk_map.len().div_ceil(2);
 
     for file_id in (0..file_count).rev().map(|file_id| file_id as u64) {

@@ -21,7 +21,7 @@ aoc!();
 fn part_one(
     Input {
         grid,
-    }: &Input,
+    }: Input,
 ) {
     let nrows = grid.len();
     let ncols = grid[0].len();
@@ -32,7 +32,7 @@ fn part_one(
         'outer: for col in 0..ncols {
             let height = grid[row][col];
 
-            let deltas = adjacent_neighbors(grid, (row, col));
+            let deltas = adjacent_neighbors(&grid, (row, col));
 
             for (new_row, new_col) in deltas.iter().step_by(2) {
                 if let Some(r) = grid.get(*new_row)

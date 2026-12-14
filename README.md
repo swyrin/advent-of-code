@@ -59,9 +59,9 @@ Each `#[part]` function must:
   - `unsafe`, ensured(TM) by Clippy
   - `async`
   - `const`, [I am not stuttering](https://doc.rust-lang.org/reference/const_eval.html#const-functions)
-  - Having generic, like `part_one<T>(input: &T)`, had enough w/ lifetimes.
-  - Having variadic, like `part_one(input: &Input)`
-- Have ONE parameter, that is borrowed input type.
+  - Having generic, like `part_one<T>(input: T)`, had enough w/ lifetimes.
+  - Having variadic, like `part_one(input: Input, ...)`
+- Have ONE parameter, that is the owned input type (no `&`).
 - The input type must [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html)
   - `#[derive(AocInput)]` will do that one for you.
 - The return value of that function must [`impl std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
@@ -89,12 +89,12 @@ aoc!();
 #[part]
 #[sample(input = "1", expected = "1")]
 #[sample(input = "2", expected = "2")]
-fn part_one(input: &Input) {
+fn part_one(input: Input) {
     input.numbers[0]
 }
 
 #[part]
-fn part_two(input: &Input) {
+fn part_two(input: Input) {
     input.numbers.len()
 }
 ```

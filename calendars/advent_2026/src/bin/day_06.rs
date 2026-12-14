@@ -32,7 +32,7 @@ aoc!();
 fn part_one(
     Input {
         connections,
-    }: &Input,
+    }: Input,
 ) {
     let mut g: UnGraphMap<usize, ()> = UnGraphMap::new();
 

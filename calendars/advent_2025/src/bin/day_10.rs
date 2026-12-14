@@ -75,7 +75,7 @@ aoc!();
 fn part_one(
     Input {
         machines,
-    }: &Input,
+    }: Input,
 ) {
     machines.iter().map(fewest_presses).sum::<usize>()
 }
@@ -90,7 +90,7 @@ fn part_one(
 fn part_two(
     Input {
         machines,
-    }: &Input,
+    }: Input,
 ) {
     let mut total = 0_u128;
 

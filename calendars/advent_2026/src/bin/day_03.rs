@@ -119,7 +119,7 @@ aoc!();
 fn part_one(
     Input {
         grid,
-    }: &Input,
+    }: Input,
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
@@ -260,7 +260,7 @@ fn part_one(
 fn part_two(
     Input {
         grid,
-    }: &Input,
+    }: Input,
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 

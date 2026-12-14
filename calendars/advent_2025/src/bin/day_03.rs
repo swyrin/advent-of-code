@@ -18,7 +18,7 @@ aoc!();
 fn part_one(
     Input {
         lines,
-    }: &Input,
+    }: Input,
 ) {
     let mut total: usize = 0;
 
@@ -77,7 +77,7 @@ fn part_one(
 fn part_two(
     Input {
         lines,
-    }: &Input,
+    }: Input,
 ) {
     // can't believe we jumped from 2 to 12, smh.
     let mut total: i128 = 0;

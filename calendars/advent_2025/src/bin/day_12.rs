@@ -77,11 +77,11 @@ aoc!();
 12x5: 1 0 1 0 3 2",
     expected = "3"
 )]
-fn part_one(
-    input @ Input {
+fn part_one(input: Input) {
+    let Input {
         boards, ..
-    }: &Input,
-) {
+    } = &input;
+
     let brick_areas = input.brick_areas();
 
     boards

@@ -48,9 +48,9 @@ aoc!();
 fn part_one(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
-    blink(input, 25)
+    blink(&input, 25)
 }
 
 #[part]
@@ -58,7 +58,7 @@ fn part_one(
 fn part_two(
     input @ Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
-    blink(input, 75)
+    blink(&input, 75)
 }

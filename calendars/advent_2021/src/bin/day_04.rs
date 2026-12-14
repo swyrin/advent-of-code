@@ -61,10 +61,10 @@ fn part_one(
     Input {
         calls,
         boards,
-    }: &Input,
+    }: Input,
 ) {
     let mut boards = boards.clone();
-    for &call in calls {
+    for call in calls {
         for board in boards.iter_mut() {
             for row in board.iter_mut() {
                 for number in row.iter_mut() {
@@ -116,13 +116,13 @@ fn part_two(
     Input {
         calls,
         boards,
-    }: &Input,
+    }: Input,
 ) {
     let mut boards = boards.clone();
     let mut winning_boards: Vec<usize> = vec![];
     let board_count = boards.len();
 
-    for &call in calls {
+    for call in calls {
         for (board_index, board) in boards.iter_mut().enumerate() {
             if winning_boards.contains(&board_index) {
                 continue;

@@ -21,7 +21,7 @@ aoc!();
 fn part_one(
     Input {
         ..
-    }: &Input,
+    }: Input,
 ) {
     69
 }
@@ -31,7 +31,7 @@ fn part_one(
 fn part_two(
     Input2 {
         ..
-    }: &Input2,
+    }: Input2,
 ) {
     420
 }

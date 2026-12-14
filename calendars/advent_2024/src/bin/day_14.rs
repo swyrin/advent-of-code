@@ -55,11 +55,11 @@ p=2,4 v=2,-3
 p=9,5 v=-3,-3",
     expected = "12"
 )]
-fn part_one(
-    input @ Input {
+fn part_one(input: Input) {
+    let Input {
         robots,
-    }: &Input,
-) {
+    } = &input;
+
     let dimensions = input.dimensions();
     let mut quadrants = [0_u64; 4];
     let middle_x = (dimensions.0 / 2) as u32;
@@ -84,11 +84,11 @@ fn part_one(
 }
 
 #[part]
-fn part_two(
-    input @ Input {
+fn part_two(input: Input) {
+    let Input {
         robots,
-    }: &Input,
-) {
+    } = &input;
+
     let dimensions = input.dimensions();
     let seconds = 7000;
 

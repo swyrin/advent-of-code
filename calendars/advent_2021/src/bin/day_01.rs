@@ -25,7 +25,7 @@ aoc!();
 fn part_one(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
     let mut increases = 0;
 
@@ -59,7 +59,7 @@ fn part_one(
 fn part_two(
     Input {
         numbers,
-    }: &Input,
+    }: Input,
 ) {
     let mut increases = 0;
 

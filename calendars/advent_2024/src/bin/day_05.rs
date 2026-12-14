@@ -96,11 +96,11 @@ fn part_one(
     Input {
         rules,
         updates,
-    }: &Input,
+    }: Input,
 ) {
     updates
         .iter()
-        .filter(|update| is_ordered(update, rules))
+        .filter(|update| is_ordered(update, &rules))
         .map(|update| u64::from(update[update.len() / 2]))
         .sum::<u64>()
 }
@@ -141,12 +141,12 @@ fn part_two(
     Input {
         rules,
         updates,
-    }: &Input,
+    }: Input,
 ) {
     updates
         .iter()
-        .filter(|update| !is_ordered(update, rules))
-        .map(|update| reorder(update, rules))
+        .filter(|update| !is_ordered(update, &rules))
+        .map(|update| reorder(update, &rules))
         .map(|update| u64::from(update[update.len() / 2]))
         .sum::<u64>()
 }

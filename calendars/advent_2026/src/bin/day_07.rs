@@ -116,13 +116,13 @@ D is between E and B"
 fn part_one(
     Input {
         calls,
-    }: &Input,
+    }: Input,
 ) {
     let key = String::from("SHOVEL");
 
     let mut lookup: HashMap<&str, Vec<&Call>> = HashMap::new();
 
-    for call in calls {
+    for call in &calls {
         lookup.entry(call.key()).or_default().push(call);
     }
 
@@ -149,14 +149,14 @@ fn part_one(
 fn part_two(
     Input {
         calls,
-    }: &Input,
+    }: Input,
 ) {
     let mut vars = ProblemVariables::new();
 
     // "key" -> coordinates.
     let mut points: HashMap<String, (Variable, Variable)> = HashMap::new();
 
-    for call in calls {
+    for call in &calls {
         let mut register = |name: &str| {
             points
                 .entry(name.to_string())
@@ -179,7 +179,7 @@ fn part_two(
 
     let mut problem = vars.minimise(0).using(microlp);
 
-    for call in calls {
+    for call in &calls {
         match call {
             Call::At(name, x, y) => {
                 let (px, py) = points[name];

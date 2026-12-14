@@ -29,7 +29,7 @@ fn part_one(
     Input {
         ranges,
         numbers,
-    }: &Input,
+    }: Input,
 ) {
     numbers.iter().filter(|&number| ranges.contains(*number)).count()
 }
@@ -52,7 +52,7 @@ fn part_one(
 fn part_two(
     Input {
         ranges, ..
-    }: &Input,
+    }: Input,
 ) {
     ranges.len()
 }

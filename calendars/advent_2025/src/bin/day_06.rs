@@ -15,7 +15,7 @@ aoc!();
 fn part_one(
     Input {
         content,
-    }: &Input,
+    }: Input,
 ) {
     let mut total = 0u128;
 
@@ -60,7 +60,7 @@ fn part_one(
 fn part_two(
     Input {
         content,
-    }: &Input,
+    }: Input,
 ) {
     let mut total = 0u128;
     let grid: Vec<Vec<char>> = content.lines().map(|line| line.chars().collect()).collect();
