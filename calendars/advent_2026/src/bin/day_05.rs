@@ -38,7 +38,7 @@ fn part_one(
     Input {
         operations,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let button_presses = 3;
     let mut the_finals: HashSet<u32> = HashSet::new();
 
@@ -120,7 +120,7 @@ fn part_two(
     Input {
         operations,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut reachable_screens: HashSet<String> = HashSet::from([String::from("0")]);
     let mut queue: VecDeque<String> = VecDeque::from([String::from("0")]);
 

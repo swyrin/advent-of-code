@@ -39,7 +39,7 @@ fn part_one(
     Input {
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let numbers = numbers.clone();
 
     let cnt = numbers.iter().collect::<counter::Counter<_>>();
@@ -80,7 +80,7 @@ fn part_two(
     Input {
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let numbers = numbers.clone();
 
     let cnt = numbers.iter().collect::<counter::Counter<_>>();

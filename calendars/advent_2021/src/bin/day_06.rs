@@ -63,7 +63,7 @@ fn part_one(
     Input {
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     simulate(numbers, 80)
 }
 
@@ -73,6 +73,6 @@ fn part_two(
     Input {
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     simulate(numbers, 256)
 }

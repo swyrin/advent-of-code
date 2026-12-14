@@ -83,7 +83,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     calibration_result(input, false)
 }
 
@@ -104,6 +104,6 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     calibration_result(input, true)
 }

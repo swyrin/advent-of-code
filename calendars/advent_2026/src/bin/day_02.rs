@@ -38,7 +38,7 @@ fn part_one(
     Input {
         colors,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total_steps = 0usize;
 
     let order =
@@ -77,7 +77,7 @@ fn part_two(
     Input {
         colors,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let order =
         [Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet];
 

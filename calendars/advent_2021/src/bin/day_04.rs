@@ -62,7 +62,7 @@ fn part_one(
         calls,
         boards,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut boards = boards.clone();
     for &call in calls {
         for board in boards.iter_mut() {
@@ -117,7 +117,7 @@ fn part_two(
         calls,
         boards,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut boards = boards.clone();
     let mut winning_boards: Vec<usize> = vec![];
     let board_count = boards.len();

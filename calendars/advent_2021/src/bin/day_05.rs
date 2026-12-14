@@ -69,7 +69,7 @@ fn part_one(
     Input {
         segments,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut points: Vec<Point> = vec![];
 
     for segment in segments {
@@ -101,7 +101,7 @@ fn part_two(
     Input {
         segments,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut points: Vec<Point> = vec![];
 
     for segment in segments {

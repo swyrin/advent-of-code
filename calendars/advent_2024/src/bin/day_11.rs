@@ -49,7 +49,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     blink(input, 25)
 }
 
@@ -59,6 +59,6 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     blink(input, 75)
 }

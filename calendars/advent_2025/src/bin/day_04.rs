@@ -86,7 +86,7 @@ fn part_one(
     Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     removable_rolls(grid).len()
 }
 
@@ -108,7 +108,7 @@ fn part_two(
     Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut grid = grid.clone();
     let mut destroy_count = 0;
 

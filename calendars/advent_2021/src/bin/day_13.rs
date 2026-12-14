@@ -71,7 +71,7 @@ fn part_one(
         dots,
         folds,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut dots = dots.clone();
 
     // part 1 just concern only the first fold.
@@ -159,7 +159,7 @@ fn full_sample_test(
         dots,
         folds,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut dots = dots.clone();
 
     for fold in folds.iter() {
@@ -222,7 +222,7 @@ fn part_two(
         dots,
         folds,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut dots = dots.clone();
 
     for fold in folds.iter() {

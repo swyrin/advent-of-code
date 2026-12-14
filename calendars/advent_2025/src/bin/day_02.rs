@@ -16,7 +16,7 @@ fn part_one(
     Input {
         ranges,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut result = 0;
 
     for &(head, tail) in ranges {
@@ -49,7 +49,7 @@ fn part_two(
     Input {
         ranges,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut result = 0;
 
     for &(head, tail) in ranges {

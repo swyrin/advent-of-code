@@ -58,7 +58,7 @@ fn part_one(
     input @ Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     const DIRECTIONS: [(isize, isize); 8] =
         [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)];
     const WORD: &[u8] = b"XMAS";
@@ -101,7 +101,7 @@ fn part_two(
     input @ Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     input
         .cells()
         .filter(|&(row, column)| {

@@ -38,7 +38,7 @@ fn part_one(
     Input {
         patterns,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total = 0;
 
     let bracket_map: HashMap<char, char> =
@@ -99,7 +99,7 @@ fn part_two(
     Input {
         patterns,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut scores = vec![];
 
     let open_bracket_map: HashMap<char, char> =

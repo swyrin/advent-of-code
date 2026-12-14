@@ -30,7 +30,7 @@ fn part_one(
         ranges,
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     numbers.iter().filter(|&number| ranges.contains(*number)).count()
 }
 
@@ -53,6 +53,6 @@ fn part_two(
     Input {
         ranges, ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     ranges.len()
 }

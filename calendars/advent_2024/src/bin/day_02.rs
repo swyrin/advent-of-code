@@ -34,7 +34,7 @@ fn part_one(
     Input {
         reports,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     reports.iter().filter(|report| is_safe(report)).count()
 }
 
@@ -52,7 +52,7 @@ fn part_two(
     Input {
         reports,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     reports
         .iter()
         .filter(|report| {

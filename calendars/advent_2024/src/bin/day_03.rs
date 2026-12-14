@@ -81,7 +81,7 @@ fn part_one(
     Input {
         memory,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     sum_multiplications(memory, false)
 }
 
@@ -94,6 +94,6 @@ fn part_two(
     Input {
         memory,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     sum_multiplications(memory, true)
 }

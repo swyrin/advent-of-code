@@ -117,7 +117,7 @@ fn part_one(
     Input {
         calls,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let key = String::from("SHOVEL");
 
     let mut lookup: HashMap<&str, Vec<&Call>> = HashMap::new();
@@ -150,7 +150,7 @@ fn part_two(
     Input {
         calls,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut vars = ProblemVariables::new();
 
     // "key" -> coordinates.

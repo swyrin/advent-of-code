@@ -33,7 +33,7 @@ fn part_one(
     Input {
         content,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut required_columns = HashSet::new();
     let lines = content.lines();
 
@@ -95,7 +95,7 @@ fn part_two(
     Input {
         content,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     // how many rays reach x
     let mut rays: HashMap<usize, u128> = HashMap::new();
     let lines = content.lines();

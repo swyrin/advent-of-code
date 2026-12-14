@@ -131,7 +131,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     input.regions().into_iter().map(|region| region.len() * perimeter(&region)).sum::<usize>()
 }
 
@@ -153,6 +153,6 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     input.regions().into_iter().map(|region| region.len() * side_count(&region)).sum::<usize>()
 }

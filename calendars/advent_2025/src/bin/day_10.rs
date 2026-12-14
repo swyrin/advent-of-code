@@ -76,7 +76,7 @@ fn part_one(
     Input {
         machines,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     machines.iter().map(fewest_presses).sum::<usize>()
 }
 
@@ -91,7 +91,7 @@ fn part_two(
     Input {
         machines,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total = 0_u128;
 
     for machine in machines {

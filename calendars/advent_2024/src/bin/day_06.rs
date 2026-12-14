@@ -87,7 +87,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     input.walk(None).1.len()
 }
 
@@ -109,7 +109,7 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     input
         .walk(None)
         .1

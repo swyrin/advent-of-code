@@ -22,7 +22,7 @@ fn part_one(
     Input {
         pairs,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let (mut left, mut right): (Vec<u64>, Vec<u64>) = pairs.iter().copied().unzip();
     left.sort_unstable();
     right.sort_unstable();
@@ -44,7 +44,7 @@ fn part_two(
     Input {
         pairs,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let (left_values, right_values): (Vec<u64>, Vec<u64>) = pairs.iter().copied().unzip();
     let right_counts = right_values.iter().copied().collect::<Counter<u64, u64>>();
 

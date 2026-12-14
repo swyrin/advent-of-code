@@ -25,7 +25,7 @@ fn part_one(
     Input {
         points,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     points
         .iter()
         .copied()
@@ -55,7 +55,7 @@ fn part_two(
     Input {
         points,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let points: Vec<Point> =
         points.iter().map(|&(x, y)| point! { x: x as f64, y: y as f64 }).collect();
 

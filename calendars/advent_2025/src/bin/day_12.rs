@@ -81,7 +81,7 @@ fn part_one(
     input @ Input {
         boards, ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let brick_areas = input.brick_areas();
 
     boards

@@ -65,6 +65,7 @@ Each `#[part]` function must:
 - The input type must [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html)
   - `#[derive(AocInput)]` will do that one for you.
 - The return value of that function must [`impl std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
+  - Leave the return type out and `#[part]` fills in `-> impl std::fmt::Display` for you.
 
 Each `#[part]` will:
 
@@ -88,12 +89,12 @@ aoc!();
 #[part]
 #[sample(input = "1", expected = "1")]
 #[sample(input = "2", expected = "2")]
-fn part_one(input: &Input) -> impl std::fmt::Display {
+fn part_one(input: &Input) {
     input.numbers[0]
 }
 
 #[part]
-fn part_two(input: &Input) -> impl std::fmt::Display {
+fn part_two(input: &Input) {
     input.numbers.len()
 }
 ```

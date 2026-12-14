@@ -26,7 +26,7 @@ fn part_one(
     Input {
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut increases = 0;
 
     let mut previous = *numbers.first().unwrap();
@@ -60,7 +60,7 @@ fn part_two(
     Input {
         numbers,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut increases = 0;
 
     let mut number1 = *numbers.first().unwrap();

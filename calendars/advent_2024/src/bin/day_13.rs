@@ -77,7 +77,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     total_cost(input, 0, Some(100))
 }
 
@@ -104,6 +104,6 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     total_cost(input, 10_000_000_000_000, None)
 }

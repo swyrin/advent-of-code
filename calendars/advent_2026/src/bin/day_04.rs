@@ -44,7 +44,7 @@ fn part_one(
     Input {
         sequences,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut count = 0;
 
     's: for seq in sequences {
@@ -109,7 +109,7 @@ fn part_two(
     Input {
         sequences,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut count = 0;
 
     // peak laziness

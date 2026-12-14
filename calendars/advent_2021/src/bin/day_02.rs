@@ -36,7 +36,7 @@ fn part_one(
     Input {
         instructions,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
 
@@ -68,7 +68,7 @@ fn part_two(
     Input {
         instructions,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut aim = 0;
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];

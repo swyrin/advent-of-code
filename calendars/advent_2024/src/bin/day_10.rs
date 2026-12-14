@@ -120,7 +120,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let graph = input.graph();
     let mut total = 0;
 
@@ -156,7 +156,7 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let graph = input.graph();
     let mut memo = HashMap::new();
 

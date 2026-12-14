@@ -28,7 +28,7 @@ fn part_one(
     Input {
         moves,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut pos = 50;
     let mut count = 0;
 
@@ -71,7 +71,7 @@ fn part_two(
     Input {
         moves,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut pos: i64 = 50;
     let mut count: i64 = 0;
 

@@ -97,7 +97,7 @@ fn part_one(
         rules,
         updates,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     updates
         .iter()
         .filter(|update| is_ordered(update, rules))
@@ -142,7 +142,7 @@ fn part_two(
         rules,
         updates,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     updates
         .iter()
         .filter(|update| !is_ordered(update, rules))

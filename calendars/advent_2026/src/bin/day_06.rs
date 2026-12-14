@@ -33,7 +33,7 @@ fn part_one(
     Input {
         connections,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut g: UnGraphMap<usize, ()> = UnGraphMap::new();
 
     for conn in connections {

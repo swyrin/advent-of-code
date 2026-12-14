@@ -22,7 +22,7 @@ fn part_one(
     Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     69
 }
 
@@ -32,6 +32,6 @@ fn part_two(
     Input2 {
         ..
     }: &Input2,
-) -> impl std::fmt::Display {
+) {
     420
 }

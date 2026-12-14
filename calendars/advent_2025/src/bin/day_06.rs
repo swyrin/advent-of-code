@@ -16,7 +16,7 @@ fn part_one(
     Input {
         content,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total = 0u128;
 
     let mut lines: Vec<Vec<&str>> = vec![];
@@ -61,7 +61,7 @@ fn part_two(
     Input {
         content,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total = 0u128;
     let grid: Vec<Vec<char>> = content.lines().map(|line| line.chars().collect()).collect();
     let row_count = grid.len();

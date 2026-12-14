@@ -30,7 +30,7 @@ fn part_one(
     Input {
         metrics,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let transposed = transpose2(metrics.clone());
 
     let mut gamma_binaries: Vec<usize> = vec![];
@@ -77,7 +77,7 @@ fn part_two(
     Input {
         metrics,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let transposed = transpose2(metrics.clone());
 
     let mut position = 0;

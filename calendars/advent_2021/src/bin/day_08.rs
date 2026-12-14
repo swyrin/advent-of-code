@@ -55,7 +55,7 @@ fn part_one(
     Input {
         patterns,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     patterns
         .iter()
         .map(|(_, right)| right)
@@ -100,7 +100,7 @@ fn part_two(
     Input {
         patterns,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total = 0usize;
 
     let digits = HashMap::from([

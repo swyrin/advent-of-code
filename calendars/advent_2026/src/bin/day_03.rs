@@ -120,7 +120,7 @@ fn part_one(
     Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
     for (r, row) in grid.iter().enumerate() {
@@ -261,7 +261,7 @@ fn part_two(
     Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
     for (r, row) in grid.iter().enumerate() {

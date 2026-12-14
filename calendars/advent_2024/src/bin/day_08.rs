@@ -78,7 +78,7 @@ fn part_one(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
 
@@ -113,7 +113,7 @@ fn part_two(
     input @ Input {
         ..
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
 

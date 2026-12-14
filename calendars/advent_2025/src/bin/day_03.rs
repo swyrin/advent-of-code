@@ -19,7 +19,7 @@ fn part_one(
     Input {
         lines,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let mut total: usize = 0;
 
     for line in lines {
@@ -78,7 +78,7 @@ fn part_two(
     Input {
         lines,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     // can't believe we jumped from 2 to 12, smh.
     let mut total: i128 = 0;
 

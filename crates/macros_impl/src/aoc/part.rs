@@ -13,6 +13,7 @@ pub fn expand(attribute: TokenStream, item: TokenStream) -> syn::Result<TokenStr
     mark_for_expansion(&mut function.attrs);
     let samples = extract_samples(&function.attrs)?;
     let input_type = input_type(&function)?;
+    blanket_output(&mut function);
 
     Ok(generate(function, input_type, samples))
 }
@@ -44,12 +45,10 @@ fn input_type(function: &ItemFn) -> syn::Result<Type> {
         return Err(Error::new_spanned(signature, "#[part] functions cannot be generic"));
     }
 
-    if matches!(signature.output, ReturnType::Default)
-        || matches!(
-            &signature.output,
-            ReturnType::Type(_, output) if matches!(output.as_ref(), Type::Tuple(tuple) if tuple.elems.is_empty())
-        )
-    {
+    if matches!(
+        &signature.output,
+        ReturnType::Type(_, output) if matches!(output.as_ref(), Type::Tuple(tuple) if tuple.elems.is_empty())
+    ) {
         return Err(Error::new_spanned(&signature.output, "#[part] functions must return Display"));
     }
 
@@ -76,6 +75,13 @@ fn input_type(function: &ItemFn) -> syn::Result<Type> {
     }
 
     Ok(*reference.elem.clone())
+}
+
+/// Blanket the return type: a part without one returns `impl Display`.
+fn blanket_output(function: &mut ItemFn) {
+    if matches!(function.sig.output, ReturnType::Default) {
+        function.sig.output = syn::parse_quote!(-> impl ::std::fmt::Display);
+    }
 }
 
 fn generate(function: ItemFn, input_type: Type, samples: Vec<Sample>) -> TokenStream {
@@ -183,6 +189,43 @@ mod tests {
         assert!(output.contains("sample_1"));
         assert!(output.contains("__aoc_part_sample"));
         assert!(output.contains("__aoc_assert_display"));
+    }
+
+    #[test]
+    fn blankets_missing_return_with_display() {
+        let output = expand(quote! {}, quote! {
+            fn part_one(input: &Input) {
+                input.value
+            }
+        })
+        .unwrap()
+        .to_string();
+
+        assert!(output.contains("-> impl :: std :: fmt :: Display"));
+    }
+
+    #[test]
+    fn keeps_explicit_return() {
+        let output = expand(quote! {}, quote! {
+            fn part_one(input: &Input) -> u64 {
+                input.value
+            }
+        })
+        .unwrap()
+        .to_string();
+
+        assert!(output.contains("-> u64"));
+        assert!(!output.contains("-> impl :: std :: fmt :: Display"));
+    }
+
+    #[test]
+    fn rejects_unit_return() {
+        let error = expand(quote! {}, quote! {
+            fn part_one(input: &Input) -> () {}
+        })
+        .unwrap_err();
+
+        assert!(error.to_string().contains("must return Display"));
     }
 
     #[test]

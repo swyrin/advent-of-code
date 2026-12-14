@@ -22,7 +22,7 @@ fn part_one(
     Input {
         grid,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let nrows = grid.len();
     let ncols = grid[0].len();
 

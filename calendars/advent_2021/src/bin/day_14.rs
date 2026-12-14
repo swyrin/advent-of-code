@@ -41,7 +41,7 @@ fn part_one(
         seed_string,
         replacements,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
     let mut chars_count = seed_string.iter().counts();
@@ -153,7 +153,7 @@ fn part_two(
         seed_string,
         replacements,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
     let mut chars_count = seed_string.iter().counts();

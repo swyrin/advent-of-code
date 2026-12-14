@@ -59,7 +59,7 @@ fn part_one(
     input @ Input {
         robots,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let dimensions = input.dimensions();
     let mut quadrants = [0_u64; 4];
     let middle_x = (dimensions.0 / 2) as u32;
@@ -88,7 +88,7 @@ fn part_two(
     input @ Input {
         robots,
     }: &Input,
-) -> impl std::fmt::Display {
+) {
     let dimensions = input.dimensions();
     let seconds = 7000;
 
