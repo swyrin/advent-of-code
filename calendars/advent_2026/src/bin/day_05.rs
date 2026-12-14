@@ -33,7 +33,7 @@ struct Input {
 }
 
 #[part]
-#[sample(input = "[9] [*9] [/2] [1->9] [oct] [bksp]", expected = "4268")]
+#[sample(input: "[9] [*9] [/2] [1->9] [oct] [bksp]", expected: "4268")]
 fn part_one(
     Input {
         operations,
@@ -115,7 +115,7 @@ fn part_one(
 }
 
 #[part]
-#[sample(input = "[9] [*9] [/2] [1->9] [oct] [bksp]", expected = "35332647")]
+#[sample(input: "[9] [*9] [/2] [1->9] [oct] [bksp]", expected: "35332647")]
 fn part_two(
     Input {
         operations,

@@ -60,7 +60,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "............
+    input: "............
 ........0...
 .....0......
 .......0....
@@ -72,13 +72,9 @@ aoc!();
 .........A..
 ............
 ............",
-    expected = "14"
+    expected: "14"
 )]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_one(input: Input) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
 
@@ -95,7 +91,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "............
+    input: "............
 ........0...
 .....0......
 .......0....
@@ -107,13 +103,9 @@ fn part_one(
 .........A..
 ............
 ............",
-    expected = "34"
+    expected: "34"
 )]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_two(input: Input) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
 

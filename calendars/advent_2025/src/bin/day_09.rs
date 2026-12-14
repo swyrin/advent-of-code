@@ -11,7 +11,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "7,1
+    input: "7,1
 11,1
 11,7
 9,7
@@ -19,7 +19,7 @@ aoc!();
 2,5
 2,3
 7,3",
-    expected = "50"
+    expected: "50"
 )]
 fn part_one(
     Input {
@@ -41,7 +41,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "7,1
+    input: "7,1
 11,1
 11,7
 9,7
@@ -49,7 +49,7 @@ fn part_one(
 2,5
 2,3
 7,3",
-    expected = "24"
+    expected: "24"
 )]
 fn part_two(
     Input {

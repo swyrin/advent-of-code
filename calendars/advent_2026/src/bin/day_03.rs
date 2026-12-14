@@ -36,85 +36,85 @@ aoc!();
 
 #[part]
 #[sample(
-    input = r"#...#
+    input: r"#...#
 .....
 .....
 .....
 #...#",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r".#..#
+    input: r".#..#
 .....
 .....
 .#..#
 .....",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r".....
+    input: r".....
 .....
 .##..
 .##..
 .....",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r"#.###
+    input: r"#.###
 .##.#
 ##.##
 .#.#.
 .##.#",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r"#..#
+    input: r"#..#
 .##.
 .##.
 #..#",
-    expected = "2"
+    expected: "2"
 )]
 #[sample(
-    input = r"#...#
+    input: r"#...#
 .....
 ..#.#
 .....
 #.#.#",
-    expected = "2"
+    expected: "2"
 )]
 #[sample(
-    input = r"#...#..
+    input: r"#...#..
 .......
 ..#...#
 .......
 #...#..
 .......
 ..#...#",
-    expected = "2"
+    expected: "2"
 )]
 #[sample(
-    input = r".##..
+    input: r".##..
 .##.#
 .....
 #.##.
 ..##.",
-    expected = "2"
+    expected: "2"
 )]
 #[sample(
-    input = r"#.#.#
+    input: r"#.#.#
 .....
 #.#.#
 .....
 #.#.#",
-    expected = "5"
+    expected: "5"
 )]
 #[sample(
-    input = r"#####
+    input: r"#####
 #####
 #####
 #####
 #####",
-    expected = "30"
+    expected: "30"
 )]
 fn part_one(
     Input {
@@ -186,76 +186,76 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = r"#...#
+    input: r"#...#
 .....
 .....
 .....
 #...#",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r".#...
+    input: r".#...
 ....#
 .....
 #....
 ...#.",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r"..#..
+    input: r"..#..
 .....
 #...#
 .....
 ..#..",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r"....#..
+    input: r"....#..
 .......
 #......
 .......
 ......#
 .......
 ..#....",
-    expected = "1"
+    expected: "1"
 )]
 #[sample(
-    input = r"#..#..#
+    input: r"#..#..#
 .......
 .......
 #..#..#
 .......
 .......
 #..#..#",
-    expected = "6"
+    expected: "6"
 )]
 #[sample(
-    input = r"..#....
+    input: r"..#....
 ....#..
 .#....#
 ...#...
 #....#.
 ..#....
 ....#..",
-    expected = "6"
+    expected: "6"
 )]
 #[sample(
-    input = r"#.###
+    input: r"#.###
 .##.#
 ##.##
 .#.#.
 .##.#",
-    expected = "5"
+    expected: "5"
 )]
 #[sample(
-    input = r"#######
+    input: r"#######
 #######
 #######
 #######
 #######
 #######
 #######",
-    expected = "196"
+    expected: "196"
 )]
 fn part_two(
     Input {

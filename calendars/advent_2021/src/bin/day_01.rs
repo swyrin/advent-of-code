@@ -10,7 +10,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "199
+    input: "199
 200
 208
 210
@@ -20,7 +20,7 @@ aoc!();
 269
 260
 263",
-    expected = "7"
+    expected: "7"
 )]
 fn part_one(
     Input {
@@ -44,7 +44,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "199
+    input: "199
 200
 208
 210
@@ -54,7 +54,7 @@ fn part_one(
 269
 260
 263",
-    expected = "5"
+    expected: "5"
 )]
 fn part_two(
     Input {

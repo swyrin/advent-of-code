@@ -9,7 +9,7 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(input = "16,1,2,0,4,2,7,1,2,14", expected = "37")]
+#[sample(input: "16,1,2,0,4,2,7,1,2,14", expected: "37")]
 fn part_one(
     Input {
         numbers,
@@ -32,8 +32,8 @@ fn part_one(
 
 // #[part]
 // #[sample(
-//     input = "16,1,2,0,4,2,7,1,2,14",
-//     expected = "168"
+//     input: "16,1,2,0,4,2,7,1,2,14",
+//     expected: "168"
 // )]
 // fn part_two(Input { .. }: Input) {
 //     420

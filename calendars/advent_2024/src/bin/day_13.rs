@@ -56,7 +56,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "Button A: X+94, Y+34
+    input: "Button A: X+94, Y+34
 Button B: X+22, Y+67
 Prize: X=8400, Y=5400
 
@@ -71,19 +71,15 @@ Prize: X=7870, Y=6450
 Button A: X+69, Y+23
 Button B: X+27, Y+71
 Prize: X=18641, Y=10279",
-    expected = "480"
+    expected: "480"
 )]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_one(input: Input) {
     total_cost(&input, 0, Some(100))
 }
 
 #[part]
 #[sample(
-    input = "Button A: X+94, Y+34
+    input: "Button A: X+94, Y+34
 Button B: X+22, Y+67
 Prize: X=8400, Y=5400
 
@@ -98,12 +94,8 @@ Prize: X=7870, Y=6450
 Button A: X+69, Y+23
 Button B: X+27, Y+71
 Prize: X=18641, Y=10279",
-    expected = "875318608908"
+    expected: "875318608908"
 )]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_two(input: Input) {
     total_cost(&input, 10_000_000_000_000, None)
 }

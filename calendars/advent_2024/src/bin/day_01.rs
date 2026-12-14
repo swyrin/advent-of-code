@@ -10,13 +10,13 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "3   4
+    input: "3   4
 4   3
 2   5
 1   3
 3   9
 3   3",
-    expected = "11"
+    expected: "11"
 )]
 fn part_one(
     Input {
@@ -32,13 +32,13 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "3   4
+    input: "3   4
 4   3
 2   5
 1   3
 3   9
 3   3",
-    expected = "31"
+    expected: "31"
 )]
 fn part_two(
     Input {

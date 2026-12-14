@@ -71,7 +71,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "....#.....
+    input: "....#.....
 .........#
 ..........
 ..#.......
@@ -81,19 +81,15 @@ aoc!();
 ........#.
 #.........
 ......#...",
-    expected = "41"
+    expected: "41"
 )]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_one(input: Input) {
     input.walk(None).1.len()
 }
 
 #[part]
 #[sample(
-    input = "....#.....
+    input: "....#.....
 .........#
 ..........
 ..#.......
@@ -103,13 +99,9 @@ fn part_one(
 ........#.
 #.........
 ......#...",
-    expected = "6"
+    expected: "6"
 )]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_two(input: Input) {
     input
         .walk(None)
         .1

@@ -1,5 +1,5 @@
 use proc_macro2::{Ident, Span, TokenStream};
-use quote::quote;
+use quote::{quote, quote_spanned};
 use syn::{Error, ItemFn, ReturnType, Type};
 
 use crate::aoc::sample::{Sample, extract_samples, mark_for_expansion};
@@ -37,10 +37,6 @@ fn input_type(function: &ItemFn) -> syn::Result<Type> {
         return Err(Error::new_spanned(signature, "#[part] functions cannot use an ABI"));
     }
 
-    if signature.variadic.is_some() {
-        return Err(Error::new_spanned(signature, "#[part] functions cannot be variadic"));
-    }
-
     if !signature.generics.params.is_empty() {
         return Err(Error::new_spanned(signature, "#[part] functions cannot be generic"));
     }
@@ -49,28 +45,29 @@ fn input_type(function: &ItemFn) -> syn::Result<Type> {
         &signature.output,
         ReturnType::Type(_, output) if matches!(output.as_ref(), Type::Tuple(tuple) if tuple.elems.is_empty())
     ) {
-        return Err(Error::new_spanned(&signature.output, "#[part] functions must return Display"));
+        return Err(Error::new_spanned(
+            &signature.output,
+            "#[part] functions must return a type that implements the `std::fmt::Display` trait",
+        ));
     }
 
-    let (Some(syn::FnArg::Typed(argument)), 1) = (signature.inputs.first(), signature.inputs.len())
+    let (Some(syn::FnArg::Typed(argument)), 1, None) =
+        (signature.inputs.first(), signature.inputs.len(), &signature.variadic)
     else {
-        return Err(Error::new_spanned(
-            &signature.inputs,
-            "#[part] functions must accept exactly one owned input",
+        return Err(Error::new(
+            signature.paren_token.span.join(),
+            "#[part] functions must accept exactly one input type",
         ));
     };
 
     if matches!(argument.ty.as_ref(), Type::Reference(_)) {
-        return Err(Error::new_spanned(
-            &argument.ty,
-            "#[part] input must be owned, not a reference",
-        ));
+        return Err(Error::new_spanned(&argument.ty, "#[part] input type must be owned"));
     }
 
     Ok(*argument.ty.clone())
 }
 
-/// Blanket the return type: a part without one returns `impl Display`.
+/// Auto-return `impl std::fmt::Display` if I am too lazy.
 fn blanket_output(function: &mut ItemFn) {
     if matches!(function.sig.output, ReturnType::Default) {
         function.sig.output = syn::parse_quote!(-> impl ::std::fmt::Display);
@@ -86,14 +83,22 @@ fn generate(function: ItemFn, input_type: Type, samples: Vec<Sample>) -> TokenSt
         .into_iter()
         .enumerate()
         .map(|(index, sample)| {
-            let sample_input = sample.input;
-            let expected = sample.expected;
             let test_name = Ident::new(&format!("sample_{index}"), Span::call_site());
+
+            let Sample {
+                fields,
+                span,
+            } = sample;
+            let sample = quote_spanned! {span=> ::macros::Sample { #fields } };
+            let expected = quote_spanned! {span=> sample.expected.to_string() };
 
             quote! {
                 #[test]
                 fn #test_name() {
-                    let input: #input_type = (#sample_input)
+                    let sample = #sample;
+
+                    let input: #input_type = sample
+                        .input
                         .parse()
                         .unwrap_or_else(|_| panic!("Failed to parse sample input"));
 
@@ -101,7 +106,7 @@ fn generate(function: ItemFn, input_type: Type, samples: Vec<Sample>) -> TokenSt
 
                     assert_eq!(
                         actual.to_string(),
-                        (#expected).to_string(),
+                        #expected,
                         "Sample failed for {}",
                         #function_name_string,
                     );
@@ -168,8 +173,8 @@ mod tests {
     #[test]
     fn generates_registration_and_sample_tests() {
         let output = expand(quote! {}, quote! {
-            #[sample(input = "1", expected = "1")]
-            #[sample(input = "2", expected = "2")]
+            #[sample(input: "1", expected: 1)]
+            #[sample(input: "2", expected: 2)]
             fn part_one(Input { value }: Input) -> impl std::fmt::Display {
                 value
             }
@@ -182,6 +187,20 @@ mod tests {
         assert!(output.contains("sample_1"));
         assert!(output.contains("__aoc_part_sample"));
         assert!(output.contains("__aoc_assert_display"));
+    }
+
+    #[test]
+    fn splices_field_samples_into_struct_literal() {
+        let output = expand(quote! {}, quote! {
+            #[sample(input: SAMPLE, expected: 3)]
+            fn part_one(input: Input) {
+                input.value
+            }
+        })
+        .unwrap()
+        .to_string();
+
+        assert!(output.contains(":: macros :: Sample { input : SAMPLE , expected : 3 }"));
     }
 
     #[test]
@@ -218,7 +237,11 @@ mod tests {
         })
         .unwrap_err();
 
-        assert!(error.to_string().contains("must return Display"));
+        assert!(
+            error
+                .to_string()
+                .contains("must return a type that implements the `std::fmt::Display` trait")
+        );
     }
 
     #[test]
@@ -230,7 +253,7 @@ mod tests {
         })
         .unwrap_err();
 
-        assert!(error.to_string().contains("exactly one owned input"));
+        assert!(error.to_string().contains("exactly one input type"));
     }
 
     #[test]
@@ -242,7 +265,7 @@ mod tests {
         })
         .unwrap_err();
 
-        assert!(error.to_string().contains("must be owned"));
+        assert!(error.to_string().contains("input type must be owned"));
     }
 
     #[test]
@@ -254,7 +277,7 @@ mod tests {
         })
         .unwrap_err();
 
-        assert!(error.to_string().contains("must be owned"));
+        assert!(error.to_string().contains("input type must be owned"));
     }
 
     #[test]

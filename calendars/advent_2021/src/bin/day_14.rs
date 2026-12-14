@@ -16,7 +16,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "NNCB
+    input: "NNCB
 
 CH -> B
 HH -> N
@@ -34,7 +34,7 @@ BB -> N
 BC -> B
 CC -> N
 CN -> C",
-    expected = "1588"
+    expected: "1588"
 )]
 fn part_one(
     Input {
@@ -128,7 +128,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "NNCB
+    input: "NNCB
 
 CH -> B
 HH -> N
@@ -146,7 +146,7 @@ BB -> N
 BC -> B
 CC -> N
 CN -> C",
-    expected = "2188189693529"
+    expected: "2188189693529"
 )]
 fn part_two(
     Input {

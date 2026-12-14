@@ -72,6 +72,9 @@ Each `#[part]` will:
 - Generate a `#[cfg(test)] mod tests`
 - Collect its sample tests from `#[sample(...)]`s placed
   underneath & write directly to that module.
+  - Write them as `#[sample(input: "...", expected: ...)]`: the arguments are the fields of
+    `macros::Sample`, so the compiler checks that `input` is a `&str` and that `expected`
+    implements `Display`.
 
 ### Minimum working code
 
@@ -87,8 +90,8 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(input = "1", expected = "1")]
-#[sample(input = "2", expected = "2")]
+#[sample(input: "1", expected: 1)]
+#[sample(input: "2", expected: 2)]
 fn part_one(input: Input) {
     input.numbers[0]
 }

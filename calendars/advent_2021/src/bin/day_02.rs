@@ -24,13 +24,13 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "forward 5
+    input: "forward 5
 down 5
 forward 8
 up 3
 down 8
 forward 2",
-    expected = "150"
+    expected: "150"
 )]
 fn part_one(
     Input {
@@ -56,13 +56,13 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "forward 5
+    input: "forward 5
 down 5
 forward 8
 up 3
 down 8
 forward 2",
-    expected = "900"
+    expected: "900"
 )]
 fn part_two(
     Input {

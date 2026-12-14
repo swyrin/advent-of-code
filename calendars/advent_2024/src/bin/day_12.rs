@@ -115,7 +115,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "RRRRIICCFF
+    input: "RRRRIICCFF
 RRRRIICCCF
 VVRRRCCFFF
 VVRCCCJFFF
@@ -125,19 +125,15 @@ VVIIICJJEE
 MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE",
-    expected = "1930"
+    expected: "1930"
 )]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_one(input: Input) {
     input.regions().into_iter().map(|region| region.len() * perimeter(&region)).sum::<usize>()
 }
 
 #[part]
 #[sample(
-    input = "RRRRIICCFF
+    input: "RRRRIICCFF
 RRRRIICCCF
 VVRRRCCFFF
 VVRCCCJFFF
@@ -147,12 +143,8 @@ VVIIICJJEE
 MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE",
-    expected = "1206"
+    expected: "1206"
 )]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_two(input: Input) {
     input.regions().into_iter().map(|region| region.len() * side_count(&region)).sum::<usize>()
 }

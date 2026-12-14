@@ -30,10 +30,10 @@ struct Input {
 }
 
 #[part]
-#[sample(input = "obbvb", expected = "16")]
-#[sample(input = "roygbv", expected = "11")]
-#[sample(input = "vbgyor", expected = "30")]
-#[sample(input = "vvvvvv", expected = "35")]
+#[sample(input: "obbvb", expected: "16")]
+#[sample(input: "roygbv", expected: "11")]
+#[sample(input: "vbgyor", expected: "30")]
+#[sample(input: "vvvvvv", expected: "35")]
 fn part_one(
     Input {
         colors,
@@ -69,10 +69,10 @@ fn part_one(
 }
 
 #[part]
-#[sample(input = "rybryb", expected = "32")]
-#[sample(input = "vrvbvg", expected = "33")]
-#[sample(input = "groovyyoyo", expected = "55")]
-#[sample(input = "roygbvroygbvroygbv", expected = "103")]
+#[sample(input: "rybryb", expected: "32")]
+#[sample(input: "vrvbvg", expected: "33")]
+#[sample(input: "groovyyoyo", expected: "55")]
+#[sample(input: "roygbvroygbvroygbv", expected: "103")]
 fn part_two(
     Input {
         colors,

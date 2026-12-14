@@ -23,7 +23,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "aaa: you hhh
+    input: "aaa: you hhh
 you: bbb ccc
 bbb: ddd eee
 ccc: ddd eee fff
@@ -33,7 +33,7 @@ fff: out
 ggg: out
 hhh: ccc fff iii
 iii: out",
-    expected = "5"
+    expected: "5"
 )]
 fn part_one(
     Input {
@@ -64,7 +64,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "svr: aaa bbb
+    input: "svr: aaa bbb
 aaa: fft
 fft: ccc
 bbb: tty
@@ -77,7 +77,7 @@ dac: fff
 fff: ggg hhh
 ggg: out
 hhh: out",
-    expected = "2"
+    expected: "2"
 )]
 fn part_two(
     Input {

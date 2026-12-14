@@ -106,7 +106,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "89010123
+    input: "89010123
 78121874
 87430965
 96549874
@@ -114,13 +114,9 @@ aoc!();
 32019012
 01329801
 10456732",
-    expected = "36"
+    expected: "36"
 )]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_one(input: Input) {
     let graph = input.graph();
     let mut total = 0;
 
@@ -142,7 +138,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "89010123
+    input: "89010123
 78121874
 87430965
 96549874
@@ -150,13 +146,9 @@ fn part_one(
 32019012
 01329801
 10456732",
-    expected = "81"
+    expected: "81"
 )]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_two(input: Input) {
     let graph = input.graph();
     let mut memo = HashMap::new();
 

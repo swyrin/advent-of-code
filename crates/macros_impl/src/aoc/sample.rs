@@ -1,62 +1,19 @@
-use proc_macro2::Span;
-use syn::parse::{Parse, ParseStream};
-use syn::{Attribute, Error, Expr, LitStr, Result, parse_quote};
+use proc_macro2::{Span, TokenStream};
+use syn::spanned::Spanned;
+use syn::{Attribute, Result, parse_quote};
 
 pub(crate) const SAMPLE_MARKER: &str = "__aoc_part_sample";
 
-/// Represent a sample test of an Advent of Code part.
+/// A `#[sample(input: ..., expected: ...)]` of an Advent of Code part.
+///
+/// The arguments are kept as written and placed inside a `::macros::Sample { ... }` literal,
+/// so the compiler and IDE treat them as that struct's fields.
 pub struct Sample {
-    /// A literal `&str` of input.
-    pub input: LitStr,
+    /// The fields, as written inside `#[sample(...)]`.
+    pub fields: TokenStream,
 
-    /// A literal `&str` of expected output.
-    pub expected: Expr,
-}
-
-impl Parse for Sample {
-    fn parse(input: ParseStream<'_>) -> Result<Self> {
-        let mut sample_input = None;
-        let mut expected = None;
-
-        while !input.is_empty() {
-            let name: syn::Ident = input.parse()?;
-            input.parse::<syn::Token![=]>()?;
-
-            match name.to_string().as_str() {
-                "input" => {
-                    if sample_input.is_some() {
-                        return Err(Error::new(name.span(), "duplicate `input`"));
-                    }
-
-                    sample_input = Some(input.parse::<LitStr>()?);
-                },
-
-                "expected" => {
-                    if expected.is_some() {
-                        return Err(Error::new(name.span(), "duplicate `expected`"));
-                    }
-
-                    expected = Some(input.parse::<Expr>()?);
-                },
-
-                _ => {
-                    return Err(Error::new(name.span(), "expected `input` or `expected`"));
-                },
-            }
-
-            if input.peek(syn::Token![,]) {
-                input.parse::<syn::Token![,]>()?;
-            }
-        }
-
-        Ok(Self {
-            input: sample_input
-                .ok_or_else(|| Error::new(Span::call_site(), "missing `input = ...`"))?,
-
-            expected: expected
-                .ok_or_else(|| Error::new(Span::call_site(), "missing `expected = ...`"))?,
-        })
-    }
+    /// The span of the whole attribute, for errors about the literal as a whole.
+    pub span: Span,
 }
 
 pub fn mark_for_expansion(attrs: &mut Vec<Attribute>) {
@@ -81,7 +38,10 @@ pub fn extract_samples(attrs: &[Attribute]) -> Result<Vec<Sample>> {
 
     for attr in attrs.iter() {
         if attr.path().is_ident("sample") {
-            samples.push(attr.parse_args::<Sample>()?);
+            samples.push(Sample {
+                fields: attr.meta.require_list()?.tokens.clone(),
+                span: attr.span(),
+            });
         }
     }
 

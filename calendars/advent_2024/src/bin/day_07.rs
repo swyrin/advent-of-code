@@ -68,7 +68,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "190: 10 19
+    input: "190: 10 19
 3267: 81 40 27
 83: 17 5
 156: 15 6
@@ -77,19 +77,15 @@ aoc!();
 192: 17 8 14
 21037: 9 7 18 13
 292: 11 6 16 20",
-    expected = "3749"
+    expected: "3749"
 )]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_one(input: Input) {
     calibration_result(&input, false)
 }
 
 #[part]
 #[sample(
-    input = "190: 10 19
+    input: "190: 10 19
 3267: 81 40 27
 83: 17 5
 156: 15 6
@@ -98,12 +94,8 @@ fn part_one(
 192: 17 8 14
 21037: 9 7 18 13
 292: 11 6 16 20",
-    expected = "11387"
+    expected: "11387"
 )]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+fn part_two(input: Input) {
     calibration_result(&input, true)
 }

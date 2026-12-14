@@ -42,7 +42,7 @@ aoc!();
 
 #[part]
 #[sample(
-    input = "MMMSXXMASM
+    input: "MMMSXXMASM
 MSAMXMSMSA
 AMXSXMAAMM
 MSAMASMSMX
@@ -52,7 +52,7 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX",
-    expected = "18"
+    expected: "18"
 )]
 fn part_one(input: Input) {
     let Input {
@@ -85,7 +85,7 @@ fn part_one(input: Input) {
 
 #[part]
 #[sample(
-    input = "MMMSXXMASM
+    input: "MMMSXXMASM
 MSAMXMSMSA
 AMXSXMAAMM
 MSAMASMSMX
@@ -95,7 +95,7 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX",
-    expected = "9"
+    expected: "9"
 )]
 fn part_two(input: Input) {
     let Input {

@@ -13,8 +13,9 @@ pub fn aoc(input: TokenStream) -> TokenStream {
 
 /// Registers a solution function and generates its sample tests.
 ///
-/// A part must take its input by value and return a value that implements `Display`.
-/// Without a return type, `-> impl Display` is filled in.
+/// - Takes exactly one input type, by value.
+/// - Returns a type that implements [`std::fmt::Display`].
+/// - Without a return type, `-> impl std::fmt::Display` is filled in.
 #[proc_macro_attribute]
 pub fn part(attribute: TokenStream, item: TokenStream) -> TokenStream {
     aoc::part::expand(attribute.into(), item.into())
@@ -22,7 +23,12 @@ pub fn part(attribute: TokenStream, item: TokenStream) -> TokenStream {
         .into()
 }
 
-/// Place it after `#[part]` as `#[sample(input = "...", expected = "...")]`.
+/// Adds a sample test to a `#[part]`.
+///
+/// - Place it after `#[part]`.
+/// - Write it as `#[sample(input: "...", expected: ...)]`.
+/// - `input` must be a `&'static str`.
+/// - `expected` must implement [`std::fmt::Display`].
 #[proc_macro_attribute]
 pub fn sample(attribute: TokenStream, item: TokenStream) -> TokenStream {
     let attribute = proc_macro2::TokenStream::from(attribute);

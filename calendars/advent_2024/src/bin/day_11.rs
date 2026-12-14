@@ -44,21 +44,13 @@ fn blink(input: &Input, times: usize) -> u128 {
 aoc!();
 
 #[part]
-#[sample(input = "125 17", expected = "55312")]
-fn part_one(
-    input @ Input {
-        ..
-    }: Input,
-) {
+#[sample(input: "125 17", expected: "55312")]
+fn part_one(input: Input) {
     blink(&input, 25)
 }
 
 #[part]
-#[sample(input = "125 17", expected = "65601038650482")]
-fn part_two(
-    input @ Input {
-        ..
-    }: Input,
-) {
+#[sample(input: "125 17", expected: "65601038650482")]
+fn part_two(input: Input) {
     blink(&input, 75)
 }

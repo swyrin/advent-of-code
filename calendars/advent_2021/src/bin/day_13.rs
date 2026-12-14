@@ -44,7 +44,7 @@ fn size_wh(points: &[Point]) -> (u32, u32) {
 
 #[part]
 #[sample(
-    input = "6,10
+    input: "6,10
 0,14
 9,10
 0,3
@@ -63,8 +63,8 @@ fn size_wh(points: &[Point]) -> (u32, u32) {
 8,10
 9,0
 
-fold along y=7"
-    expected = "17"
+fold along y=7",
+    expected: "17"
 )]
 fn part_one(
     Input {
@@ -131,7 +131,7 @@ fn part_one(
 
 #[part]
 #[sample(
-    input = "6,10
+    input: "6,10
 0,14
 9,10
 0,3
@@ -152,7 +152,7 @@ fn part_one(
 
 fold along y=7
 fold along x=5",
-    expected = "16"
+    expected: "16"
 )]
 fn full_sample_test(
     Input {

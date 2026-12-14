@@ -27,7 +27,7 @@ fn checksum(disk: &[Option<u64>]) -> u128 {
 aoc!();
 
 #[part]
-#[sample(input = "2333133121414131402", expected = "1928")]
+#[sample(input: "2333133121414131402", expected: "1928")]
 fn part_one(
     Input {
         disk_map,
@@ -58,7 +58,7 @@ fn part_one(
 }
 
 #[part]
-#[sample(input = "2333133121414131402", expected = "2858")]
+#[sample(input: "2333133121414131402", expected: "2858")]
 fn part_two(
     Input {
         disk_map,
