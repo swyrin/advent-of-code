@@ -87,7 +87,7 @@ fn part_one(
 ......#...",
             expected: "41",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     input.walk(None).1.len()
 }
@@ -110,7 +110,7 @@ fn part_two(
 ......#...",
             expected: "6",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     input
         .walk(None)

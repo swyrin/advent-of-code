@@ -59,7 +59,7 @@ p=2,4 v=2,-3
 p=9,5 v=-3,-3",
             expected: "12",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let Input {
         robots,

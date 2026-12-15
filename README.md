@@ -66,11 +66,11 @@ Each `#[part]` will:
 
 - Generate a `#[cfg(test)] mod tests`
 - Turn its optional second parameter into sample tests in that module:
-  `[Sample { input: "...", expected: "..." }, ...]: Samples`.
+  `[Sample { input: "...", expected: "..." }, ...]: [Sample]`.
   - `#[part]` removes the parameter, so the function still takes only the input.
   - It is plain Rust, so rust-analyzer completes `input` and `expected`, and rustfmt formats it.
   - The part's result is compared with `expected` as text, so non-numeric answers work too.
-  - `[]: Samples`, or no second parameter, means no sample tests. No import is needed.
+  - `[]: [Sample]`, or no second parameter, means no sample tests. No import is needed.
 
 ### Minimum working code
 
@@ -91,7 +91,7 @@ fn part_one(
     [
         Sample { input: "1", expected: "1" },
         Sample { input: "2", expected: "2" },
-    ]: Samples,
+    ]: [Sample],
 ) {
     input.numbers[0]
 }

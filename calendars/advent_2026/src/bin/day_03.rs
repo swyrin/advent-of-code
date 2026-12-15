@@ -121,7 +121,7 @@ fn part_one(
 #####",
             expected: "30",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
@@ -264,7 +264,7 @@ fn part_two(
 #######",
             expected: "196",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 

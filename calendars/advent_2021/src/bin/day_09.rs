@@ -23,7 +23,7 @@ fn part_one(
 9899965678",
             expected: "15",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let nrows = grid.len();
     let ncols = grid[0].len();

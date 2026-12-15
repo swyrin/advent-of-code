@@ -10,7 +10,7 @@ pub struct Sample {
 
 /// Take the samples out of a second parameter, then remove that parameter.
 ///
-/// `fn part_one(input: Input, [Sample { input: "...", expected: "..." }]: Samples)`
+/// `fn part_one(input: Input, [Sample { input: "...", expected: "..." }]: [Sample])`
 ///
 /// Literals are valid patterns, so this is plain Rust that the IDE completes and rustfmt formats.
 pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Option<Type>)> {
@@ -29,12 +29,8 @@ pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Opti
     signature.inputs = inputs.into_iter().collect();
 
     let FnArg::Typed(samples) = samples else {
-        return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: Samples`"));
+        return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: [Sample]`"));
     };
-
-    if let Type::Infer(label) = samples.ty.as_ref() {
-        return Err(Error::new_spanned(label, "label the samples parameter `Samples`"));
-    }
 
     let label = *samples.ty;
 

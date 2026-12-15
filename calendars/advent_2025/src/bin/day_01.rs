@@ -29,7 +29,7 @@ R14
 L82",
             expected: "3",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut pos = 50;
     let mut count = 0;
@@ -74,7 +74,7 @@ R14
 L82",
             expected: "6",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut pos: i64 = 50;
     let mut count: i64 = 0;

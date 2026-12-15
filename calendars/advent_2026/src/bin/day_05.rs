@@ -42,7 +42,7 @@ fn part_one(
             input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
             expected: "4268",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let button_presses = 3;
     let mut the_finals: HashSet<u32> = HashSet::new();
@@ -129,7 +129,7 @@ fn part_two(
             input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
             expected: "35332647",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut reachable_screens: HashSet<String> = HashSet::from([String::from("0")]);
     let mut queue: VecDeque<String> = VecDeque::from([String::from("0")]);

@@ -87,17 +87,16 @@ fn generate(
         })
         .collect::<Vec<_>>();
 
-    // The label must be `Samples`. Checking it in real code keeps the user's tokens in the
-    // expansion, so the IDE completes `Samples` there and can hover over it or jump to it.
-    let label_check = label.map(|label| {
+    // The label is not checked, but keeping its tokens in the expansion lets the IDE complete
+    // `Sample` there and hover over it or jump to it.
+    let label = label.map(|label| {
         quote! {
             const _: () = {
                 #[allow(unused_imports)]
-                use ::macros::Samples;
+                use ::macros::Sample;
 
-                const fn is_samples<T: ::macros::IsSamples + ?Sized>() {}
-
-                is_samples::<#label>();
+                #[allow(dead_code)]
+                type Label = #label;
             };
         }
     });
@@ -127,7 +126,7 @@ fn generate(
         mod #support_name {
             use super::*;
 
-            #label_check
+            #label
 
             fn __aoc_assert_display<T: ::std::fmt::Display>(_: &T) {}
 
@@ -168,7 +167,7 @@ mod tests {
                 [
                     Sample { input: "1", expected: "1" },
                     Sample { input: "2", expected: "2" },
-                ]: Samples,
+                ]: [Sample],
             ) -> impl std::fmt::Display {
                 value
             }
@@ -185,7 +184,7 @@ mod tests {
     #[test]
     fn moves_parameter_samples_into_tests() {
         let output = expand(quote! {}, quote! {
-            fn part_one(input: Input, [Sample { input: SAMPLE, expected: "3" }]: Samples) {
+            fn part_one(input: Input, [Sample { input: SAMPLE, expected: "3" }]: [Sample]) {
                 input.value
             }
         })
@@ -198,13 +197,13 @@ mod tests {
         assert!(sample > tests, "the sample should only appear in the tests");
         assert!(output.contains("fn part_one (input : Input)"), "the parameter should be gone");
         assert!(output.contains("use :: macros :: Sample"));
-        assert!(output.contains("is_samples :: < Samples >"));
+        assert!(output.contains("type Label = [Sample]"));
     }
 
     #[test]
     fn accepts_a_single_sample_and_an_empty_list() {
         let single = expand(quote! {}, quote! {
-            fn part_one(input: Input, Sample { input: "1", expected: "1" }: Samples) {
+            fn part_one(input: Input, Sample { input: "1", expected: "1" }: Sample) {
                 input.value
             }
         })
@@ -212,7 +211,7 @@ mod tests {
         .to_string();
 
         let empty = expand(quote! {}, quote! {
-            fn part_one(input: Input, []: Samples) {
+            fn part_one(input: Input, []: [Sample]) {
                 input.value
             }
         })
@@ -225,21 +224,9 @@ mod tests {
     }
 
     #[test]
-    fn rejects_inferred_label() {
-        let error = expand(quote! {}, quote! {
-            fn part_one(input: Input, []: _) {
-                input.value
-            }
-        })
-        .unwrap_err();
-
-        assert!(error.to_string().contains("label the samples parameter `Samples`"));
-    }
-
-    #[test]
     fn rejects_rest_in_sample() {
         let error = expand(quote! {}, quote! {
-            fn part_one(input: Input, [Sample { input: "1", .. }]: Samples) {
+            fn part_one(input: Input, [Sample { input: "1", .. }]: [Sample]) {
                 input.value
             }
         })

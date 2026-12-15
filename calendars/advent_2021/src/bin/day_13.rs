@@ -73,7 +73,7 @@ fn part_one(
 fold along y=7",
             expected: "17",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut dots = dots.clone();
 
@@ -164,7 +164,7 @@ fold along y=7
 fold along x=5",
             expected: "16",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut dots = dots.clone();
 

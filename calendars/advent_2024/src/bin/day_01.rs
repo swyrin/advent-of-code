@@ -23,7 +23,7 @@ fn part_one(
 3   3",
             expected: "11",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let (mut left, mut right): (Vec<u64>, Vec<u64>) = pairs.iter().copied().unzip();
     left.sort_unstable();
@@ -47,7 +47,7 @@ fn part_two(
 3   3",
             expected: "31",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let (left_values, right_values): (Vec<u64>, Vec<u64>) = pairs.iter().copied().unzip();
     let right_counts = right_values.iter().copied().collect::<Counter<u64, u64>>();

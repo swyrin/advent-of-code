@@ -31,7 +31,7 @@ fn part_one(
 01010",
             expected: "198",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let transposed = transpose2(metrics.clone());
 
@@ -80,7 +80,7 @@ fn part_two(
 01010",
             expected: "230",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let transposed = transpose2(metrics.clone());
 

@@ -83,7 +83,7 @@ fn part_one(
 292: 11 6 16 20",
             expected: "3749",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     calibration_result(&input, false)
 }
@@ -105,7 +105,7 @@ fn part_two(
 292: 11 6 16 20",
             expected: "11387",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     calibration_result(&input, true)
 }

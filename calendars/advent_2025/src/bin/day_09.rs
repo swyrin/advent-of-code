@@ -26,7 +26,7 @@ fn part_one(
 7,3",
             expected: "50",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     points
         .iter()
@@ -58,7 +58,7 @@ fn part_two(
 7,3",
             expected: "24",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let points: Vec<Point> =
         points.iter().map(|&(x, y)| point! { x: x as f64, y: y as f64 }).collect();

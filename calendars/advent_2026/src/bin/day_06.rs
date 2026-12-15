@@ -34,7 +34,7 @@ fn part_one(
 8-3",
             expected: "6",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut g: UnGraphMap<usize, ()> = UnGraphMap::new();
 

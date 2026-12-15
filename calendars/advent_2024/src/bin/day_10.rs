@@ -119,7 +119,7 @@ fn part_one(
 10456732",
             expected: "36",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let graph = input.graph();
     let mut total = 0;
@@ -155,7 +155,7 @@ fn part_two(
 10456732",
             expected: "81",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let graph = input.graph();
     let mut memo = HashMap::new();

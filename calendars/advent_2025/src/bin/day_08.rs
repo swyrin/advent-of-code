@@ -68,7 +68,7 @@ fn part_one(
 425,690,689",
             expected: "40",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let edges = sorted_edges(&points);
     let connection_count = if points.len() == 20 { 10 } else { 1000 };
@@ -116,7 +116,7 @@ fn part_two(
 425,690,689",
             expected: "25272",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let edges = sorted_edges(&points);
     let mut components = UnionFind::new(points.len());

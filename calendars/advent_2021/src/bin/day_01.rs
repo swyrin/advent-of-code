@@ -27,7 +27,7 @@ fn part_one(
 263",
             expected: "7",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut increases = 0;
 
@@ -63,7 +63,7 @@ fn part_two(
 263",
             expected: "5",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut increases = 0;
 

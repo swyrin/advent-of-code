@@ -64,7 +64,7 @@ fn part_one(
  2  0 12  3  7",
             expected: "4512",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut boards = boards.clone();
     for call in calls {
@@ -122,7 +122,7 @@ fn part_two(
  2  0 12  3  7",
             expected: "1924",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut boards = boards.clone();
     let mut winning_boards: Vec<usize> = vec![];

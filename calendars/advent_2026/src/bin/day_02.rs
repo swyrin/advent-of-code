@@ -51,7 +51,7 @@ fn part_one(
             input: "vvvvvv",
             expected: "35",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut total_steps = 0usize;
 
@@ -104,7 +104,7 @@ fn part_two(
             input: "roygbvroygbvroygbv",
             expected: "103",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let order =
         [Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet];

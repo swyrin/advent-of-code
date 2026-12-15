@@ -35,7 +35,7 @@ fn part_one(
 ...............",
             expected: "21",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     let mut required_columns = HashSet::new();
     let lines = content.lines();
@@ -100,7 +100,7 @@ fn part_two(
 ...............",
             expected: "40",
         },
-    ]: Samples,
+    ]: [Sample],
 ) {
     // how many rays reach x
     let mut rays: HashMap<usize, u128> = HashMap::new();
