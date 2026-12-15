@@ -1,9 +1,6 @@
 use aoc_prelude::image::{GrayImage, Luma};
 use macros::{AocInput, aoc, part};
 
-const SAMPLE_DIMENSIONS: (i64, i64) = (11, 7);
-const ACTUAL_DIMENSIONS: (i64, i64) = (101, 103);
-
 #[derive(Clone, Copy, Debug)]
 struct Robot {
     position: (i64, i64),
@@ -17,18 +14,6 @@ struct Input {
             => Robot { position: (x, y), velocity: (vx, vy) }
     ))]
     pub(crate) robots: Vec<Robot>,
-}
-
-impl Input {
-    fn dimensions(&self) -> (i64, i64) {
-        if self.robots.iter().all(|robot| {
-            robot.position.0 < SAMPLE_DIMENSIONS.0 && robot.position.1 < SAMPLE_DIMENSIONS.1
-        }) {
-            SAMPLE_DIMENSIONS
-        } else {
-            ACTUAL_DIMENSIONS
-        }
-    }
 }
 
 fn position_at(robot: Robot, seconds: i64, (width, height): (i64, i64)) -> (u32, u32) {
@@ -65,13 +50,14 @@ p=9,5 v=-3,-3",
         robots,
     } = &input;
 
-    let dimensions = input.dimensions();
+    // The sample room is 11 wide and 7 tall; the real one is 101 by 103.
+    let (width, height) = if cfg!(test) { (11, 7) } else { (101, 103) };
     let mut quadrants = [0_u64; 4];
-    let middle_x = (dimensions.0 / 2) as u32;
-    let middle_y = (dimensions.1 / 2) as u32;
+    let middle_x = (width / 2) as u32;
+    let middle_y = (height / 2) as u32;
 
     for &robot in robots {
-        let (x, y) = position_at(robot, 100, dimensions);
+        let (x, y) = position_at(robot, 100, (width, height));
         let quadrant = match (x.cmp(&middle_x), y.cmp(&middle_y)) {
             (std::cmp::Ordering::Less, std::cmp::Ordering::Less) => Some(0),
             (std::cmp::Ordering::Greater, std::cmp::Ordering::Less) => Some(1),
@@ -94,14 +80,15 @@ fn part_two(input: Input) {
         robots,
     } = &input;
 
-    let dimensions = input.dimensions();
+    // The sample room is 11 wide and 7 tall; the real one is 101 by 103.
+    let (width, height) = if cfg!(test) { (11, 7) } else { (101, 103) };
     let seconds = 7000;
 
     for second in 1..=seconds {
-        let mut canvas = GrayImage::from_pixel(dimensions.0 as u32, dimensions.1 as u32, Luma([0]));
+        let mut canvas = GrayImage::from_pixel(width as u32, height as u32, Luma([0]));
 
         for &robot in robots {
-            let (x, y) = position_at(robot, second, dimensions);
+            let (x, y) = position_at(robot, second, (width, height));
 
             canvas.put_pixel(x, y, Luma([255]));
         }
