@@ -57,7 +57,7 @@ egadfb cdbfeg cegd fecab cgb gbdefca cg fgcdab egfdb bfceg | gbdfcae bgc cg cgb
 gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce",
             expected: "26",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     patterns
         .iter()
@@ -106,7 +106,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
                 "acedgfb cdfbe gcdfa fbcad dab cefabd cdfgeb eafb cagedb ab | cdfeb fcadb cdfeb cdbaf",
             expected: "5353",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut total = 0usize;
 

@@ -77,7 +77,7 @@ Button B: X+27, Y+71
 Prize: X=18641, Y=10279",
             expected: "480",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     total_cost(&input, 0, Some(100))
 }
@@ -105,7 +105,7 @@ Button B: X+27, Y+71
 Prize: X=18641, Y=10279",
             expected: "875318608908",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     total_cost(&input, 10_000_000_000_000, None)
 }

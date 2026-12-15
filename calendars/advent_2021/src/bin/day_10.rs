@@ -40,7 +40,7 @@ fn part_one(
 <{([{{}}[<[[[<>{}]]]>[]]",
             expected: "26397",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut total = 0;
 
@@ -104,7 +104,7 @@ fn part_two(
 <{([{{}}[<[[[<>{}]]]>[]]",
             expected: "288957",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut scores = vec![];
 

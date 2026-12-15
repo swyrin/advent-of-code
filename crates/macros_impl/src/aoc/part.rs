@@ -224,6 +224,21 @@ mod tests {
     }
 
     #[test]
+    fn blankets_an_inferred_samples_label() {
+        let output = expand(quote! {}, quote! {
+            fn part_one(input: Input, [Sample { input: "1", expected: "1" }]: _) {
+                input.value
+            }
+        })
+        .unwrap()
+        .to_string();
+
+        assert!(output.contains("sample_0"));
+        assert!(output.contains("fn part_one (input : Input)"));
+        assert!(!output.contains("type Label"), "`_` must not reach the expansion as a type");
+    }
+
+    #[test]
     fn rejects_rest_in_sample() {
         let error = expand(quote! {}, quote! {
             fn part_one(input: Input, [Sample { input: "1", .. }]: [Sample]) {

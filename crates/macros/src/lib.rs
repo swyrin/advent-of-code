@@ -21,15 +21,15 @@ inventory::collect!(AocPart);
 ///     [
 ///         Sample { input: "1 2 3", expected: "6" },
 ///         Sample { input: "4", expected: "4" },
-///     ]: [Sample],
+///     ]: _,
 /// ) {
 ///     ...
 /// }
 /// ```
 ///
-/// - Write samples as the part's optional second parameter, labelled `[Sample]`.
+/// - Write samples as the part's optional second parameter, typed `_` (or `[Sample]`).
 /// - `#[part]` removes that parameter and turns each `Sample` into a test.
-/// - `[]: [Sample]`, or no second parameter at all, means no sample tests.
+/// - `[]: _`, or no second parameter at all, means no sample tests.
 /// - The part's result is compared with `expected` as text, so any answer works: `"42"`,
 ///   `"10185,13797"`.
 /// - No import needed: `#[part]` brings `Sample` into scope for it.

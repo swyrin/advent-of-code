@@ -31,7 +31,7 @@ fn part_one(
 32",
             expected: "3",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     numbers.iter().filter(|&number| ranges.contains(*number)).count()
 }
@@ -56,7 +56,7 @@ fn part_two(
 32",
             expected: "14",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     ranges.len()
 }

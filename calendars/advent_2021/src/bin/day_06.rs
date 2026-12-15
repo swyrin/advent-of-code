@@ -67,7 +67,7 @@ fn part_one(
             input: "3,4,3,1,2",
             expected: "5934",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     simulate(&numbers, 80)
 }
@@ -82,7 +82,7 @@ fn part_two(
             input: "3,4,3,1,2",
             expected: "26984457539",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     simulate(&numbers, 256)
 }

@@ -37,7 +37,7 @@ down 8
 forward 2",
             expected: "150",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
@@ -71,7 +71,7 @@ down 8
 forward 2",
             expected: "900",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut aim = 0;
     let mut horizontal_changes: Vec<i32> = vec![];

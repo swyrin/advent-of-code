@@ -99,7 +99,7 @@ fn part_one(
 97,13,75,29,47",
             expected: "143",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     updates
         .iter()
@@ -147,7 +147,7 @@ fn part_two(
 97,13,75,29,47",
             expected: "123",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     updates
         .iter()

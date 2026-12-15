@@ -71,7 +71,7 @@ fn part_one(
 5,5 -> 8,2",
             expected: "5",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut points: Vec<Point> = vec![];
 
@@ -106,7 +106,7 @@ fn part_two(
 5,5 -> 8,2",
             expected: "12",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut points: Vec<Point> = vec![];
 

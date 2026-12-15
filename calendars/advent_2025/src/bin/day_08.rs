@@ -68,7 +68,7 @@ fn part_one(
 425,690,689",
             expected: "40",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let edges = sorted_edges(&points);
     // The sample connects its 10 closest pairs; the real input connects 1000.
@@ -117,7 +117,7 @@ fn part_two(
 425,690,689",
             expected: "25272",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let edges = sorted_edges(&points);
     let mut components = UnionFind::new(points.len());

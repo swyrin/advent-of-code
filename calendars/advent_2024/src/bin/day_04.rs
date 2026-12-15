@@ -58,7 +58,7 @@ MAMMMXMMMM
 MXMXAXMASX",
             expected: "18",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let Input {
         grid,
@@ -106,7 +106,7 @@ MAMMMXMMMM
 MXMXAXMASX",
             expected: "9",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let Input {
         grid,

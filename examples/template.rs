@@ -26,7 +26,7 @@ fn part_one(
             input: "69",
             expected: "69",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     69
 }
@@ -41,7 +41,7 @@ fn part_two(
             input: "420",
             expected: "420",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     420
 }

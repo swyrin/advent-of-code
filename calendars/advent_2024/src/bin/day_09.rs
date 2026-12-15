@@ -36,7 +36,7 @@ fn part_one(
             input: "2333133121414131402",
             expected: "1928",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut disk = expand(&disk_map);
 
@@ -72,7 +72,7 @@ fn part_two(
             input: "2333133121414131402",
             expected: "2858",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut disk = expand(&disk_map);
     let file_count = disk_map.len().div_ceil(2);

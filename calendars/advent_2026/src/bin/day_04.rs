@@ -45,7 +45,7 @@ o??v???y
 ???",
             expected: "16",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut count = 0;
 
@@ -113,7 +113,7 @@ b?g??
 ?r??v?r",
             expected: "16",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut count = 0;
 

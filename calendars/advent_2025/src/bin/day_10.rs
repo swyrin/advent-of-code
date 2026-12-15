@@ -78,7 +78,7 @@ fn part_one(
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}",
             expected: "7",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     machines.iter().map(fewest_presses).sum::<usize>()
 }
@@ -96,7 +96,7 @@ fn part_two(
 [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}",
             expected: "33",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut total = 0_u128;
 

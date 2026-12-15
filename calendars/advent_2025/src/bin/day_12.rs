@@ -81,7 +81,7 @@ fn part_one(
 12x5: 1 0 1 0 3 2",
             expected: "3",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let Input {
         boards, ..

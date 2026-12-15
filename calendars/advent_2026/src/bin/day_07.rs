@@ -119,7 +119,7 @@ F is at 9960,13817
 D is between E and B",
             expected: "10185,13797",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let key = String::from("SHOVEL");
 
@@ -149,7 +149,7 @@ D is between E and B",
 // D is between E and B",
 //             expected: "10185,13797",
 //         },
-//     ]: [Sample],
+//     ]: _,
 #[part]
 fn part_two(
     Input {

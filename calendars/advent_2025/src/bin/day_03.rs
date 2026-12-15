@@ -20,7 +20,7 @@ fn part_one(
 818181911112111",
             expected: "357",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut total: usize = 0;
 
@@ -81,7 +81,7 @@ fn part_two(
 818181911112111",
             expected: "3121910778619",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     // can't believe we jumped from 2 to 12, smh.
     let mut total: i128 = 0;

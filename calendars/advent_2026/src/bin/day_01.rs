@@ -40,7 +40,7 @@ fn part_one(
 76",
             expected: "186276",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let numbers = numbers.clone();
 
@@ -83,7 +83,7 @@ fn part_two(
 76",
             expected: "193050",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let numbers = numbers.clone();
 

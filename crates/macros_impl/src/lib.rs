@@ -16,8 +16,9 @@ pub fn aoc(input: TokenStream) -> TokenStream {
 /// - Takes exactly one input type, by value.
 /// - Returns a type that implements [`std::fmt::Display`].
 /// - Without a return type, `-> impl std::fmt::Display` is filled in.
-/// - An optional second parameter, `[Sample { input: "...", expected: "..." }, ...]: [Sample]`, is
-///   removed and each `Sample` becomes a test.
+/// - An optional second parameter, `[Sample { input: "...", expected: "..." }, ...]: _`, is removed
+///   and each `Sample` becomes a test.
+/// - `_` as that parameter's type stands for `[Sample]`, which can also be written out.
 #[proc_macro_attribute]
 pub fn part(attribute: TokenStream, item: TokenStream) -> TokenStream {
     aoc::part::expand(attribute.into(), item.into())

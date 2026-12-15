@@ -51,7 +51,7 @@ fn part_one(
             input: "125 17",
             expected: "55312",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     blink(&input, 25)
 }
@@ -64,7 +64,7 @@ fn part_two(
             input: "125 17",
             expected: "65601038650482",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     blink(&input, 75)
 }

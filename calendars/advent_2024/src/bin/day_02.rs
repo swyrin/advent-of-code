@@ -35,7 +35,7 @@ fn part_one(
 1 3 6 7 9",
             expected: "2",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     reports.iter().filter(|report| is_safe(report)).count()
 }
@@ -55,7 +55,7 @@ fn part_two(
 1 3 6 7 9",
             expected: "4",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     reports
         .iter()

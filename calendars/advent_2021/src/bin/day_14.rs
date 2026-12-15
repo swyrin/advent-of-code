@@ -43,7 +43,7 @@ CC -> N
 CN -> C",
             expected: "1588",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
@@ -158,7 +158,7 @@ CC -> N
 CN -> C",
             expected: "2188189693529",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();

@@ -41,7 +41,7 @@ hhh: ccc fff iii
 iii: out",
             expected: "5",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut graph = DiGraph::<String, ()>::new();
     let mut node_indices: HashMap<String, NodeIndex> = HashMap::new();
@@ -88,7 +88,7 @@ ggg: out
 hhh: out",
             expected: "2",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let connections: HashMap<_, _> =
         entries.iter().map(|entry| (entry.from.clone(), entry.neighbors.clone())).collect();

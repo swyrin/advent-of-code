@@ -88,7 +88,7 @@ fn part_one(
 @.@.@@@.@.",
             expected: "13",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     removable_rolls(&grid).len()
 }
@@ -113,7 +113,7 @@ fn part_two(
 @.@.@@@.@.",
             expected: "43",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut grid = grid.clone();
     let mut destroy_count = 0;

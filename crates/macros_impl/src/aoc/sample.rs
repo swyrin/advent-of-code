@@ -10,7 +10,7 @@ pub struct Sample {
 
 /// Take the samples out of a second parameter, then remove that parameter.
 ///
-/// `fn part_one(input: Input, [Sample { input: "...", expected: "..." }]: [Sample])`
+/// `fn part_one(input: Input, [Sample { input: "...", expected: "..." }]: _)`
 ///
 /// Literals are valid patterns, so this is plain Rust that the IDE completes and rustfmt formats.
 pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Option<Type>)> {
@@ -29,10 +29,14 @@ pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Opti
     signature.inputs = inputs.into_iter().collect();
 
     let FnArg::Typed(samples) = samples else {
-        return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: [Sample]`"));
+        return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: _`"));
     };
 
-    let label = *samples.ty;
+    // `_` stands for `[Sample]`, the way a missing return type stands for `impl Display`.
+    let label = match *samples.ty {
+        Type::Infer(_) => None,
+        label => Some(label),
+    };
 
     let patterns = match *samples.pat {
         Pat::Slice(slice) => slice.elems.into_iter().collect::<Vec<_>>(),
@@ -59,7 +63,7 @@ pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Opti
         })
         .collect::<syn::Result<Vec<_>>>()?;
 
-    Ok((samples, Some(label)))
+    Ok((samples, label))
 }
 
 /// Turn a `Sample { ... }` pattern into the matching expression.

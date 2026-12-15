@@ -78,7 +78,7 @@ fn part_one(
 ............",
             expected: "14",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
@@ -114,7 +114,7 @@ fn part_two(
 ............",
             expected: "34",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();

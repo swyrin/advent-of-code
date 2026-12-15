@@ -131,7 +131,7 @@ MIIISIJEEE
 MMMISSJEEE",
             expected: "1930",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     input.regions().into_iter().map(|region| region.len() * perimeter(&region)).sum::<usize>()
 }
@@ -154,7 +154,7 @@ MIIISIJEEE
 MMMISSJEEE",
             expected: "1206",
         },
-    ]: [Sample],
+    ]: _,
 ) {
     input.regions().into_iter().map(|region| region.len() * side_count(&region)).sum::<usize>()
 }
