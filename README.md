@@ -54,18 +54,13 @@ with `input.txt` reading and processing every time. This macro alone will collec
 
 Each `#[part]` function must:
 
-- Not:
-  - `extern "C"` because why would you do that?
-  - `unsafe`, ensured(TM) by Clippy
-  - `async`
-  - `const`, [I am not stuttering](https://doc.rust-lang.org/reference/const_eval.html#const-functions)
-  - Having generic, like `part_one<T>(input: T)`, had enough w/ lifetimes.
-  - Having variadic, like `part_one(input: Input, ...)`
-- Have ONE parameter, that is the owned input type (no `&`).
-- The input type must [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html)
+- Take ONE input parameter, by value (no `&`), plus the optional samples parameter.
+- Have an input type that [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html)
   - `#[derive(AocInput)]` will do that one for you.
-- The return value of that function must [`impl std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
+- Return a value that [`impl std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
   - Leave the return type out and `#[part]` fills in `-> impl std::fmt::Display` for you.
+
+Anything else (`const`, `async`, `unsafe`, generics...) is up to the compiler.
 
 Each `#[part]` will:
 

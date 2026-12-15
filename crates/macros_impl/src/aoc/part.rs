@@ -17,38 +17,9 @@ pub fn expand(attribute: TokenStream, item: TokenStream) -> syn::Result<TokenStr
     Ok(generate(function, input_type, samples, label))
 }
 
+/// The part's input type. Everything else about the function is left to the compiler.
 fn input_type(function: &ItemFn) -> syn::Result<Type> {
     let signature = &function.sig;
-
-    if signature.constness.is_some() {
-        return Err(Error::new_spanned(signature, "#[part] functions cannot be const"));
-    }
-
-    if signature.asyncness.is_some() {
-        return Err(Error::new_spanned(signature, "#[part] functions cannot be async"));
-    }
-
-    if matches!(signature.safety, syn::Safety::Unsafe(_)) {
-        return Err(Error::new_spanned(signature, "#[part] functions cannot be unsafe"));
-    }
-
-    if signature.abi.is_some() {
-        return Err(Error::new_spanned(signature, "#[part] functions cannot use an ABI"));
-    }
-
-    if !signature.generics.params.is_empty() {
-        return Err(Error::new_spanned(signature, "#[part] functions cannot be generic"));
-    }
-
-    if matches!(
-        &signature.output,
-        ReturnType::Type(_, output) if matches!(output.as_ref(), Type::Tuple(tuple) if tuple.elems.is_empty())
-    ) {
-        return Err(Error::new_spanned(
-            &signature.output,
-            "#[part] functions must return a type that implements the `std::fmt::Display` trait",
-        ));
-    }
 
     let (Some(syn::FnArg::Typed(argument)), 1, None) =
         (signature.inputs.first(), signature.inputs.len(), &signature.variadic)
@@ -148,7 +119,6 @@ fn generate(
     };
 
     quote! {
-        #[forbid(unsafe_code)]
         // `#[part]` requires the input by value, so this lint cannot be acted on.
         #[allow(clippy::needless_pass_by_value)]
         #function
@@ -306,17 +276,17 @@ mod tests {
     }
 
     #[test]
-    fn rejects_unit_return() {
-        let error = expand(quote! {}, quote! {
-            fn part_one(input: Input) -> () {}
-        })
-        .unwrap_err();
-
-        assert!(
-            error
-                .to_string()
-                .contains("must return a type that implements the `std::fmt::Display` trait")
-        );
+    fn leaves_the_rest_of_the_signature_alone() {
+        for function in [
+            quote! { const fn part_one(input: Input) -> u64 { input.value } },
+            quote! { async fn part_one(input: Input) -> u64 { input.value } },
+            quote! { unsafe fn part_one(input: Input) -> u64 { input.value } },
+            quote! { extern "C" fn part_one(input: Input) -> u64 { input.value } },
+            quote! { fn part_one<T>(input: Input) -> u64 { input.value } },
+            quote! { fn part_one(input: Input) -> () {} },
+        ] {
+            assert!(expand(quote! {}, function).is_ok());
+        }
     }
 
     #[test]
