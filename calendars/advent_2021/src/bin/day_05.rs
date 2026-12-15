@@ -1,6 +1,6 @@
 use aoc_prelude::counter::Counter;
 use aoc_prelude::num::integer::gcd;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
 struct Point(i32, i32);
@@ -52,8 +52,14 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "0,9 -> 5,9
+fn part_one(
+    Input {
+        segments,
+    }: Input,
+    [
+        Sample {
+            input:
+                "0,9 -> 5,9
 8,0 -> 0,8
 9,4 -> 3,4
 2,2 -> 2,1
@@ -63,12 +69,9 @@ aoc!();
 3,4 -> 1,4
 0,0 -> 8,8
 5,5 -> 8,2",
-    expected: "5"
-)]
-fn part_one(
-    Input {
-        segments,
-    }: Input,
+            expected: "5",
+        },
+    ]: Samples,
 ) {
     let mut points: Vec<Point> = vec![];
 
@@ -84,8 +87,14 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "0,9 -> 5,9
+fn part_two(
+    Input {
+        segments,
+    }: Input,
+    [
+        Sample {
+            input:
+                "0,9 -> 5,9
 8,0 -> 0,8
 9,4 -> 3,4
 2,2 -> 2,1
@@ -95,12 +104,9 @@ fn part_one(
 3,4 -> 1,4
 0,0 -> 8,8
 5,5 -> 8,2",
-    expected: "12"
-)]
-fn part_two(
-    Input {
-        segments,
-    }: Input,
+            expected: "12",
+        },
+    ]: Samples,
 ) {
     let mut points: Vec<Point> = vec![];
 

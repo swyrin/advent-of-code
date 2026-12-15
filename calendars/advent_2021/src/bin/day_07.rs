@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -9,11 +9,16 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(input: "16,1,2,0,4,2,7,1,2,14", expected: "37")]
 fn part_one(
     Input {
         numbers,
     }: Input,
+    [
+        Sample {
+            input: "16,1,2,0,4,2,7,1,2,14",
+            expected: "37",
+        },
+    ]: Samples,
 ) {
     let mut sorted = numbers.clone();
     sorted.sort();
@@ -31,10 +36,14 @@ fn part_one(
 }
 
 // #[part]
-// #[sample(
-//     input: "16,1,2,0,4,2,7,1,2,14",
-//     expected: "168"
-// )]
-// fn part_two(Input { .. }: Input) {
+// fn part_two(
+//     Input { .. }: Input,
+//     [
+//         Sample {
+//             input: "16,1,2,0,4,2,7,1,2,14",
+//             expected: "168",
+//         },
+//     ]: Samples,
+// ) {
 //     420
 // }

@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -11,8 +11,13 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "L68
+fn part_one(
+    Input {
+        moves,
+    }: Input,
+    [
+        Sample {
+            input: "L68
 L30
 R48
 L5
@@ -22,12 +27,9 @@ L1
 L99
 R14
 L82",
-    expected: "3"
-)]
-fn part_one(
-    Input {
-        moves,
-    }: Input,
+            expected: "3",
+        },
+    ]: Samples,
 ) {
     let mut pos = 50;
     let mut count = 0;
@@ -54,8 +56,13 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "L68
+fn part_two(
+    Input {
+        moves,
+    }: Input,
+    [
+        Sample {
+            input: "L68
 L30
 R48
 L5
@@ -65,12 +72,9 @@ L1
 L99
 R14
 L82",
-    expected: "6"
-)]
-fn part_two(
-    Input {
-        moves,
-    }: Input,
+            expected: "6",
+        },
+    ]: Samples,
 ) {
     let mut pos: i64 = 50;
     let mut count: i64 = 0;

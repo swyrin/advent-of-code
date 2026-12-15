@@ -1,5 +1,5 @@
 use aoc_prelude::swiss_knife::matrix_traversal::neighbors::adjacent_neighbors;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -10,18 +10,20 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "2199943210
-3987894921
-9856789892
-8767896789
-9899965678",
-    expected: "15"
-)]
 fn part_one(
     Input {
         grid,
     }: Input,
+    [
+        Sample {
+            input: "2199943210
+3987894921
+9856789892
+8767896789
+9899965678",
+            expected: "15",
+        },
+    ]: Samples,
 ) {
     let nrows = grid.len();
     let ncols = grid[0].len();

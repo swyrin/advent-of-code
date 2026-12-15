@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -69,8 +69,14 @@ fn removable_rolls(grid: &[Vec<char>]) -> Vec<(usize, usize)> {
 aoc!();
 
 #[part]
-#[sample(
-    input: "..@@.@@@@.
+fn part_one(
+    Input {
+        grid,
+    }: Input,
+    [
+        Sample {
+            input:
+                "..@@.@@@@.
 @@@.@.@.@@
 @@@@@.@.@@
 @.@@@@..@.
@@ -80,19 +86,22 @@ aoc!();
 @.@@@.@@@@
 .@@@@@@@@.
 @.@.@@@.@.",
-    expected: "13"
-)]
-fn part_one(
-    Input {
-        grid,
-    }: Input,
+            expected: "13",
+        },
+    ]: Samples,
 ) {
     removable_rolls(&grid).len()
 }
 
 #[part]
-#[sample(
-    input: "..@@.@@@@.
+fn part_two(
+    Input {
+        grid,
+    }: Input,
+    [
+        Sample {
+            input:
+                "..@@.@@@@.
 @@@.@.@.@@
 @@@@@.@.@@
 @.@@@@..@.
@@ -102,12 +111,9 @@ fn part_one(
 @.@@@.@@@@
 .@@@@@@@@.
 @.@.@@@.@.",
-    expected: "43"
-)]
-fn part_two(
-    Input {
-        grid,
-    }: Input,
+            expected: "43",
+        },
+    ]: Samples,
 ) {
     let mut grid = grid.clone();
     let mut destroy_count = 0;

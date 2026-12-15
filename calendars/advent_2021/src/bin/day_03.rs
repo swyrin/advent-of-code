@@ -1,7 +1,7 @@
 use aoc_prelude::counter::Counter;
 use aoc_prelude::swiss_knife::math::bin2dec::bin_convert_to_dec_be;
 use aoc_prelude::swiss_knife::math::linalg::transpose2;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -11,8 +11,13 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "00100
+fn part_one(
+    Input {
+        metrics,
+    }: Input,
+    [
+        Sample {
+            input: "00100
 11110
 10110
 10111
@@ -24,12 +29,9 @@ aoc!();
 11001
 00010
 01010",
-    expected: "198"
-)]
-fn part_one(
-    Input {
-        metrics,
-    }: Input,
+            expected: "198",
+        },
+    ]: Samples,
 ) {
     let transposed = transpose2(metrics.clone());
 
@@ -58,8 +60,13 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "00100
+fn part_two(
+    Input {
+        metrics,
+    }: Input,
+    [
+        Sample {
+            input: "00100
 11110
 10110
 10111
@@ -71,12 +78,9 @@ fn part_one(
 11001
 00010
 01010",
-    expected: "230"
-)]
-fn part_two(
-    Input {
-        metrics,
-    }: Input,
+            expected: "230",
+        },
+    ]: Samples,
 ) {
     let transposed = transpose2(metrics.clone());
 

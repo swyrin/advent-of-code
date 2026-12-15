@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -67,8 +67,12 @@ fn calibration_result(input: &Input, allow_concatenation: bool) -> u128 {
 aoc!();
 
 #[part]
-#[sample(
-    input: "190: 10 19
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "190: 10 19
 3267: 81 40 27
 83: 17 5
 156: 15 6
@@ -77,15 +81,20 @@ aoc!();
 192: 17 8 14
 21037: 9 7 18 13
 292: 11 6 16 20",
-    expected: "3749"
-)]
-fn part_one(input: Input) {
+            expected: "3749",
+        },
+    ]: Samples,
+) {
     calibration_result(&input, false)
 }
 
 #[part]
-#[sample(
-    input: "190: 10 19
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input:
+                "190: 10 19
 3267: 81 40 27
 83: 17 5
 156: 15 6
@@ -94,8 +103,9 @@ fn part_one(input: Input) {
 192: 17 8 14
 21037: 9 7 18 13
 292: 11 6 16 20",
-    expected: "11387"
-)]
-fn part_two(input: Input) {
+            expected: "11387",
+        },
+    ]: Samples,
+) {
     calibration_result(&input, true)
 }

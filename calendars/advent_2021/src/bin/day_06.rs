@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -58,21 +58,31 @@ fn simulate(numbers: &[i64], days: i64) -> i64 {
 aoc!();
 
 #[part]
-#[sample(input: "3,4,3,1,2", expected: "5934")]
 fn part_one(
     Input {
         numbers,
     }: Input,
+    [
+        Sample {
+            input: "3,4,3,1,2",
+            expected: "5934",
+        },
+    ]: Samples,
 ) {
     simulate(&numbers, 80)
 }
 
 #[part]
-#[sample(input: "3,4,3,1,2", expected: "26984457539")]
 fn part_two(
     Input {
         numbers,
     }: Input,
+    [
+        Sample {
+            input: "3,4,3,1,2",
+            expected: "26984457539",
+        },
+    ]: Samples,
 ) {
     simulate(&numbers, 256)
 }

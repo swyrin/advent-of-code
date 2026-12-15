@@ -10,7 +10,7 @@ use aoc_prelude::good_lp::{
     microlp,
     variable,
 };
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Call {
@@ -102,8 +102,14 @@ fn resolve_reverse(key: &str, table: &HashMap<&str, Vec<&Call>>) -> Option<(i32,
 }
 
 #[part]
-#[sample(
-    input: r"A is at 10606,13707
+fn part_one(
+    Input {
+        calls,
+    }: Input,
+    [
+        Sample {
+            input:
+                r"A is at 10606,13707
 B is +17,-161 from A
 C is -91,+60 from D
 E is at 10379,13888
@@ -111,12 +117,9 @@ G is +0,-0 from H
 SHOVEL is between F and C
 F is at 9960,13817
 D is between E and B",
-    expected: "10185,13797"
-)]
-fn part_one(
-    Input {
-        calls,
-    }: Input,
+            expected: "10185,13797",
+        },
+    ]: Samples,
 ) {
     let key = String::from("SHOVEL");
 
@@ -134,9 +137,9 @@ fn part_one(
     }
 }
 
-#[part]
-// #[sample(
-//     input: r"A is at 10606,13707
+//     [
+//         Sample {
+//             input: r"A is at 10606,13707
 // B is +17,-161 from A
 // C is -91,+60 from D
 // E is at 10379,13888
@@ -144,8 +147,10 @@ fn part_one(
 // SHOVEL is between F and C
 // F is at 9960,13817
 // D is between E and B",
-//     expected: "10185,13797"
-// )]
+//             expected: "10185,13797",
+//         },
+//     ]: Samples,
+#[part]
 fn part_two(
     Input {
         calls,

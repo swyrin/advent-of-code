@@ -1,5 +1,5 @@
 use aoc_prelude::counter::Counter;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 aoc!();
 
@@ -30,14 +30,28 @@ struct Input {
 }
 
 #[part]
-#[sample(input: "obbvb", expected: "16")]
-#[sample(input: "roygbv", expected: "11")]
-#[sample(input: "vbgyor", expected: "30")]
-#[sample(input: "vvvvvv", expected: "35")]
 fn part_one(
     Input {
         colors,
     }: Input,
+    [
+        Sample {
+            input: "obbvb",
+            expected: "16",
+        },
+        Sample {
+            input: "roygbv",
+            expected: "11",
+        },
+        Sample {
+            input: "vbgyor",
+            expected: "30",
+        },
+        Sample {
+            input: "vvvvvv",
+            expected: "35",
+        },
+    ]: Samples,
 ) {
     let mut total_steps = 0usize;
 
@@ -69,14 +83,28 @@ fn part_one(
 }
 
 #[part]
-#[sample(input: "rybryb", expected: "32")]
-#[sample(input: "vrvbvg", expected: "33")]
-#[sample(input: "groovyyoyo", expected: "55")]
-#[sample(input: "roygbvroygbvroygbv", expected: "103")]
 fn part_two(
     Input {
         colors,
     }: Input,
+    [
+        Sample {
+            input: "rybryb",
+            expected: "32",
+        },
+        Sample {
+            input: "vrvbvg",
+            expected: "33",
+        },
+        Sample {
+            input: "groovyyoyo",
+            expected: "55",
+        },
+        Sample {
+            input: "roygbvroygbvroygbv",
+            expected: "103",
+        },
+    ]: Samples,
 ) {
     let order =
         [Color::Red, Color::Orange, Color::Yellow, Color::Green, Color::Blue, Color::Violet];

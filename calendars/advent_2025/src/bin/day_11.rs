@@ -3,7 +3,7 @@ use std::hash::RandomState;
 
 use aoc_prelude::petgraph::algo::all_simple_paths;
 use aoc_prelude::petgraph::graph::{DiGraph, NodeIndex};
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Debug, Clone)]
 struct Adjacent {
@@ -22,8 +22,14 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "aaa: you hhh
+fn part_one(
+    Input {
+        entries,
+    }: Input,
+    [
+        Sample {
+            input:
+                "aaa: you hhh
 you: bbb ccc
 bbb: ddd eee
 ccc: ddd eee fff
@@ -33,12 +39,9 @@ fff: out
 ggg: out
 hhh: ccc fff iii
 iii: out",
-    expected: "5"
-)]
-fn part_one(
-    Input {
-        entries,
-    }: Input,
+            expected: "5",
+        },
+    ]: Samples,
 ) {
     let mut graph = DiGraph::<String, ()>::new();
     let mut node_indices: HashMap<String, NodeIndex> = HashMap::new();
@@ -63,8 +66,14 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "svr: aaa bbb
+fn part_two(
+    Input {
+        entries,
+    }: Input,
+    [
+        Sample {
+            input:
+                "svr: aaa bbb
 aaa: fft
 fft: ccc
 bbb: tty
@@ -77,12 +86,9 @@ dac: fff
 fff: ggg hhh
 ggg: out
 hhh: out",
-    expected: "2"
-)]
-fn part_two(
-    Input {
-        entries,
-    }: Input,
+            expected: "2",
+        },
+    ]: Samples,
 ) {
     let connections: HashMap<_, _> =
         entries.iter().map(|entry| (entry.from.clone(), entry.neighbors.clone())).collect();

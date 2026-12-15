@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -41,8 +41,12 @@ fn cell(grid: &[Vec<u8>], row: isize, column: isize) -> Option<u8> {
 aoc!();
 
 #[part]
-#[sample(
-    input: "MMMSXXMASM
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "MMMSXXMASM
 MSAMXMSMSA
 AMXSXMAAMM
 MSAMASMSMX
@@ -52,9 +56,10 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX",
-    expected: "18"
-)]
-fn part_one(input: Input) {
+            expected: "18",
+        },
+    ]: Samples,
+) {
     let Input {
         grid,
     } = &input;
@@ -84,8 +89,12 @@ fn part_one(input: Input) {
 }
 
 #[part]
-#[sample(
-    input: "MMMSXXMASM
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input:
+                "MMMSXXMASM
 MSAMXMSMSA
 AMXSXMAAMM
 MSAMASMSMX
@@ -95,9 +104,10 @@ SMSMSASXSS
 SAXAMASAAA
 MAMMMXMMMM
 MXMXAXMASX",
-    expected: "9"
-)]
-fn part_two(input: Input) {
+            expected: "9",
+        },
+    ]: Samples,
+) {
     let Input {
         grid,
     } = &input;

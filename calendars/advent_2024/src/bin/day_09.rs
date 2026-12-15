@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -27,11 +27,16 @@ fn checksum(disk: &[Option<u64>]) -> u128 {
 aoc!();
 
 #[part]
-#[sample(input: "2333133121414131402", expected: "1928")]
 fn part_one(
     Input {
         disk_map,
     }: Input,
+    [
+        Sample {
+            input: "2333133121414131402",
+            expected: "1928",
+        },
+    ]: Samples,
 ) {
     let mut disk = expand(&disk_map);
 
@@ -58,11 +63,16 @@ fn part_one(
 }
 
 #[part]
-#[sample(input: "2333133121414131402", expected: "2858")]
 fn part_two(
     Input {
         disk_map,
     }: Input,
+    [
+        Sample {
+            input: "2333133121414131402",
+            expected: "2858",
+        },
+    ]: Samples,
 ) {
     let mut disk = expand(&disk_map);
     let file_count = disk_map.len().div_ceil(2);

@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 use crate::Instructions::{Down, Forward, Up};
 
@@ -23,19 +23,21 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "forward 5
+fn part_one(
+    Input {
+        instructions,
+    }: Input,
+    [
+        Sample {
+            input: "forward 5
 down 5
 forward 8
 up 3
 down 8
 forward 2",
-    expected: "150"
-)]
-fn part_one(
-    Input {
-        instructions,
-    }: Input,
+            expected: "150",
+        },
+    ]: Samples,
 ) {
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
@@ -55,19 +57,21 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "forward 5
+fn part_two(
+    Input {
+        instructions,
+    }: Input,
+    [
+        Sample {
+            input: "forward 5
 down 5
 forward 8
 up 3
 down 8
 forward 2",
-    expected: "900"
-)]
-fn part_two(
-    Input {
-        instructions,
-    }: Input,
+            expected: "900",
+        },
+    ]: Samples,
 ) {
     let mut aim = 0;
     let mut horizontal_changes: Vec<i32> = vec![];

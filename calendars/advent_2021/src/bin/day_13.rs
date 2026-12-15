@@ -1,7 +1,7 @@
 use std::collections::HashSet;
 
 use aoc_prelude::image::{GrayImage, Luma};
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub(crate) struct Point {
@@ -43,8 +43,15 @@ fn size_wh(points: &[Point]) -> (u32, u32) {
 }
 
 #[part]
-#[sample(
-    input: "6,10
+fn part_one(
+    Input {
+        dots,
+        folds,
+    }: Input,
+    [
+        Sample {
+            input:
+                "6,10
 0,14
 9,10
 0,3
@@ -64,13 +71,9 @@ fn size_wh(points: &[Point]) -> (u32, u32) {
 9,0
 
 fold along y=7",
-    expected: "17"
-)]
-fn part_one(
-    Input {
-        dots,
-        folds,
-    }: Input,
+            expected: "17",
+        },
+    ]: Samples,
 ) {
     let mut dots = dots.clone();
 
@@ -130,8 +133,15 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "6,10
+fn full_sample_test(
+    Input {
+        dots,
+        folds,
+    }: Input,
+    [
+        Sample {
+            input:
+                "6,10
 0,14
 9,10
 0,3
@@ -152,13 +162,9 @@ fn part_one(
 
 fold along y=7
 fold along x=5",
-    expected: "16"
-)]
-fn full_sample_test(
-    Input {
-        dots,
-        folds,
-    }: Input,
+            expected: "16",
+        },
+    ]: Samples,
 ) {
     let mut dots = dots.clone();
 

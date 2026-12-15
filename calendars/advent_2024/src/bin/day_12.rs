@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 type Position = (isize, isize);
 
@@ -114,8 +114,12 @@ fn side_count(region: &HashSet<Position>) -> usize {
 aoc!();
 
 #[part]
-#[sample(
-    input: "RRRRIICCFF
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "RRRRIICCFF
 RRRRIICCCF
 VVRRRCCFFF
 VVRCCCJFFF
@@ -125,15 +129,20 @@ VVIIICJJEE
 MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE",
-    expected: "1930"
-)]
-fn part_one(input: Input) {
+            expected: "1930",
+        },
+    ]: Samples,
+) {
     input.regions().into_iter().map(|region| region.len() * perimeter(&region)).sum::<usize>()
 }
 
 #[part]
-#[sample(
-    input: "RRRRIICCFF
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input:
+                "RRRRIICCFF
 RRRRIICCCF
 VVRRRCCFFF
 VVRCCCJFFF
@@ -143,8 +152,9 @@ VVIIICJJEE
 MIIIIIJJEE
 MIIISIJEEE
 MMMISSJEEE",
-    expected: "1206"
-)]
-fn part_two(input: Input) {
+            expected: "1206",
+        },
+    ]: Samples,
+) {
     input.regions().into_iter().map(|region| region.len() * side_count(&region)).sum::<usize>()
 }

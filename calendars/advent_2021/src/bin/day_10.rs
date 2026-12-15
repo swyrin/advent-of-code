@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use macros::{aoc, part, sample};
+use macros::{aoc, part};
 
 struct Input {
     pub(crate) patterns: Vec<Vec<char>>,
@@ -21,8 +21,14 @@ impl std::str::FromStr for Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "[({(<(())[]>[[{[]{<()<>>
+fn part_one(
+    Input {
+        patterns,
+    }: Input,
+    [
+        Sample {
+            input:
+                "[({(<(())[]>[[{[]{<()<>>
 [(()[<>])]({[<{<<[]>>(
 {([(<{}[<>[]}>{[]{[(<()>
 (((({<>}<{<{<>}{[]{[]{}
@@ -32,12 +38,9 @@ aoc!();
 [<(<(<(<{}))><([]([]()
 <{([([[(<>()){}]>(<<{{
 <{([{{}}[<[[[<>{}]]]>[]]",
-    expected: "26397"
-)]
-fn part_one(
-    Input {
-        patterns,
-    }: Input,
+            expected: "26397",
+        },
+    ]: Samples,
 ) {
     let mut total = 0;
 
@@ -82,8 +85,14 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "[({(<(())[]>[[{[]{<()<>>
+fn part_two(
+    Input {
+        patterns,
+    }: Input,
+    [
+        Sample {
+            input:
+                "[({(<(())[]>[[{[]{<()<>>
 [(()[<>])]({[<{<<[]>>(
 {([(<{}[<>[]}>{[]{[(<()>
 (((({<>}<{<{<>}{[]{[]{}
@@ -93,12 +102,9 @@ fn part_one(
 [<(<(<(<{}))><([]([]()
 <{([([[(<>()){}]>(<<{{
 <{([{{}}[<[[[<>{}]]]>[]]",
-    expected: "288957"
-)]
-fn part_two(
-    Input {
-        patterns,
-    }: Input,
+            expected: "288957",
+        },
+    ]: Samples,
 ) {
     let mut scores = vec![];
 

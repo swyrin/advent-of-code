@@ -1,5 +1,5 @@
 use aoc_prelude::petgraph::graphmap::UnGraphMap;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 pub(crate) struct Connection {
     from: usize,
@@ -19,20 +19,22 @@ pub(crate) struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: r"7-8
+fn part_one(
+    Input {
+        connections,
+    }: Input,
+    [
+        Sample {
+            input: r"7-8
 6-9,8
 1-4,6
 5-7,6,2
 9-2,4
 3-1
 8-3",
-    expected: "6"
-)]
-fn part_one(
-    Input {
-        connections,
-    }: Input,
+            expected: "6",
+        },
+    ]: Samples,
 ) {
     let mut g: UnGraphMap<usize, ()> = UnGraphMap::new();
 

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use aoc_prelude::itertools::{Itertools, MinMaxResult};
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -15,8 +15,15 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "NNCB
+fn part_one(
+    Input {
+        seed_string,
+        replacements,
+    }: Input,
+    [
+        Sample {
+            input:
+                "NNCB
 
 CH -> B
 HH -> N
@@ -34,13 +41,9 @@ BB -> N
 BC -> B
 CC -> N
 CN -> C",
-    expected: "1588"
-)]
-fn part_one(
-    Input {
-        seed_string,
-        replacements,
-    }: Input,
+            expected: "1588",
+        },
+    ]: Samples,
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
@@ -127,8 +130,15 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "NNCB
+fn part_two(
+    Input {
+        seed_string,
+        replacements,
+    }: Input,
+    [
+        Sample {
+            input:
+                "NNCB
 
 CH -> B
 HH -> N
@@ -146,13 +156,9 @@ BB -> N
 BC -> B
 CC -> N
 CN -> C",
-    expected: "2188189693529"
-)]
-fn part_two(
-    Input {
-        seed_string,
-        replacements,
-    }: Input,
+            expected: "2188189693529",
+        },
+    ]: Samples,
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();

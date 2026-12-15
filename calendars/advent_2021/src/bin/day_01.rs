@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -9,8 +9,13 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "199
+fn part_one(
+    Input {
+        numbers,
+    }: Input,
+    [
+        Sample {
+            input: "199
 200
 208
 210
@@ -20,12 +25,9 @@ aoc!();
 269
 260
 263",
-    expected: "7"
-)]
-fn part_one(
-    Input {
-        numbers,
-    }: Input,
+            expected: "7",
+        },
+    ]: Samples,
 ) {
     let mut increases = 0;
 
@@ -43,8 +45,13 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "199
+fn part_two(
+    Input {
+        numbers,
+    }: Input,
+    [
+        Sample {
+            input: "199
 200
 208
 210
@@ -54,12 +61,9 @@ fn part_one(
 269
 260
 263",
-    expected: "5"
-)]
-fn part_two(
-    Input {
-        numbers,
-    }: Input,
+            expected: "5",
+        },
+    ]: Samples,
 ) {
     let mut increases = 0;
 

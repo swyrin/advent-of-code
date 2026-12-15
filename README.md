@@ -70,16 +70,17 @@ Each `#[part]` function must:
 Each `#[part]` will:
 
 - Generate a `#[cfg(test)] mod tests`
-- Collect its sample tests from `#[sample(...)]`s placed
-  underneath & write directly to that module.
-  - Write them as `#[sample(input: "...", expected: ...)]`: the arguments are the fields of
-    `macros::Sample`, so the compiler checks that `input` is a `&str` and that `expected`
-    implements `Display`.
+- Turn its optional second parameter into sample tests in that module:
+  `[Sample { input: "...", expected: "..." }, ...]: Samples`.
+  - `#[part]` removes the parameter, so the function still takes only the input.
+  - It is plain Rust, so rust-analyzer completes `input` and `expected`, and rustfmt formats it.
+  - The part's result is compared with `expected` as text, so non-numeric answers work too.
+  - `[]: Samples`, or no second parameter, means no sample tests. No import is needed.
 
 ### Minimum working code
 
 ```rust
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -90,9 +91,13 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(input: "1", expected: 1)]
-#[sample(input: "2", expected: 2)]
-fn part_one(input: Input) {
+fn part_one(
+    input: Input,
+    [
+        Sample { input: "1", expected: "1" },
+        Sample { input: "2", expected: "2" },
+    ]: Samples,
+) {
     input.numbers[0]
 }
 

@@ -1,49 +1,96 @@
-use proc_macro2::{Span, TokenStream};
-use syn::spanned::Spanned;
-use syn::{Attribute, Result, parse_quote};
+use proc_macro2::{TokenStream, TokenTree};
+use quote::quote;
+use syn::{Error, FnArg, Pat, Signature, Type};
 
-pub(crate) const SAMPLE_MARKER: &str = "__aoc_part_sample";
-
-/// A `#[sample(input: ..., expected: ...)]` of an Advent of Code part.
-///
-/// The arguments are kept as written and placed inside a `::macros::Sample { ... }` literal,
-/// so the compiler and IDE treat them as that struct's fields.
+/// A sample test of an Advent of Code part, as an expression of type `macros::Sample`.
 pub struct Sample {
-    /// The fields, as written inside `#[sample(...)]`.
-    pub fields: TokenStream,
-
-    /// The span of the whole attribute, for errors about the literal as a whole.
-    pub span: Span,
+    /// The `Sample { ... }` expression, with the user's tokens and spans kept.
+    pub literal: TokenStream,
 }
 
-pub fn mark_for_expansion(attrs: &mut Vec<Attribute>) {
-    let original = std::mem::take(attrs);
-    let marker = syn::Ident::new(SAMPLE_MARKER, proc_macro2::Span::call_site());
+/// Take the samples out of a second parameter, then remove that parameter.
+///
+/// `fn part_one(input: Input, [Sample { input: "...", expected: "..." }]: Samples)`
+///
+/// Literals are valid patterns, so this is plain Rust that the IDE completes and rustfmt formats.
+pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Option<Type>)> {
+    let looks_like_samples = signature.inputs.len() == 2
+        && matches!(
+            signature.inputs.last(),
+            Some(FnArg::Typed(argument)) if matches!(argument.pat.as_ref(), Pat::Slice(_) | Pat::Struct(_))
+        );
 
-    *attrs = original
+    if !looks_like_samples {
+        return Ok((Vec::new(), None));
+    }
+
+    let mut inputs = std::mem::take(&mut signature.inputs).into_iter().collect::<Vec<_>>();
+    let samples = inputs.pop().unwrap();
+    signature.inputs = inputs.into_iter().collect();
+
+    let FnArg::Typed(samples) = samples else {
+        return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: Samples`"));
+    };
+
+    if let Type::Infer(label) = samples.ty.as_ref() {
+        return Err(Error::new_spanned(label, "label the samples parameter `Samples`"));
+    }
+
+    let label = *samples.ty;
+
+    let patterns = match *samples.pat {
+        Pat::Slice(slice) => slice.elems.into_iter().collect::<Vec<_>>(),
+        pattern => vec![pattern],
+    };
+
+    let samples = patterns
         .into_iter()
-        .flat_map(|attr| {
-            if attr.path().is_ident("sample") {
-                vec![attr, parse_quote!(#[#marker])]
-            } else {
-                vec![attr]
+        .map(|pattern| {
+            let is_sample = matches!(
+                &pattern,
+                Pat::Struct(literal) if literal.path.segments.last().is_some_and(|segment| segment.ident == "Sample")
+            );
+
+            if !is_sample {
+                return Err(Error::new_spanned(pattern, "expected `Sample { input: ..., expected: ... }`"));
             }
+
+            let literal = pattern_to_expression(quote! { #pattern })?;
+
+            Ok(Sample {
+                literal: quote! { { use ::macros::Sample; #literal } },
+            })
         })
-        .collect();
+        .collect::<syn::Result<Vec<_>>>()?;
+
+    Ok((samples, Some(label)))
 }
 
-/// Collect sample tests.
-pub fn extract_samples(attrs: &[Attribute]) -> Result<Vec<Sample>> {
-    let mut samples = Vec::new();
+/// Turn a `Sample { ... }` pattern into the matching expression.
+///
+/// The tokens are the same, so every span still points at the source and the IDE maps the
+/// fields back to it. Only `..` is refused: a sample needs both of its fields.
+fn pattern_to_expression(pattern: TokenStream) -> syn::Result<TokenStream> {
+    for token in pattern.clone() {
+        let TokenTree::Group(fields) = token else {
+            continue;
+        };
 
-    for attr in attrs.iter() {
-        if attr.path().is_ident("sample") {
-            samples.push(Sample {
-                fields: attr.meta.require_list()?.tokens.clone(),
-                span: attr.span(),
-            });
+        let mut fields = fields.stream().into_iter().peekable();
+
+        while let Some(token) = fields.next() {
+            if let (TokenTree::Punct(first), Some(TokenTree::Punct(second))) =
+                (&token, fields.peek())
+                && first.as_char() == '.'
+                && second.as_char() == '.'
+            {
+                return Err(Error::new(
+                    first.span(),
+                    "a sample needs both `input` and `expected`, so `..` is not allowed",
+                ));
+            }
         }
     }
 
-    Ok(samples)
+    Ok(pattern)
 }

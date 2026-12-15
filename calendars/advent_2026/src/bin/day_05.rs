@@ -1,7 +1,7 @@
 use std::collections::{HashSet, VecDeque};
 
 use aoc_prelude::itertools::{self, Itertools};
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 aoc!();
 
@@ -33,11 +33,16 @@ struct Input {
 }
 
 #[part]
-#[sample(input: "[9] [*9] [/2] [1->9] [oct] [bksp]", expected: "4268")]
 fn part_one(
     Input {
         operations,
     }: Input,
+    [
+        Sample {
+            input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
+            expected: "4268",
+        },
+    ]: Samples,
 ) {
     let button_presses = 3;
     let mut the_finals: HashSet<u32> = HashSet::new();
@@ -115,11 +120,16 @@ fn part_one(
 }
 
 #[part]
-#[sample(input: "[9] [*9] [/2] [1->9] [oct] [bksp]", expected: "35332647")]
 fn part_two(
     Input {
         operations,
     }: Input,
+    [
+        Sample {
+            input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
+            expected: "35332647",
+        },
+    ]: Samples,
 ) {
     let mut reachable_screens: HashSet<String> = HashSet::from([String::from("0")]);
     let mut queue: VecDeque<String> = VecDeque::from([String::from("0")]);

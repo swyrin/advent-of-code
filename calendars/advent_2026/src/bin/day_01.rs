@@ -1,6 +1,6 @@
 use aoc_prelude::counter;
 use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -11,8 +11,13 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: r"57
+fn part_one(
+    Input {
+        numbers,
+    }: Input,
+    [
+        Sample {
+            input: r"57
 57
 55
 57
@@ -33,12 +38,9 @@ aoc!();
 43
 43
 76",
-    expected: "186276"
-)]
-fn part_one(
-    Input {
-        numbers,
-    }: Input,
+            expected: "186276",
+        },
+    ]: Samples,
 ) {
     let numbers = numbers.clone();
 
@@ -52,8 +54,13 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: r"57
+fn part_two(
+    Input {
+        numbers,
+    }: Input,
+    [
+        Sample {
+            input: r"57
 57
 55
 57
@@ -74,12 +81,9 @@ fn part_one(
 43
 43
 76",
-    expected: "193050"
-)]
-fn part_two(
-    Input {
-        numbers,
-    }: Input,
+            expected: "193050",
+        },
+    ]: Samples,
 ) {
     let numbers = numbers.clone();
 

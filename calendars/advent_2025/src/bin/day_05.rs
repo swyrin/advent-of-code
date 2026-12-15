@@ -1,5 +1,5 @@
 use aoc_prelude::range_set_blaze::RangeSetBlaze;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -11,32 +11,14 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "3-5
-10-14
-16-20
-12-18
-
-1
-5
-8
-11
-17
-32",
-    expected: "3"
-)]
 fn part_one(
     Input {
         ranges,
         numbers,
     }: Input,
-) {
-    numbers.iter().filter(|&number| ranges.contains(*number)).count()
-}
-
-#[part]
-#[sample(
-    input: "3-5
+    [
+        Sample {
+            input: "3-5
 10-14
 16-20
 12-18
@@ -47,12 +29,34 @@ fn part_one(
 11
 17
 32",
-    expected: "14"
-)]
+            expected: "3",
+        },
+    ]: Samples,
+) {
+    numbers.iter().filter(|&number| ranges.contains(*number)).count()
+}
+
+#[part]
 fn part_two(
     Input {
         ranges, ..
     }: Input,
+    [
+        Sample {
+            input: "3-5
+10-14
+16-20
+12-18
+
+1
+5
+8
+11
+17
+32",
+            expected: "14",
+        },
+    ]: Samples,
 ) {
     ranges.len()
 }

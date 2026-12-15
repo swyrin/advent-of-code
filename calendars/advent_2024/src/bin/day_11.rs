@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -44,13 +44,27 @@ fn blink(input: &Input, times: usize) -> u128 {
 aoc!();
 
 #[part]
-#[sample(input: "125 17", expected: "55312")]
-fn part_one(input: Input) {
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input: "125 17",
+            expected: "55312",
+        },
+    ]: Samples,
+) {
     blink(&input, 25)
 }
 
 #[part]
-#[sample(input: "125 17", expected: "65601038650482")]
-fn part_two(input: Input) {
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input: "125 17",
+            expected: "65601038650482",
+        },
+    ]: Samples,
+) {
     blink(&input, 75)
 }

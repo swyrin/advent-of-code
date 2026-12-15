@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -17,21 +17,31 @@ struct Input2 {
 aoc!();
 
 #[part]
-#[sample(input: "69", expected: "69")]
 fn part_one(
     Input {
         ..
     }: Input,
+    [
+        Sample {
+            input: "69",
+            expected: "69",
+        },
+    ]: Samples,
 ) {
     69
 }
 
 #[part]
-#[sample(input: "420", expected: "420")]
 fn part_two(
     Input2 {
         ..
     }: Input2,
+    [
+        Sample {
+            input: "420",
+            expected: "420",
+        },
+    ]: Samples,
 ) {
     420
 }

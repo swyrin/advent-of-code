@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -61,8 +61,15 @@ fn reorder(update: &[u32], rules: &[(u32, u32)]) -> Vec<u32> {
 aoc!();
 
 #[part]
-#[sample(
-    input: "47|53
+fn part_one(
+    Input {
+        rules,
+        updates,
+    }: Input,
+    [
+        Sample {
+            input:
+                "47|53
 97|13
 97|61
 97|47
@@ -90,13 +97,9 @@ aoc!();
 75,97,47,61,53
 61,13,29
 97,13,75,29,47",
-    expected: "143"
-)]
-fn part_one(
-    Input {
-        rules,
-        updates,
-    }: Input,
+            expected: "143",
+        },
+    ]: Samples,
 ) {
     updates
         .iter()
@@ -106,8 +109,15 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "47|53
+fn part_two(
+    Input {
+        rules,
+        updates,
+    }: Input,
+    [
+        Sample {
+            input:
+                "47|53
 97|13
 97|61
 97|47
@@ -135,13 +145,9 @@ fn part_one(
 75,97,47,61,53
 61,13,29
 97,13,75,29,47",
-    expected: "123"
-)]
-fn part_two(
-    Input {
-        rules,
-        updates,
-    }: Input,
+            expected: "123",
+        },
+    ]: Samples,
 ) {
     updates
         .iter()

@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -8,17 +8,19 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "987654321111111
-811111111111119
-234234234234278
-818181911112111",
-    expected: "357"
-)]
 fn part_one(
     Input {
         lines,
     }: Input,
+    [
+        Sample {
+            input: "987654321111111
+811111111111119
+234234234234278
+818181911112111",
+            expected: "357",
+        },
+    ]: Samples,
 ) {
     let mut total: usize = 0;
 
@@ -67,17 +69,19 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "987654321111111
-811111111111119
-234234234234278
-818181911112111",
-    expected: "3121910778619"
-)]
 fn part_two(
     Input {
         lines,
     }: Input,
+    [
+        Sample {
+            input: "987654321111111
+811111111111119
+234234234234278
+818181911112111",
+            expected: "3121910778619",
+        },
+    ]: Samples,
 ) {
     // can't believe we jumped from 2 to 12, smh.
     let mut total: i128 = 0;

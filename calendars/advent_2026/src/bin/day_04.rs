@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 aoc!();
 
@@ -31,19 +31,21 @@ pub(crate) struct Input {
 }
 
 #[part]
-#[sample(
-    input: r"rgbrgbrgbr
+fn part_one(
+    Input {
+        sequences,
+    }: Input,
+    [
+        Sample {
+            input: r"rgbrgbrgbr
 ?rv
 o??v???y
 ??bg?v??
 ??b?????
 ???",
-    expected: "16"
-)]
-fn part_one(
-    Input {
-        sequences,
-    }: Input,
+            expected: "16",
+        },
+    ]: Samples,
 ) {
     let mut count = 0;
 
@@ -88,8 +90,14 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: r"rro??
+fn part_two(
+    Input {
+        sequences,
+    }: Input,
+    [
+        Sample {
+            input:
+                r"rro??
 ?g
 ?g???
 ??r?????
@@ -103,12 +111,9 @@ b?g??
 ??
 ?????
 ?r??v?r",
-    expected: "16"
-)]
-fn part_two(
-    Input {
-        sequences,
-    }: Input,
+            expected: "16",
+        },
+    ]: Samples,
 ) {
     let mut count = 0;
 

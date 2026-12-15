@@ -10,7 +10,7 @@ use aoc_prelude::good_lp::{
     variable,
     variables,
 };
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Debug, Clone)]
 struct Machine {
@@ -66,31 +66,37 @@ fn fewest_presses(machine: &Machine) -> usize {
 aoc!();
 
 #[part]
-#[sample(
-    input: "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
-[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
-[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}",
-    expected: "7"
-)]
 fn part_one(
     Input {
         machines,
     }: Input,
+    [
+        Sample {
+            input:
+                "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
+[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
+[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}",
+            expected: "7",
+        },
+    ]: Samples,
 ) {
     machines.iter().map(fewest_presses).sum::<usize>()
 }
 
 #[part]
-#[sample(
-    input: "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
-[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
-[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}",
-    expected: "33"
-)]
 fn part_two(
     Input {
         machines,
     }: Input,
+    [
+        Sample {
+            input:
+                "[.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}
+[...#.] (0,2,3,4) (2,3) (0,4) (0,1,2) (1,2,3,4) {7,5,12,7,2}
+[.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}",
+            expected: "33",
+        },
+    ]: Samples,
 ) {
     let mut total = 0_u128;
 

@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
 use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 type Position = (isize, isize);
 
@@ -59,8 +59,12 @@ impl Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "............
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "............
 ........0...
 .....0......
 .......0....
@@ -72,9 +76,10 @@ aoc!();
 .........A..
 ............
 ............",
-    expected: "14"
-)]
-fn part_one(input: Input) {
+            expected: "14",
+        },
+    ]: Samples,
+) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
 
@@ -90,8 +95,12 @@ fn part_one(input: Input) {
 }
 
 #[part]
-#[sample(
-    input: "............
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input:
+                "............
 ........0...
 .....0......
 .......0....
@@ -103,9 +112,10 @@ fn part_one(input: Input) {
 .........A..
 ............
 ............",
-    expected: "34"
-)]
-fn part_two(input: Input) {
+            expected: "34",
+        },
+    ]: Samples,
+) {
     let mut antinodes = HashSet::new();
     let antennas = input.antennas();
 

@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Debug, Clone)]
 struct Board {
@@ -41,8 +41,12 @@ impl Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "0:
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "0:
 ###
 ##.
 ##.
@@ -75,9 +79,10 @@ aoc!();
 4x4: 0 0 0 0 2 0
 12x5: 1 0 1 0 2 2
 12x5: 1 0 1 0 3 2",
-    expected: "3"
-)]
-fn part_one(input: Input) {
+            expected: "3",
+        },
+    ]: Samples,
+) {
     let Input {
         boards, ..
     } = &input;

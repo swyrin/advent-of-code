@@ -1,6 +1,6 @@
 use aoc_prelude::geo::{Contains, LineString, Point, Polygon, Rect, point};
 use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -10,8 +10,13 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "7,1
+fn part_one(
+    Input {
+        points,
+    }: Input,
+    [
+        Sample {
+            input: "7,1
 11,1
 11,7
 9,7
@@ -19,12 +24,9 @@ aoc!();
 2,5
 2,3
 7,3",
-    expected: "50"
-)]
-fn part_one(
-    Input {
-        points,
-    }: Input,
+            expected: "50",
+        },
+    ]: Samples,
 ) {
     points
         .iter()
@@ -40,8 +42,13 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "7,1
+fn part_two(
+    Input {
+        points,
+    }: Input,
+    [
+        Sample {
+            input: "7,1
 11,1
 11,7
 9,7
@@ -49,12 +56,9 @@ fn part_one(
 2,5
 2,3
 7,3",
-    expected: "24"
-)]
-fn part_two(
-    Input {
-        points,
-    }: Input,
+            expected: "24",
+        },
+    ]: Samples,
 ) {
     let points: Vec<Point> =
         points.iter().map(|&(x, y)| point! { x: x as f64, y: y as f64 }).collect();

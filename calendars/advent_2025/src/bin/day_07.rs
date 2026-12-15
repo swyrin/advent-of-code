@@ -1,6 +1,6 @@
 use std::collections::{HashMap, HashSet};
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -10,8 +10,14 @@ struct Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: ".......S.......
+fn part_one(
+    Input {
+        content,
+    }: Input,
+    [
+        Sample {
+            input:
+                ".......S.......
 ...............
 .......^.......
 ...............
@@ -27,12 +33,9 @@ aoc!();
 ...............
 .^.^.^.^.^...^.
 ...............",
-    expected: "21"
-)]
-fn part_one(
-    Input {
-        content,
-    }: Input,
+            expected: "21",
+        },
+    ]: Samples,
 ) {
     let mut required_columns = HashSet::new();
     let lines = content.lines();
@@ -72,8 +75,14 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: ".......S.......
+fn part_two(
+    Input {
+        content,
+    }: Input,
+    [
+        Sample {
+            input:
+                ".......S.......
 ...............
 .......^.......
 ...............
@@ -89,12 +98,9 @@ fn part_one(
 ...............
 .^.^.^.^.^...^.
 ...............",
-    expected: "40"
-)]
-fn part_two(
-    Input {
-        content,
-    }: Input,
+            expected: "40",
+        },
+    ]: Samples,
 ) {
     // how many rays reach x
     let mut rays: HashMap<usize, u128> = HashMap::new();

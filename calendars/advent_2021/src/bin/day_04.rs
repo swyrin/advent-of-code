@@ -1,5 +1,5 @@
 use aoc_prelude::swiss_knife::math::linalg::transpose2;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -35,8 +35,15 @@ fn is_valid_bingo(board: Vec<Vec<i32>>) -> bool {
 aoc!();
 
 #[part]
-#[sample(
-    input: "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
+fn part_one(
+    Input {
+        calls,
+        boards,
+    }: Input,
+    [
+        Sample {
+            input:
+                "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
 
 22 13 17 11  0
  8  2 23  4 24
@@ -55,13 +62,9 @@ aoc!();
 18  8 23 26 20
 22 11 13  6  5
  2  0 12  3  7",
-    expected: "4512"
-)]
-fn part_one(
-    Input {
-        calls,
-        boards,
-    }: Input,
+            expected: "4512",
+        },
+    ]: Samples,
 ) {
     let mut boards = boards.clone();
     for call in calls {
@@ -90,8 +93,15 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
+fn part_two(
+    Input {
+        calls,
+        boards,
+    }: Input,
+    [
+        Sample {
+            input:
+                "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1
 
 22 13 17 11  0
  8  2 23  4 24
@@ -110,13 +120,9 @@ fn part_one(
 18  8 23 26 20
 22 11 13  6  5
  2  0 12  3  7",
-    expected: "1924"
-)]
-fn part_two(
-    Input {
-        calls,
-        boards,
-    }: Input,
+            expected: "1924",
+        },
+    ]: Samples,
 ) {
     let mut boards = boards.clone();
     let mut winning_boards: Vec<usize> = vec![];

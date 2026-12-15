@@ -1,4 +1,4 @@
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 type Report = Vec<u32>;
 
@@ -21,37 +21,41 @@ fn is_safe(report: &[u32]) -> bool {
 aoc!();
 
 #[part]
-#[sample(
-    input: "7 6 4 2 1
+fn part_one(
+    Input {
+        reports,
+    }: Input,
+    [
+        Sample {
+            input: "7 6 4 2 1
 1 2 7 8 9
 9 7 6 2 1
 1 3 2 4 5
 8 6 4 4 1
 1 3 6 7 9",
-    expected: "2"
-)]
-fn part_one(
-    Input {
-        reports,
-    }: Input,
+            expected: "2",
+        },
+    ]: Samples,
 ) {
     reports.iter().filter(|report| is_safe(report)).count()
 }
 
 #[part]
-#[sample(
-    input: "7 6 4 2 1
+fn part_two(
+    Input {
+        reports,
+    }: Input,
+    [
+        Sample {
+            input: "7 6 4 2 1
 1 2 7 8 9
 9 7 6 2 1
 1 3 2 4 5
 8 6 4 4 1
 1 3 6 7 9",
-    expected: "4"
-)]
-fn part_two(
-    Input {
-        reports,
-    }: Input,
+            expected: "4",
+        },
+    ]: Samples,
 ) {
     reports
         .iter()

@@ -1,5 +1,5 @@
 use aoc_prelude::image::{GrayImage, Luma};
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 const SAMPLE_DIMENSIONS: (i64, i64) = (11, 7);
 const ACTUAL_DIMENSIONS: (i64, i64) = (101, 103);
@@ -40,8 +40,12 @@ fn position_at(robot: Robot, seconds: i64, (width, height): (i64, i64)) -> (u32,
 aoc!();
 
 #[part]
-#[sample(
-    input: "p=0,4 v=3,-3
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "p=0,4 v=3,-3
 p=6,3 v=-1,-3
 p=10,3 v=-1,2
 p=2,0 v=2,-1
@@ -53,9 +57,10 @@ p=9,3 v=2,3
 p=7,3 v=-1,2
 p=2,4 v=2,-3
 p=9,5 v=-3,-3",
-    expected: "12"
-)]
-fn part_one(input: Input) {
+            expected: "12",
+        },
+    ]: Samples,
+) {
     let Input {
         robots,
     } = &input;

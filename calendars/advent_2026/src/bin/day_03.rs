@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(PartialEq, Eq)]
 pub(crate) enum GridCell {
@@ -35,91 +35,93 @@ impl Point {
 aoc!();
 
 #[part]
-#[sample(
-    input: r"#...#
+fn part_one(
+    Input {
+        grid,
+    }: Input,
+    [
+        Sample {
+            input: r"#...#
 .....
 .....
 .....
 #...#",
-    expected: "1"
-)]
-#[sample(
-    input: r".#..#
+            expected: "1",
+        },
+        Sample {
+            input: r".#..#
 .....
 .....
 .#..#
 .....",
-    expected: "1"
-)]
-#[sample(
-    input: r".....
+            expected: "1",
+        },
+        Sample {
+            input: r".....
 .....
 .##..
 .##..
 .....",
-    expected: "1"
-)]
-#[sample(
-    input: r"#.###
+            expected: "1",
+        },
+        Sample {
+            input: r"#.###
 .##.#
 ##.##
 .#.#.
 .##.#",
-    expected: "1"
-)]
-#[sample(
-    input: r"#..#
+            expected: "1",
+        },
+        Sample {
+            input: r"#..#
 .##.
 .##.
 #..#",
-    expected: "2"
-)]
-#[sample(
-    input: r"#...#
+            expected: "2",
+        },
+        Sample {
+            input: r"#...#
 .....
 ..#.#
 .....
 #.#.#",
-    expected: "2"
-)]
-#[sample(
-    input: r"#...#..
+            expected: "2",
+        },
+        Sample {
+            input: r"#...#..
 .......
 ..#...#
 .......
 #...#..
 .......
 ..#...#",
-    expected: "2"
-)]
-#[sample(
-    input: r".##..
+            expected: "2",
+        },
+        Sample {
+            input: r".##..
 .##.#
 .....
 #.##.
 ..##.",
-    expected: "2"
-)]
-#[sample(
-    input: r"#.#.#
+            expected: "2",
+        },
+        Sample {
+            input: r"#.#.#
 .....
 #.#.#
 .....
 #.#.#",
-    expected: "5"
-)]
-#[sample(
-    input: r"#####
+            expected: "5",
+        },
+        Sample {
+            input: r"#####
 #####
 #####
 #####
 #####",
-    expected: "30"
-)]
-fn part_one(
-    Input {
-        grid,
-    }: Input,
+            expected: "30",
+        },
+    ]: Samples,
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
@@ -185,82 +187,84 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: r"#...#
+fn part_two(
+    Input {
+        grid,
+    }: Input,
+    [
+        Sample {
+            input: r"#...#
 .....
 .....
 .....
 #...#",
-    expected: "1"
-)]
-#[sample(
-    input: r".#...
+            expected: "1",
+        },
+        Sample {
+            input: r".#...
 ....#
 .....
 #....
 ...#.",
-    expected: "1"
-)]
-#[sample(
-    input: r"..#..
+            expected: "1",
+        },
+        Sample {
+            input: r"..#..
 .....
 #...#
 .....
 ..#..",
-    expected: "1"
-)]
-#[sample(
-    input: r"....#..
+            expected: "1",
+        },
+        Sample {
+            input: r"....#..
 .......
 #......
 .......
 ......#
 .......
 ..#....",
-    expected: "1"
-)]
-#[sample(
-    input: r"#..#..#
+            expected: "1",
+        },
+        Sample {
+            input: r"#..#..#
 .......
 .......
 #..#..#
 .......
 .......
 #..#..#",
-    expected: "6"
-)]
-#[sample(
-    input: r"..#....
+            expected: "6",
+        },
+        Sample {
+            input: r"..#....
 ....#..
 .#....#
 ...#...
 #....#.
 ..#....
 ....#..",
-    expected: "6"
-)]
-#[sample(
-    input: r"#.###
+            expected: "6",
+        },
+        Sample {
+            input: r"#.###
 .##.#
 ##.##
 .#.#.
 .##.#",
-    expected: "5"
-)]
-#[sample(
-    input: r"#######
+            expected: "5",
+        },
+        Sample {
+            input: r"#######
 #######
 #######
 #######
 #######
 #######
 #######",
-    expected: "196"
-)]
-fn part_two(
-    Input {
-        grid,
-    }: Input,
+            expected: "196",
+        },
+    ]: Samples,
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 

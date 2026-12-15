@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use aoc_prelude::petgraph::graph::{DiGraph, NodeIndex};
 use aoc_prelude::petgraph::visit::Bfs;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(AocInput)]
 struct Input {
@@ -105,8 +105,11 @@ fn count_trails(
 aoc!();
 
 #[part]
-#[sample(
-    input: "89010123
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input: "89010123
 78121874
 87430965
 96549874
@@ -114,9 +117,10 @@ aoc!();
 32019012
 01329801
 10456732",
-    expected: "36"
-)]
-fn part_one(input: Input) {
+            expected: "36",
+        },
+    ]: Samples,
+) {
     let graph = input.graph();
     let mut total = 0;
 
@@ -137,8 +141,11 @@ fn part_one(input: Input) {
 }
 
 #[part]
-#[sample(
-    input: "89010123
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input: "89010123
 78121874
 87430965
 96549874
@@ -146,9 +153,10 @@ fn part_one(input: Input) {
 32019012
 01329801
 10456732",
-    expected: "81"
-)]
-fn part_two(input: Input) {
+            expected: "81",
+        },
+    ]: Samples,
+) {
     let graph = input.graph();
     let mut memo = HashMap::new();
 

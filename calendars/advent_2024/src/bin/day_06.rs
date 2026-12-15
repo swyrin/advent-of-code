@@ -1,6 +1,6 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 type Position = (usize, usize);
 
@@ -70,8 +70,12 @@ impl Input {
 aoc!();
 
 #[part]
-#[sample(
-    input: "....#.....
+fn part_one(
+    input: Input,
+    [
+        Sample {
+            input:
+                "....#.....
 .........#
 ..........
 ..#.......
@@ -81,15 +85,20 @@ aoc!();
 ........#.
 #.........
 ......#...",
-    expected: "41"
-)]
-fn part_one(input: Input) {
+            expected: "41",
+        },
+    ]: Samples,
+) {
     input.walk(None).1.len()
 }
 
 #[part]
-#[sample(
-    input: "....#.....
+fn part_two(
+    input: Input,
+    [
+        Sample {
+            input:
+                "....#.....
 .........#
 ..........
 ..#.......
@@ -99,9 +108,10 @@ fn part_one(input: Input) {
 ........#.
 #.........
 ......#...",
-    expected: "6"
-)]
-fn part_two(input: Input) {
+            expected: "6",
+        },
+    ]: Samples,
+) {
     input
         .walk(None)
         .1

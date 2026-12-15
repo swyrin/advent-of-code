@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use aoc_prelude::itertools::Itertools;
 use aoc_prelude::petgraph::unionfind::UnionFind;
-use macros::{AocInput, aoc, part, sample};
+use macros::{AocInput, aoc, part};
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
 struct Point3 {
@@ -39,8 +39,14 @@ fn sorted_edges(points: &[Point3]) -> Vec<(isize, (usize, usize))> {
 aoc!();
 
 #[part]
-#[sample(
-    input: "162,817,812
+fn part_one(
+    Input {
+        points,
+    }: Input,
+    [
+        Sample {
+            input:
+                "162,817,812
 57,618,57
 906,360,560
 592,479,940
@@ -60,12 +66,9 @@ aoc!();
 862,61,35
 984,92,344
 425,690,689",
-    expected: "40"
-)]
-fn part_one(
-    Input {
-        points,
-    }: Input,
+            expected: "40",
+        },
+    ]: Samples,
 ) {
     let edges = sorted_edges(&points);
     let connection_count = if points.len() == 20 { 10 } else { 1000 };
@@ -84,8 +87,14 @@ fn part_one(
 }
 
 #[part]
-#[sample(
-    input: "162,817,812
+fn part_two(
+    Input {
+        points,
+    }: Input,
+    [
+        Sample {
+            input:
+                "162,817,812
 57,618,57
 906,360,560
 592,479,940
@@ -105,12 +114,9 @@ fn part_one(
 862,61,35
 984,92,344
 425,690,689",
-    expected: "25272"
-)]
-fn part_two(
-    Input {
-        points,
-    }: Input,
+            expected: "25272",
+        },
+    ]: Samples,
 ) {
     let edges = sorted_edges(&points);
     let mut components = UnionFind::new(points.len());
