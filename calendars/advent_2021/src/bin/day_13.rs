@@ -133,7 +133,7 @@ fold along y=7",
 }
 
 #[part]
-fn full_sample_test(
+fn part_two(
     Input {
         dots,
         folds,
@@ -162,7 +162,12 @@ fn full_sample_test(
 
 fold along y=7
 fold along x=5",
-            expected: "16",
+            expected: "
+#####
+#...#
+#...#
+#...#
+#####",
         },
     ]: _,
 ) {
@@ -219,76 +224,38 @@ fold along x=5",
         dots = intact_set.union(&process_set).copied().collect();
     }
 
-    dots.len()
-}
+    // The picture too. Tests skip it: the `images/` folder may not exist where they run.
+    if !cfg!(test) {
+        let mut canvas = GrayImage::from_pixel(64, 64, Luma([0]));
 
-#[part]
-fn part_two(
-    Input {
-        dots,
-        folds,
-    }: Input,
-) {
-    let mut dots = dots.clone();
-
-    for fold in folds.iter() {
-        // |------------cut_dim---------------------------original_dim|
-        // |   intact      |             process_set                  |
-        let (intact, mut process_set) = match fold {
-            Fold::X(v) => {
-                let unfolded: Vec<_> = dots.iter().filter(|&point| &point.x < v).copied().collect();
-                let folded: Vec<_> = dots.iter().filter(|&point| &point.x > v).copied().collect();
-
-                (unfolded, folded)
-            },
-            Fold::Y(v) => {
-                let unfolded: Vec<_> = dots.iter().filter(|&point| &point.y < v).copied().collect();
-                let folded: Vec<_> = dots.iter().filter(|&point| &point.y > v).copied().collect();
-
-                (unfolded, folded)
-            },
-        };
-
-        let (intact_width, intact_height) = size_wh(&intact);
-
-        for point in process_set.iter_mut() {
-            match fold {
-                // tl;dw: fold "in half" the dots cords should be
-                // within 2 * fold_point
-                //
-                // subtraction has a very cool property is that
-                // if a and b are "symmetric" through the middle
-                // one on the number line of [0; X]
-                //
-                // 1. X - a = b
-                // 2. X - b = a
-                //
-                // may introduce negatives, then get wrapped due to
-                // the numbers being unsigned so there exists `retain()`
-                Fold::X(cut_x) => {
-                    point.x = 2 * cut_x - point.x;
-                },
-                Fold::Y(cut_y) => {
-                    point.y = 2 * cut_y - point.y;
-                },
-            }
+        for dot in &dots {
+            canvas.put_pixel(dot.x, dot.y, Luma([255]));
         }
 
-        process_set.retain(|point| point.x <= intact_width && point.y <= intact_height);
-
-        let intact_set: HashSet<Point> = HashSet::from_iter(intact);
-        let process_set: HashSet<Point> = HashSet::from_iter(process_set);
-
-        dots = intact_set.union(&process_set).copied().collect();
+        canvas.save("images/year_2021/day_13.png").expect("Unable to save image");
     }
 
-    let mut canvas = GrayImage::from_pixel(64, 64, Luma([0]));
+    // The folded paper, starting on its own line, so the letters can be read off the output.
+    let (width, height) = size_wh(&dots);
+    let dots: HashSet<Point> = HashSet::from_iter(dots);
+    let mut paper = String::new();
 
-    for dot in dots {
-        canvas.put_pixel(dot.x, dot.y, Luma([255]));
+    for y in 0..=height {
+        paper.push('\n');
+
+        for x in 0..=width {
+            paper.push(
+                if dots.contains(&Point {
+                    x,
+                    y,
+                }) {
+                    '#'
+                } else {
+                    '.'
+                },
+            );
+        }
     }
 
-    canvas.save("images/year_2021/day_13.png").expect("Unable to save image");
-
-    "see images/year_2021/day_13.png"
+    paper
 }
