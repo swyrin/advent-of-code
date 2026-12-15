@@ -12,6 +12,15 @@ pub struct AocPart {
 
 inventory::collect!(AocPart);
 
+/// What `aoc!()` brings into scope for the whole file.
+///
+/// `Sample` is in it so rust-analyzer offers it when you start a new sample entry: an unfinished
+/// entry never reaches `#[part]`'s expansion, so only names already in the file can be offered.
+#[doc(hidden)]
+pub mod scope {
+    pub use crate::Sample;
+}
+
 /// One sample test of a `#[part]`.
 ///
 /// ```ignore
@@ -32,7 +41,7 @@ inventory::collect!(AocPart);
 /// - `[]: _`, or no second parameter at all, means no sample tests.
 /// - The part's result is compared with `expected` as text, so any answer works: `"42"`,
 ///   `"10185,13797"`.
-/// - No import needed: `#[part]` brings `Sample` into scope for it.
+/// - No import needed: `aoc!()` brings `Sample` into scope for the whole file.
 pub struct Sample {
     /// The sample's puzzle input.
     pub input: &'static str,

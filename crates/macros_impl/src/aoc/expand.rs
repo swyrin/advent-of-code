@@ -11,6 +11,10 @@ pub fn expand(input: TokenStream) -> syn::Result<TokenStream> {
     }
 
     Ok(quote! {
+        // A glob, so a `Sample` of your own, or your own import of it, wins without a clash.
+        #[allow(unused_imports)]
+        use ::macros::scope::*;
+
         fn main() {
             let mut parts = ::macros::inventory::iter::<::macros::AocPart>()
                 .copied()
@@ -43,6 +47,7 @@ mod tests {
 
         assert!(output.contains("fn main"));
         assert!(output.contains("inventory :: iter"));
+        assert!(output.contains("use :: macros :: scope :: *"), "`Sample` must be in scope");
     }
 
     #[test]
