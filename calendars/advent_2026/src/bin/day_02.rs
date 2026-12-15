@@ -1,7 +1,6 @@
-use aoc_prelude::counter::Counter;
-use macros::{AocInput, aoc, part};
+use counter::Counter;
 
-aoc!();
+macros::aoc!();
 
 #[derive(PartialEq, Eq, Clone, Copy, Hash)]
 pub(crate) enum Color {
@@ -13,27 +12,33 @@ pub(crate) enum Color {
     Violet,
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        rule color: Color = {
-            "r" => Color::Red,
-            "o" => Color::Orange,
-            "y" => Color::Yellow,
-            "g" => Color::Green,
-            "b" => Color::Blue,
-            "v" => Color::Violet
-        };
-        line(color+)
-    )]
     pub(crate) colors: Vec<Color>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule color: Color = {
+                "r" => Color::Red,
+                "o" => Color::Orange,
+                "y" => Color::Yellow,
+                "g" => Color::Green,
+                "b" => Color::Blue,
+                "v" => Color::Violet
+            };
+
+            colors:line(color+)
+                => Self { colors }
+        )
+    }
 }
 
 #[part]
 fn part_one(
-    Input {
-        colors,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "obbvb",
@@ -60,7 +65,7 @@ fn part_one(
 
     let mut current = Color::Red;
 
-    for color in colors.iter() {
+    for color in input.colors.iter() {
         let current_position = order.iter().position(|c| *c == current).unwrap();
         let next_position = order.iter().position(|c| c == color).unwrap();
 
@@ -84,9 +89,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        colors,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "rybryb",
@@ -116,7 +119,7 @@ fn part_two(
     // - red -> red is 6 - a new cycle on the [`order`] array.
     // - red -> vio is 5
     // hence the erratic ordering.
-    let counter = colors.iter().collect::<Counter<_>>();
+    let counter = input.colors.iter().collect::<Counter<_>>();
     let mut new_order: Vec<Color> = vec![];
 
     for _ in 0..counter[&Color::Red] {

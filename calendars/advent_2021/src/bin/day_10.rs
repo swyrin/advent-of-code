@@ -1,7 +1,5 @@
 use std::collections::HashMap;
 
-use macros::{aoc, part};
-
 struct Input {
     pub(crate) patterns: Vec<Vec<char>>,
 }
@@ -18,13 +16,11 @@ impl std::str::FromStr for Input {
     }
 }
 
-aoc!();
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        patterns,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -50,7 +46,7 @@ fn part_one(
     let bracket_score: HashMap<char, i32> =
         HashMap::from([(')', 3), (']', 57), ('}', 1197), ('>', 25137)]);
 
-    for pattern in patterns {
+    for pattern in input.patterns {
         let mut stack_at_home: Vec<char> = vec![];
         let mut invalid: Option<char> = None;
 
@@ -86,9 +82,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        patterns,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -116,7 +110,7 @@ fn part_two(
 
     let bracket_score: HashMap<char, i64> = HashMap::from([(')', 1), (']', 2), ('}', 3), ('>', 4)]);
 
-    'outer: for pattern in patterns {
+    'outer: for pattern in input.patterns {
         println!("pattern {:?}", pattern);
 
         let mut pattern_score = 0i64;

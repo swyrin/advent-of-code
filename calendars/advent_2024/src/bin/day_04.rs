@@ -1,9 +1,13 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(rows:lines(string(any_char+)) => to_grid(rows))]
     grid: Vec<Vec<u8>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, rows:lines(string(any_char+)) => Self { grid: to_grid(rows) })
+    }
 }
 
 fn to_grid(rows: Vec<String>) -> Vec<Vec<u8>> {
@@ -38,7 +42,8 @@ fn cell(grid: &[Vec<u8>], row: isize, column: isize) -> Option<u8> {
 
     grid.get(row as usize).and_then(|line| line.get(column as usize)).copied()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

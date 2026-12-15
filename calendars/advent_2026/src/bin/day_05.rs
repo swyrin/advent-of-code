@@ -1,9 +1,8 @@
 use std::collections::{HashSet, VecDeque};
 
-use aoc_prelude::itertools::{self, Itertools};
-use macros::{AocInput, aoc, part};
+use itertools::{self, Itertools};
 
-aoc!();
+macros::aoc!();
 
 #[derive(Debug)]
 pub(crate) enum Operation {
@@ -15,28 +14,33 @@ pub(crate) enum Operation {
     Backspace,
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        rule op: Operation = {
-            "[" val:u32 "]" => Operation::Append(val),
-            "[*" val:u32 "]" => Operation::MultiplyBy(val),
-            "[/" val:u32 "]" => Operation::DivideBy(val),
-            "[" from:u32 "->" to:u32 "]" => Operation::ChangeAllDigitTo(from, to),
-            "[" "oct" "]" => Operation::ToOctal,
-            "[" "bksp" "]" => Operation::Backspace,
-        };
-
-        repeat_sep(op, ' ')
-    )]
     pub(crate) operations: Vec<Operation>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule op: Operation = {
+                "[" val:u32 "]" => Operation::Append(val),
+                "[*" val:u32 "]" => Operation::MultiplyBy(val),
+                "[/" val:u32 "]" => Operation::DivideBy(val),
+                "[" from:u32 "->" to:u32 "]" => Operation::ChangeAllDigitTo(from, to),
+                "[" "oct" "]" => Operation::ToOctal,
+                "[" "bksp" "]" => Operation::Backspace,
+            };
+
+            operations:repeat_sep(op, ' ')
+                => Self { operations }
+        )
+    }
 }
 
 #[part]
 fn part_one(
-    Input {
-        operations,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
@@ -48,7 +52,7 @@ fn part_one(
     let mut the_finals: HashSet<u32> = HashSet::new();
 
     let combinations: Vec<Vec<&Operation>> = (button_presses..=button_presses)
-        .flat_map(|v| itertools::repeat_n(operations.iter(), v).multi_cartesian_product())
+        .flat_map(|v| itertools::repeat_n(input.operations.iter(), v).multi_cartesian_product())
         .collect();
 
     for combo in combinations {
@@ -121,9 +125,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        operations,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "[9] [*9] [/2] [1->9] [oct] [bksp]",
@@ -138,7 +140,7 @@ fn part_two(
     //
     // I really think Eric loves BFS as a whole?
     while let Some(screen_value) = queue.pop_front() {
-        for operation in operations.iter() {
+        for operation in input.operations.iter() {
             let mut changed = screen_value.clone();
 
             match operation {

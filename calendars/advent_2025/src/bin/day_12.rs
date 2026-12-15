@@ -1,27 +1,34 @@
-use macros::{AocInput, aoc, part};
-
 #[derive(Debug, Clone)]
 struct Board {
     area: usize,
     piece_counts: Vec<usize>,
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(sections(
-        line(usize ":")
-        lines(string(char_of(".#")+))
-    ))]
     pieces: Vec<(usize, Vec<String>)>,
-    #[parse(section(lines(
-        width:usize "x" height:usize ": "
-        piece_counts:repeat_sep(usize, " ")
-            => Board {
-                area: width * height,
-                piece_counts,
-            }
-    )))]
     boards: Vec<Board>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            pieces:sections(
+                line(usize ":")
+                lines(string(char_of(".#")+))
+            )
+            boards:section(lines(
+                width:usize "x" height:usize ": "
+                piece_counts:repeat_sep(usize, " ")
+                    => Board {
+                        area: width * height,
+                        piece_counts,
+                    }
+            ))
+                => Self { pieces, boards }
+        )
+    }
 }
 
 impl Input {
@@ -38,7 +45,7 @@ impl Input {
 }
 
 // Eric put a troll problem.
-aoc!();
+macros::aoc!();
 
 #[part]
 fn part_one(

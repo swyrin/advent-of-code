@@ -1,18 +1,22 @@
-use aoc_prelude::counter::Counter;
-use macros::{AocInput, aoc, part};
+use counter::Counter;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(u64 "   " u64))]
     pub(crate) pairs: Vec<(u64, u64)>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, pairs:lines(u64 "   " u64) => Self { pairs })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        pairs,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "3   4
@@ -25,7 +29,7 @@ fn part_one(
         },
     ]: _,
 ) {
-    let (mut left, mut right): (Vec<u64>, Vec<u64>) = pairs.iter().copied().unzip();
+    let (mut left, mut right): (Vec<u64>, Vec<u64>) = input.pairs.iter().copied().unzip();
     left.sort_unstable();
     right.sort_unstable();
 
@@ -34,9 +38,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        pairs,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "3   4
@@ -49,7 +51,7 @@ fn part_two(
         },
     ]: _,
 ) {
-    let (left_values, right_values): (Vec<u64>, Vec<u64>) = pairs.iter().copied().unzip();
+    let (left_values, right_values): (Vec<u64>, Vec<u64>) = input.pairs.iter().copied().unzip();
     let right_counts = right_values.iter().copied().collect::<Counter<u64, u64>>();
 
     left_values

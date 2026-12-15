@@ -1,17 +1,20 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(string(digit+)))]
     lines: Vec<String>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, lines:lines(string(digit+)) => Self { lines })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        lines,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "987654321111111
@@ -24,7 +27,7 @@ fn part_one(
 ) {
     let mut total: usize = 0;
 
-    for line in lines {
+    for line in input.lines {
         let numbers: Vec<u32> = line.chars().map(|x| x.to_digit(10).unwrap()).collect();
 
         // basically, a linear function mx + b, at its maxima when m and b reaches max.
@@ -70,9 +73,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        lines,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "987654321111111
@@ -90,7 +91,7 @@ fn part_two(
     // like 9999..9, 999..8, ... and so on.
     // https://en.wikipedia.org/wiki/Tournament_sort
     // (sans the min-heap part).
-    for line in lines {
+    for line in input.lines {
         let numbers: Vec<u32> = line.chars().map(|x| x.to_digit(10).unwrap()).collect();
         let mut arr: Vec<u32> = vec![];
 

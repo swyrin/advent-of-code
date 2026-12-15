@@ -1,25 +1,30 @@
 use std::collections::HashMap;
 
-use aoc_prelude::itertools::{Itertools, MinMaxResult};
-use macros::{AocInput, aoc, part};
+use itertools::{Itertools, MinMaxResult};
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(section(line(upper+)))]
     pub(crate) seed_string: Vec<char>,
 
-    #[parse(section(lines(upper+ " -> " upper)))]
     pub(crate) replacements: Vec<(Vec<char>, char)>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            seed_string:section(line(upper+))
+            replacements:section(lines(upper+ " -> " upper))
+                => Self { seed_string, replacements }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        seed_string,
-        replacements,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -47,11 +52,11 @@ CN -> C",
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
-    let mut chars_count = seed_string.iter().counts();
+    let mut chars_count = input.seed_string.iter().counts();
 
     let mut idx: usize = 0;
-    let n = seed_string.len();
-    let replacements: HashMap<Vec<char>, char> = HashMap::from_iter(replacements.clone());
+    let n = input.seed_string.len();
+    let replacements: HashMap<Vec<char>, char> = HashMap::from_iter(input.replacements);
 
     loop {
         if idx == n - 1 {
@@ -61,8 +66,8 @@ CN -> C",
         let this = idx;
         let next = idx + 1;
 
-        let mut init = String::from(seed_string[this]);
-        init.push(seed_string[next]);
+        let mut init = String::from(input.seed_string[this]);
+        init.push(input.seed_string[next]);
 
         if let Some(count) = bigrams.get_mut(&init) {
             *count += 1;
@@ -131,10 +136,7 @@ CN -> C",
 
 #[part]
 fn part_two(
-    Input {
-        seed_string,
-        replacements,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -162,11 +164,11 @@ CN -> C",
 ) {
     // "bigram" -> count
     let mut bigrams: HashMap<String, usize> = HashMap::new();
-    let mut chars_count = seed_string.iter().counts();
+    let mut chars_count = input.seed_string.iter().counts();
 
     let mut idx: usize = 0;
-    let n = seed_string.len();
-    let replacements: HashMap<Vec<char>, char> = HashMap::from_iter(replacements.clone());
+    let n = input.seed_string.len();
+    let replacements: HashMap<Vec<char>, char> = HashMap::from_iter(input.replacements);
 
     loop {
         if idx == n - 1 {
@@ -176,8 +178,8 @@ CN -> C",
         let this = idx;
         let next = idx + 1;
 
-        let mut init = String::from(seed_string[this]);
-        init.push(seed_string[next]);
+        let mut init = String::from(input.seed_string[this]);
+        init.push(input.seed_string[next]);
 
         if let Some(count) = bigrams.get_mut(&init) {
             *count += 1;

@@ -1,7 +1,6 @@
 use std::collections::HashSet;
 
-use aoc_prelude::image::{GrayImage, Luma};
-use macros::{AocInput, aoc, part};
+use image::{GrayImage, Luma};
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub(crate) struct Point {
@@ -14,22 +13,27 @@ pub(crate) enum Fold {
     Y(u32),
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        section(lines(x:u32 "," y:u32 => Point { x, y }))
-    )]
-    pub(crate) dots: Vec<Point>,
-    #[parse(
-        section(lines({
-            "fold along x=" x_val:u32 => Fold::X(x_val),
-            "fold along y=" y_val:u32 => Fold::Y(y_val)
-        }))
-    )]
-    pub(crate) folds: Vec<Fold>,
+    dots: Vec<Point>,
+    folds: Vec<Fold>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            dots:section(lines(x:u32 "," y:u32 => Point { x, y }))
+            folds:section(lines({
+                "fold along x=" x:u32 => Fold::X(x),
+                "fold along y=" y:u32 => Fold::Y(y),
+            }))
+                => Self { dots, folds }
+        )
+    }
+}
+
+macros::aoc!();
 
 fn size_wh(points: &[Point]) -> (u32, u32) {
     let (mut w, mut h) = (u32::MIN, u32::MIN);
@@ -44,10 +48,7 @@ fn size_wh(points: &[Point]) -> (u32, u32) {
 
 #[part]
 fn part_one(
-    Input {
-        dots,
-        folds,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -75,10 +76,10 @@ fold along y=7",
         },
     ]: _,
 ) {
-    let mut dots = dots.clone();
+    let mut dots = input.dots;
 
     // part 1 just concern only the first fold.
-    for fold in folds.iter().take(1) {
+    for fold in input.folds.iter().take(1) {
         // |------------cut_dim---------------------------original_dim|
         // |   intact      |             process_set                  |
         let (intact, mut process_set) = match fold {
@@ -134,10 +135,7 @@ fold along y=7",
 
 #[part]
 fn part_two(
-    Input {
-        dots,
-        folds,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -171,9 +169,9 @@ fold along x=5",
         },
     ]: _,
 ) {
-    let mut dots = dots.clone();
+    let mut dots = input.dots;
 
-    for fold in folds.iter() {
+    for fold in input.folds.iter() {
         // |------------cut_dim---------------------------original_dim|
         // |   intact      |             process_set                  |
         let (intact, mut process_set) = match fold {
@@ -224,17 +222,6 @@ fold along x=5",
         dots = intact_set.union(&process_set).copied().collect();
     }
 
-    // The picture too. Tests skip it: the `images/` folder may not exist where they run.
-    if !cfg!(test) {
-        let mut canvas = GrayImage::from_pixel(64, 64, Luma([0]));
-
-        for dot in &dots {
-            canvas.put_pixel(dot.x, dot.y, Luma([255]));
-        }
-
-        canvas.save("images/year_2021/day_13.png").expect("Unable to save image");
-    }
-
     // The folded paper, starting on its own line, so the letters can be read off the output.
     let (width, height) = size_wh(&dots);
     let dots: HashSet<Point> = HashSet::from_iter(dots);
@@ -254,6 +241,19 @@ fold along x=5",
                     '.'
                 },
             );
+        }
+    }
+
+    // The picture too, but the answer doesn't depend on it. Tests skip it.
+    if !cfg!(test) {
+        let mut canvas = GrayImage::from_pixel(64, 64, Luma([0]));
+
+        for dot in &dots {
+            canvas.put_pixel(dot.x, dot.y, Luma([255]));
+        }
+
+        if let Err(error) = canvas.save("images/year_2021/day_13.png") {
+            eprintln!("Could not save the image: {error}");
         }
     }
 

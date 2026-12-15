@@ -1,9 +1,13 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(string(any_char*))]
     memory: String,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, memory:string(any_char*) => Self { memory })
+    }
 }
 
 fn parse_number(bytes: &[u8], cursor: &mut usize) -> Option<u128> {
@@ -70,13 +74,12 @@ fn sum_multiplications(memory: &str, honor_conditionals: bool) -> u128 {
 
     total
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        memory,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "xmul(2,4)%&mul[3,7]!@^do_not_mul(5,5)+mul(32,64]then(mul(11,8)mul(8,5))",
@@ -84,14 +87,12 @@ fn part_one(
         },
     ]: _,
 ) {
-    sum_multiplications(&memory, false)
+    sum_multiplications(&input.memory, false)
 }
 
 #[part]
 fn part_two(
-    Input {
-        memory,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "xmul(2,4)&mul[3,7]!^don't()_mul(5,5)+mul(32,64](mul(11,8)undo()?mul(8,5))",
@@ -99,5 +100,5 @@ fn part_two(
         },
     ]: _,
 ) {
-    sum_multiplications(&memory, true)
+    sum_multiplications(&input.memory, true)
 }

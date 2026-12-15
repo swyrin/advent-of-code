@@ -1,19 +1,22 @@
 use std::collections::{HashMap, HashSet};
 
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(string(any_char*))]
     content: String,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, content:string(any_char*) => Self { content })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        content,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -38,7 +41,7 @@ fn part_one(
     ]: _,
 ) {
     let mut required_columns = HashSet::new();
-    let lines = content.lines();
+    let lines = input.content.lines();
 
     for line in lines.clone().take(1) {
         for (column, character) in line.chars().enumerate() {
@@ -76,9 +79,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        content,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -104,7 +105,7 @@ fn part_two(
 ) {
     // how many rays reach x
     let mut rays: HashMap<usize, u128> = HashMap::new();
-    let lines = content.lines();
+    let lines = input.content.lines();
 
     for line in lines.clone().take(1) {
         for (column, character) in line.chars().enumerate() {

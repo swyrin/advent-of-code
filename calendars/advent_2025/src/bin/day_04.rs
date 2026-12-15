@@ -1,9 +1,13 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(rows:lines(string(any_char+)) => to_grid(rows))]
     grid: Vec<Vec<char>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, rows:lines(string(any_char+)) => Self { grid: to_grid(rows) })
+    }
 }
 
 fn to_grid(rows: Vec<String>) -> Vec<Vec<char>> {
@@ -66,13 +70,12 @@ fn removable_rolls(grid: &[Vec<char>]) -> Vec<(usize, usize)> {
         })
         .collect()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        grid,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -90,14 +93,12 @@ fn part_one(
         },
     ]: _,
 ) {
-    removable_rolls(&grid).len()
+    removable_rolls(&input.grid).len()
 }
 
 #[part]
 fn part_two(
-    Input {
-        grid,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -115,7 +116,7 @@ fn part_two(
         },
     ]: _,
 ) {
-    let mut grid = grid.clone();
+    let mut grid = input.grid;
     let mut destroy_count = 0;
 
     loop {

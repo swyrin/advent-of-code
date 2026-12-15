@@ -1,5 +1,3 @@
-use macros::{AocInput, aoc, part};
-
 use crate::Instructions::{Down, Forward, Up};
 
 #[derive(Debug, Clone)]
@@ -9,24 +7,30 @@ enum Instructions {
     Down(u32),
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        lines({
-            "forward " step:u32 => Forward(step),
-            "up " step:u32 => Up(step),
-            "down " step:u32 => Down(step)
-        })
-    )]
     pub(crate) instructions: Vec<Instructions>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            instructions:lines({
+                "forward " step:u32 => Forward(step),
+                "up " step:u32 => Up(step),
+                "down " step:u32 => Down(step)
+            })
+                => Self { instructions }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        instructions,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "forward 5
@@ -42,7 +46,7 @@ forward 2",
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
 
-    for inst in instructions {
+    for inst in input.instructions {
         match inst {
             Up(x) => depth_changes.push(-(x as i32)),
             Down(x) => depth_changes.push(x as i32),
@@ -58,9 +62,7 @@ forward 2",
 
 #[part]
 fn part_two(
-    Input {
-        instructions,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "forward 5
@@ -77,7 +79,7 @@ forward 2",
     let mut horizontal_changes: Vec<i32> = vec![];
     let mut depth_changes: Vec<i32> = vec![];
 
-    for inst in instructions {
+    for inst in input.instructions {
         match inst {
             Up(x) => aim -= x as i32,
             Down(x) => aim += x as i32,

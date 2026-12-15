@@ -1,16 +1,7 @@
 use std::collections::HashMap;
 use std::ops::Add;
 
-use aoc_prelude::good_lp::{
-    ProblemVariables,
-    Solution,
-    SolverModel,
-    Variable,
-    constraint,
-    microlp,
-    variable,
-};
-use macros::{AocInput, aoc, part};
+use good_lp::{ProblemVariables, Solution, SolverModel, Variable, constraint, microlp, variable};
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Call {
@@ -29,21 +20,28 @@ impl Call {
     }
 }
 
-#[derive(AocInput)]
 pub(crate) struct Input {
-    #[parse(
-        rule call: Call = {
-            v:string(alpha+) " is at " x:i32 "," y:i32 => Call::At(v, x, y),
-            u:string(alpha+) " is " x:i32 "," y:i32 " from " v:string(alpha+) => Call::From(u, x, y, v),
-            x:string(alpha+) " is between " u:string(alpha+) " and " v:string(alpha+) => Call::Between(x, u, v)
-        };
-
-        lines(call)
-    )]
     calls: Vec<Call>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule call: Call = {
+                v:string(alpha+) " is at " x:i32 "," y:i32 => Call::At(v, x, y),
+                u:string(alpha+) " is " x:i32 "," y:i32 " from " v:string(alpha+) => Call::From(u, x, y, v),
+                x:string(alpha+) " is between " u:string(alpha+) " and " v:string(alpha+) => Call::Between(x, u, v)
+            };
+
+            calls:lines(call)
+                => Self { calls }
+        )
+    }
+}
+
+macros::aoc!();
 
 /// Return the resolved coordinates from a point.
 fn resolve_reverse(key: &str, table: &HashMap<&str, Vec<&Call>>) -> Option<(i32, i32)> {
@@ -103,9 +101,7 @@ fn resolve_reverse(key: &str, table: &HashMap<&str, Vec<&Call>>) -> Option<(i32,
 
 #[part]
 fn part_one(
-    Input {
-        calls,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -125,7 +121,7 @@ D is between E and B",
 
     let mut lookup: HashMap<&str, Vec<&Call>> = HashMap::new();
 
-    for call in &calls {
+    for call in &input.calls {
         lookup.entry(call.key()).or_default().push(call);
     }
 
@@ -151,17 +147,13 @@ D is between E and B",
 //         },
 //     ]: _,
 #[part]
-fn part_two(
-    Input {
-        calls,
-    }: Input,
-) {
+fn part_two(input: Input) {
     let mut vars = ProblemVariables::new();
 
     // "key" -> coordinates.
     let mut points: HashMap<String, (Variable, Variable)> = HashMap::new();
 
-    for call in &calls {
+    for call in &input.calls {
         let mut register = |name: &str| {
             points
                 .entry(name.to_string())
@@ -184,7 +176,7 @@ fn part_two(
 
     let mut problem = vars.minimise(0).using(microlp);
 
-    for call in &calls {
+    for call in &input.calls {
         match call {
             Call::At(name, x, y) => {
                 let (px, py) = points[name];

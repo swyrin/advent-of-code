@@ -1,20 +1,24 @@
-use aoc_prelude::counter::Counter;
-use aoc_prelude::swiss_knife::math::bin2dec::bin_convert_to_dec_be;
-use aoc_prelude::swiss_knife::math::linalg::transpose2;
-use macros::{AocInput, aoc, part};
+use counter::Counter;
+use swiss_knife::math::bin2dec::bin_convert_to_dec_be;
+use swiss_knife::math::linalg::transpose2;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(digit_bin+))]
     pub(crate) metrics: Vec<Vec<usize>>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, metrics:lines(digit_bin+) => Self { metrics })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        metrics,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "00100
@@ -33,7 +37,7 @@ fn part_one(
         },
     ]: _,
 ) {
-    let transposed = transpose2(metrics.clone());
+    let transposed = transpose2(input.metrics.clone());
 
     let mut gamma_binaries: Vec<usize> = vec![];
     let mut epsil_binaries: Vec<usize> = vec![];
@@ -61,9 +65,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        metrics,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "00100
@@ -82,7 +84,7 @@ fn part_two(
         },
     ]: _,
 ) {
-    let transposed = transpose2(metrics.clone());
+    let transposed = transpose2(input.metrics.clone());
 
     let mut position = 0;
     let zeroth = transposed[0].clone();
@@ -95,7 +97,7 @@ fn part_two(
     let dominant_value = if n1 >= n0 { 1 } else { 0 };
 
     for (index, val) in transposed[position].iter().enumerate() {
-        let x = metrics.get(index).unwrap();
+        let x = input.metrics.get(index).unwrap();
 
         if *val == dominant_value {
             o2.push(x.to_vec());

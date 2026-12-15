@@ -1,40 +1,57 @@
 pub use aoc_parse;
-pub use macros_impl::{AocInput, aoc, part};
+pub use macros_impl::{aoc, part};
 
-/// What `aoc!()` brings into scope for the whole file.
-///
-/// `Sample` is in it so rust-analyzer offers it when you start a new sample entry: an unfinished
-/// entry never reaches `#[part]`'s expansion, so only names already in the file can be offered.
 #[doc(hidden)]
 pub mod scope {
-    pub use crate::Sample;
+    pub use std::str::FromStr;
+
+    pub use aoc_parse::ParseError;
+    pub use aoc_parse::prelude::aoc_parse;
+    pub use aoc_prelude::*;
+
+    pub use crate::{Sample, parse, parser, part};
 }
 
-/// One sample test of a `#[part]`.
-///
-/// ```ignore
-/// #[part]
-/// fn part_one(
-///     input: Input,
-///     [
-///         Sample { input: "1 2 3", expected: "6" },
-///         Sample { input: "4", expected: "4" },
-///     ]: _,
-/// ) {
-///     ...
-/// }
-/// ```
-///
-/// - Write samples as the part's optional second parameter, typed `_` (or `[Sample]`).
-/// - `#[part]` removes that parameter and turns each `Sample` into a test.
-/// - `[]: _`, or no second parameter at all, means no sample tests.
-/// - The part's result is compared with `expected` as text, so any answer works: `"42"`,
-///   `"10185,13797"`.
-/// - No import needed: `aoc!()` brings `Sample` into scope for the whole file.
+#[doc(hidden)]
+#[diagnostic::on_unimplemented(
+    message = "`{Self}` must implement `FromStr` to be a `#[part]`'s input",
+    label = "no `impl FromStr for {Self}`"
+)]
+pub trait PartInput: std::str::FromStr<Err: std::fmt::Display> {}
+
+impl<T: std::str::FromStr<Err: std::fmt::Display>> PartInput for T {}
+
+#[doc(hidden)]
+#[track_caller]
+pub fn __parse_input<T: PartInput>(text: &str, what: &str) -> T {
+    match text.parse() {
+        Ok(input) => input,
+        Err(error) => panic!("Failed to parse {what}: {error}"),
+    }
+}
+
+#[macro_export]
+macro_rules! parse {
+    ($text:expr, $($grammar:tt)*) => {
+        $crate::aoc_parse::Parser::parse(&$crate::parser!($($grammar)*), $text)
+    };
+}
+
+#[macro_export]
+macro_rules! parser {
+    ($($grammar:tt)*) => {{
+        #[allow(unused_imports)]
+        use $crate::aoc_parse::prelude::*;
+
+        $crate::aoc_parse::parser!($($grammar)*)
+    }};
+}
+
+/// Eric's sample test. Disregarded when `cfg(not(test))` satisfies.
 pub struct Sample {
-    /// The sample's puzzle input.
+    /// Sample input.
     pub input: &'static str,
 
-    /// The answer the part must give, as text.
+    /// Sample output.
     pub expected: &'static str,
 }

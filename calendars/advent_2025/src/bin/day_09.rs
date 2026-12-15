@@ -1,19 +1,23 @@
-use aoc_prelude::geo::{Contains, LineString, Point, Polygon, Rect, point};
-use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part};
+use geo::{Contains, LineString, Point, Polygon, Rect, point};
+use itertools::Itertools;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(i128 "," i128))]
     pub(crate) points: Vec<(i128, i128)>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, points:lines(i128 "," i128) => Self { points })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        points,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "7,1
@@ -28,7 +32,8 @@ fn part_one(
         },
     ]: _,
 ) {
-    points
+    input
+        .points
         .iter()
         .copied()
         .array_combinations()
@@ -43,9 +48,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        points,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "7,1
@@ -61,7 +64,7 @@ fn part_two(
     ]: _,
 ) {
     let points: Vec<Point> =
-        points.iter().map(|&(x, y)| point! { x: x as f64, y: y as f64 }).collect();
+        input.points.iter().map(|&(x, y)| point! { x: x as f64, y: y as f64 }).collect();
 
     let polygon = Polygon::new(LineString::from(points.clone()), vec![]);
     let mut max_area = 0_u128;

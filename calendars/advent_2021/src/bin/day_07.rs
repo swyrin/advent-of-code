@@ -1,18 +1,20 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(repeat_sep(u32, ",")))]
     pub(crate) numbers: Vec<u32>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, numbers:line(repeat_sep(u32, ",")) => Self { numbers })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "16,1,2,0,4,2,7,1,2,14",
@@ -20,7 +22,7 @@ fn part_one(
         },
     ]: _,
 ) {
-    let mut sorted = numbers.clone();
+    let mut sorted = input.numbers.clone();
     sorted.sort();
 
     let middle = sorted.len() / 2;
@@ -32,7 +34,7 @@ fn part_one(
         sorted[middle]
     };
 
-    numbers.iter().map(|x| x.abs_diff(median)).sum::<u32>()
+    input.numbers.iter().map(|x| x.abs_diff(median)).sum::<u32>()
 }
 
 // #[part]

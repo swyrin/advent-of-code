@@ -1,28 +1,32 @@
-use aoc_prelude::petgraph::graphmap::UnGraphMap;
-use macros::{AocInput, aoc, part};
+use petgraph::graphmap::UnGraphMap;
 
 pub(crate) struct Connection {
     from: usize,
     to: Vec<usize>,
 }
 
-#[derive(AocInput)]
 pub(crate) struct Input {
-    #[parse(
-        lines({
-            from:usize "-" to:repeat_sep(usize, ',') => Connection { from , to },
-        })
-    )]
     connections: Vec<Connection>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            connections:lines({
+                from:usize "-" to:repeat_sep(usize, ',') => Connection { from , to },
+            })
+                => Self { connections }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        connections,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: r"7-8
@@ -38,7 +42,7 @@ fn part_one(
 ) {
     let mut g: UnGraphMap<usize, ()> = UnGraphMap::new();
 
-    for conn in connections {
+    for conn in input.connections {
         for to in conn.to.iter() {
             g.add_edge(conn.from, *to, ());
         }

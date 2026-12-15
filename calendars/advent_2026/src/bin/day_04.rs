@@ -1,6 +1,4 @@
-use macros::{AocInput, aoc, part};
-
-aoc!();
+macros::aoc!();
 
 #[derive(PartialEq, Eq, Clone, Copy, Debug)]
 pub(crate) enum Color {
@@ -13,28 +11,34 @@ pub(crate) enum Color {
     Violet,
 }
 
-#[derive(AocInput)]
 pub(crate) struct Input {
-    #[parse(
-        rule color: Color = {
-            "?" => Color::Unknown,
-            "r" => Color::Red,
-            "o" => Color::Orange,
-            "y" => Color::Yellow,
-            "g" => Color::Green,
-            "b" => Color::Blue,
-            "v" => Color::Violet
-        };
-        lines(color+)
-    )]
     sequences: Vec<Vec<Color>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule color: Color = {
+                "?" => Color::Unknown,
+                "r" => Color::Red,
+                "o" => Color::Orange,
+                "y" => Color::Yellow,
+                "g" => Color::Green,
+                "b" => Color::Blue,
+                "v" => Color::Violet
+            };
+
+            sequences:lines(color+)
+                => Self { sequences }
+        )
+    }
 }
 
 #[part]
 fn part_one(
-    Input {
-        sequences,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: r"rgbrgbrgbr
@@ -49,7 +53,7 @@ o??v???y
 ) {
     let mut count = 0;
 
-    's: for seq in sequences {
+    's: for seq in input.sequences {
         'chunk_test: for chunk_size in 1..=seq.len() {
             let mut seq_part = seq[0..chunk_size].to_vec();
 
@@ -91,9 +95,7 @@ o??v???y
 
 #[part]
 fn part_two(
-    Input {
-        sequences,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -118,7 +120,7 @@ b?g??
     let mut count = 0;
 
     // peak laziness
-    let sequences = vec![sequences.clone().iter().flatten().copied().collect::<Vec<_>>()];
+    let sequences = vec![input.sequences.iter().flatten().copied().collect::<Vec<_>>()];
 
     's: for seq in sequences {
         'chunk_test: for chunk_size in 1..=seq.len() {

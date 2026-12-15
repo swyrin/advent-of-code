@@ -1,11 +1,15 @@
-use macros::{AocInput, aoc, part};
-
 type Report = Vec<u32>;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(repeat_sep(u32, " ")))]
     pub(crate) reports: Vec<Report>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, reports:lines(repeat_sep(u32, " ")) => Self { reports })
+    }
 }
 
 fn is_safe(report: &[u32]) -> bool {
@@ -18,13 +22,12 @@ fn is_safe(report: &[u32]) -> bool {
 
     increasing || decreasing
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        reports,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "7 6 4 2 1
@@ -37,14 +40,12 @@ fn part_one(
         },
     ]: _,
 ) {
-    reports.iter().filter(|report| is_safe(report)).count()
+    input.reports.iter().filter(|report| is_safe(report)).count()
 }
 
 #[part]
 fn part_two(
-    Input {
-        reports,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "7 6 4 2 1
@@ -57,7 +58,8 @@ fn part_two(
         },
     ]: _,
 ) {
-    reports
+    input
+        .reports
         .iter()
         .filter(|report| {
             is_safe(report)

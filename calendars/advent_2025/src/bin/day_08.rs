@@ -1,8 +1,7 @@
 use std::collections::HashMap;
 
-use aoc_prelude::itertools::Itertools;
-use aoc_prelude::petgraph::unionfind::UnionFind;
-use macros::{AocInput, aoc, part};
+use itertools::Itertools;
+use petgraph::unionfind::UnionFind;
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
 struct Point3 {
@@ -19,12 +18,21 @@ impl Point3 {
     }
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(
-        x:isize "," y:isize "," z:isize => Point3 { x, y, z }
-    ))]
     pub(crate) points: Vec<Point3>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            points:lines(
+                x:isize "," y:isize "," z:isize => Point3 { x, y, z }
+            )
+                => Self { points }
+        )
+    }
 }
 
 fn sorted_edges(points: &[Point3]) -> Vec<(isize, (usize, usize))> {
@@ -36,13 +44,12 @@ fn sorted_edges(points: &[Point3]) -> Vec<(isize, (usize, usize))> {
         .sorted_unstable_by_key(|(distance, _)| *distance)
         .collect()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        points,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -70,17 +77,17 @@ fn part_one(
         },
     ]: _,
 ) {
-    let edges = sorted_edges(&points);
-    // The sample connects its 10 closest pairs; the real input connects 1000.
-    let connection_count = if cfg!(test) { 10 } else { 1000 };
-    let mut components = UnionFind::new(points.len());
+    let edges = sorted_edges(&input.points);
+    // The sample's 20 boxes connect their 10 closest pairs; the real input connects 1000.
+    let connection_count = if input.points.len() == 20 { 10 } else { 1000 };
+    let mut components = UnionFind::new(input.points.len());
 
     for &(_, (a, b)) in edges.iter().take(connection_count) {
         components.union(a, b);
     }
 
     let mut component_sizes = HashMap::new();
-    for point in 0..points.len() {
+    for point in 0..input.points.len() {
         *component_sizes.entry(components.find_mut(point)).or_insert(0_usize) += 1;
     }
 
@@ -89,9 +96,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        points,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -119,9 +124,9 @@ fn part_two(
         },
     ]: _,
 ) {
-    let edges = sorted_edges(&points);
-    let mut components = UnionFind::new(points.len());
-    let mut component_count = points.len();
+    let edges = sorted_edges(&input.points);
+    let mut components = UnionFind::new(input.points.len());
+    let mut component_count = input.points.len();
 
     for (_, (a, b)) in edges {
         if components.union(a, b) {
@@ -129,7 +134,7 @@ fn part_two(
         }
 
         if component_count == 1 {
-            return points[a].x * points[b].x;
+            return input.points[a].x * input.points[b].x;
         }
     }
 

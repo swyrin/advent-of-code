@@ -1,18 +1,20 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(u32))]
     pub(crate) numbers: Vec<u32>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, numbers:lines(u32) => Self { numbers })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "199
@@ -31,9 +33,9 @@ fn part_one(
 ) {
     let mut increases = 0;
 
-    let mut previous = *numbers.first().unwrap();
+    let mut previous = *input.numbers.first().unwrap();
 
-    for number in numbers.iter().skip(1) {
+    for number in input.numbers.iter().skip(1) {
         if (*number) > previous {
             increases += 1;
         }
@@ -46,9 +48,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "199
@@ -67,12 +67,12 @@ fn part_two(
 ) {
     let mut increases = 0;
 
-    let mut number1 = *numbers.first().unwrap();
-    let mut number2 = *numbers.get(1).unwrap();
-    let mut number3 = *numbers.get(2).unwrap();
+    let mut number1 = *input.numbers.first().unwrap();
+    let mut number2 = *input.numbers.get(1).unwrap();
+    let mut number3 = *input.numbers.get(2).unwrap();
     let mut sum = number1 + number2 + number3;
 
-    for number in numbers.iter().skip(3) {
+    for number in input.numbers.iter().skip(3) {
         number1 = number2;
         number2 = number3;
         number3 = *number;

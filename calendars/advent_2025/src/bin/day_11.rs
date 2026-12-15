@@ -1,9 +1,8 @@
 use std::collections::HashMap;
 use std::hash::RandomState;
 
-use aoc_prelude::petgraph::algo::all_simple_paths;
-use aoc_prelude::petgraph::graph::{DiGraph, NodeIndex};
-use macros::{AocInput, aoc, part};
+use petgraph::algo::all_simple_paths;
+use petgraph::graph::{DiGraph, NodeIndex};
 
 #[derive(Debug, Clone)]
 struct Adjacent {
@@ -11,21 +10,29 @@ struct Adjacent {
     neighbors: Vec<String>,
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(
-        from:string(alnum+) ": " neighbors:repeat_sep(string(alnum+), " ")
-            => Adjacent { from, neighbors }
-    ))]
     pub(crate) entries: Vec<Adjacent>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            entries:lines(
+                from:string(alnum+) ": " neighbors:repeat_sep(string(alnum+), " ")
+                    => Adjacent { from, neighbors }
+            )
+                => Self { entries }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        entries,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -46,7 +53,7 @@ iii: out",
     let mut graph = DiGraph::<String, ()>::new();
     let mut node_indices: HashMap<String, NodeIndex> = HashMap::new();
 
-    for entry in entries {
+    for entry in input.entries {
         let parent_index = *node_indices
             .entry(entry.from.clone())
             .or_insert_with(|| graph.add_node(entry.from.clone()));
@@ -67,9 +74,7 @@ iii: out",
 
 #[part]
 fn part_two(
-    Input {
-        entries,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -91,7 +96,7 @@ hhh: out",
     ]: _,
 ) {
     let connections: HashMap<_, _> =
-        entries.iter().map(|entry| (entry.from.clone(), entry.neighbors.clone())).collect();
+        input.entries.iter().map(|entry| (entry.from.clone(), entry.neighbors.clone())).collect();
 
     count_routes(&connections, ("svr".to_string(), false, false), &mut HashMap::new())
 }

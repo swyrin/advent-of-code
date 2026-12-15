@@ -1,17 +1,20 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(string(any_char*))]
     content: String,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, content:string(any_char*) => Self { content })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        content,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "123 328  51 64 \n 45 64  387 23 \n  6 98  215 314\n*   +   *   +  ",
@@ -23,7 +26,7 @@ fn part_one(
 
     let mut lines: Vec<Vec<&str>> = vec![];
 
-    for line in content.lines() {
+    for line in input.content.lines() {
         let filtered_empty = line.split(' ').filter(|x| !x.is_empty()).collect();
         lines.push(filtered_empty);
     }
@@ -56,9 +59,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        content,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "123 328  51 64 \n 45 64  387 23 \n  6 98  215 314\n*   +   *   +  ",
@@ -67,7 +68,7 @@ fn part_two(
     ]: _,
 ) {
     let mut total = 0u128;
-    let grid: Vec<Vec<char>> = content.lines().map(|line| line.chars().collect()).collect();
+    let grid: Vec<Vec<char>> = input.content.lines().map(|line| line.chars().collect()).collect();
     let row_count = grid.len();
     let column_count = grid.first().map_or(0, |row| row.len());
     let mut numbers: Vec<u32> = vec![];

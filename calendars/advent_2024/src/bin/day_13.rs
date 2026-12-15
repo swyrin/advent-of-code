@@ -1,5 +1,3 @@
-use macros::{AocInput, aoc, part};
-
 #[derive(Clone, Copy, Debug)]
 struct Machine {
     button_a: (i128, i128),
@@ -7,15 +5,24 @@ struct Machine {
     prize: (i128, i128),
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(sections(
-        ba:line("Button A: X+" i128 ", Y+" i128)
-        bb:line("Button B: X+" i128 ", Y+" i128)
-        pr:line("Prize: X=" i128 ", Y=" i128)
-        => Machine { button_a: ba, button_b: bb, prize: pr }
-    ))]
     machines: Vec<Machine>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            machines:sections(
+                ba:line("Button A: X+" i128 ", Y+" i128)
+                bb:line("Button B: X+" i128 ", Y+" i128)
+                pr:line("Prize: X=" i128 ", Y=" i128)
+                => Machine { button_a: ba, button_b: bb, prize: pr }
+            )
+                => Self { machines }
+        )
+    }
 }
 
 fn token_cost(machine: Machine, offset: i128, max_presses: Option<i128>) -> Option<u128> {
@@ -52,7 +59,8 @@ fn total_cost(input: &Input, offset: i128, max_presses: Option<i128>) -> u128 {
         .filter_map(|machine| token_cost(machine, offset, max_presses))
         .sum()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

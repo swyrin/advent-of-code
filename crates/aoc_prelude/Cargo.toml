@@ -1,7 +1,11 @@
 [package]
 name = "aoc_prelude"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
+publish.workspace = true
+license-file.workspace = true
+repository.workspace = true
+authors.workspace = true
 
 [dependencies]
 counter = "0.7.1"

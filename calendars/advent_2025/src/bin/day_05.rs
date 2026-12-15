@@ -1,21 +1,27 @@
-use aoc_prelude::range_set_blaze::RangeSetBlaze;
-use macros::{AocInput, aoc, part};
+use range_set_blaze::RangeSetBlaze;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(rs:section(lines(a:i64 "-" b:i64 => a..=b)) => RangeSetBlaze::from_iter(rs))]
     pub(crate) ranges: RangeSetBlaze<i64>,
-    #[parse(section(lines(i64)))]
     pub(crate) numbers: Vec<i64>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rs:section(lines(a:i64 "-" b:i64 => a..=b))
+            numbers:section(lines(i64))
+                => Self { ranges: RangeSetBlaze::from_iter(rs), numbers }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        ranges,
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "3-5
@@ -33,14 +39,12 @@ fn part_one(
         },
     ]: _,
 ) {
-    numbers.iter().filter(|&number| ranges.contains(*number)).count()
+    input.numbers.iter().filter(|&number| input.ranges.contains(*number)).count()
 }
 
 #[part]
 fn part_two(
-    Input {
-        ranges, ..
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "3-5
@@ -58,5 +62,5 @@ fn part_two(
         },
     ]: _,
 ) {
-    ranges.len()
+    input.ranges.len()
 }

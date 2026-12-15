@@ -1,13 +1,20 @@
 use std::collections::{HashMap, HashSet};
 
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(section(lines(u32 "|" u32)))]
     pub(crate) rules: Vec<(u32, u32)>,
-    #[parse(section(lines(repeat_sep(u32, ","))))]
     pub(crate) updates: Vec<Vec<u32>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rules:section(lines(u32 "|" u32))
+            updates:section(lines(repeat_sep(u32, ",")))
+                => Self { rules, updates }
+        )
+    }
 }
 
 fn is_ordered(update: &[u32], rules: &[(u32, u32)]) -> bool {
@@ -58,14 +65,12 @@ fn reorder(update: &[u32], rules: &[(u32, u32)]) -> Vec<u32> {
 
     ordered
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        rules,
-        updates,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -101,19 +106,17 @@ fn part_one(
         },
     ]: _,
 ) {
-    updates
+    input
+        .updates
         .iter()
-        .filter(|update| is_ordered(update, &rules))
+        .filter(|update| is_ordered(update, &input.rules))
         .map(|update| u64::from(update[update.len() / 2]))
         .sum::<u64>()
 }
 
 #[part]
 fn part_two(
-    Input {
-        rules,
-        updates,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -149,10 +152,11 @@ fn part_two(
         },
     ]: _,
 ) {
-    updates
+    input
+        .updates
         .iter()
-        .filter(|update| !is_ordered(update, &rules))
-        .map(|update| reorder(update, &rules))
+        .filter(|update| !is_ordered(update, &input.rules))
+        .map(|update| reorder(update, &input.rules))
         .map(|update| u64::from(update[update.len() / 2]))
         .sum::<u64>()
 }

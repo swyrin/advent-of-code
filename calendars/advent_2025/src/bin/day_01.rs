@@ -1,20 +1,26 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines({
-        "L" amount:i32 => ('L', amount),
-        "R" amount:i32 => ('R', amount),
-    }))]
     pub(crate) moves: Vec<(char, i32)>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            moves:lines({
+                "L" amount:i32 => ('L', amount),
+                "R" amount:i32 => ('R', amount),
+            })
+                => Self { moves }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        moves,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "L68
@@ -34,7 +40,7 @@ L82",
     let mut pos = 50;
     let mut count = 0;
 
-    for (direction, amount) in moves {
+    for (direction, amount) in input.moves {
         match direction {
             'L' => {
                 pos = (pos - amount) % 100;
@@ -57,9 +63,7 @@ L82",
 
 #[part]
 fn part_two(
-    Input {
-        moves,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "L68
@@ -79,7 +83,7 @@ L82",
     let mut pos: i64 = 50;
     let mut count: i64 = 0;
 
-    for (direction, amount) in moves {
+    for (direction, amount) in input.moves {
         let amount = amount as i64;
         count += amount / 100;
         let amount = amount % 100;

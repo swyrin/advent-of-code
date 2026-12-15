@@ -1,6 +1,6 @@
 use std::collections::{HashSet, VecDeque};
 
-use aoc_prelude::good_lp::{
+use good_lp::{
     Expression,
     IntoAffineExpression,
     Solution,
@@ -10,7 +10,6 @@ use aoc_prelude::good_lp::{
     variable,
     variables,
 };
-use macros::{AocInput, aoc, part};
 
 #[derive(Debug, Clone)]
 struct Machine {
@@ -19,22 +18,30 @@ struct Machine {
     jolts: Vec<u32>,
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        rule light: bool = {
-            "." => false,
-            "#" => true,
-        };
-        rule button: Vec<usize> = "(" repeat_sep(usize, ",") ")";
-        lines(
-            "[" target:light+ "] "
-            toggles:repeat_sep(button, " ")
-            " {" jolts:repeat_sep(u32, ",") "}"
-                => Machine { target, toggles, jolts }
-        )
-    )]
     pub(crate) machines: Vec<Machine>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule light: bool = {
+                "." => false,
+                "#" => true,
+            };
+            rule button: Vec<usize> = "(" repeat_sep(usize, ",") ")";
+
+            machines:lines(
+                "[" target:light+ "] "
+                toggles:repeat_sep(button, " ")
+                " {" jolts:repeat_sep(u32, ",") "}"
+                    => Machine { target, toggles, jolts }
+            )
+                => Self { machines }
+        )
+    }
 }
 
 fn fewest_presses(machine: &Machine) -> usize {
@@ -63,13 +70,12 @@ fn fewest_presses(machine: &Machine) -> usize {
 
     panic!("the target configuration should be reachable");
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        machines,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -80,14 +86,12 @@ fn part_one(
         },
     ]: _,
 ) {
-    machines.iter().map(fewest_presses).sum::<usize>()
+    input.machines.iter().map(fewest_presses).sum::<usize>()
 }
 
 #[part]
 fn part_two(
-    Input {
-        machines,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -100,7 +104,7 @@ fn part_two(
 ) {
     let mut total = 0_u128;
 
-    for machine in machines {
+    for machine in input.machines {
         let mut variables = variables!();
         let presses: Vec<Variable> = (0..machine.toggles.len())
             .map(|_| variables.add(variable().min(0).integer()))

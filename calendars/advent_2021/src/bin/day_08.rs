@@ -1,17 +1,23 @@
 use std::collections::{HashMap, HashSet};
 
-use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part};
+use itertools::Itertools;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        rule code: String = string(alpha+);
-        rule codes: Vec<String> = repeat_sep(code, " ");
-
-        lines(codes " | " codes)
-    )]
     pub(crate) patterns: Vec<(Vec<String>, Vec<String>)>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule code: String = string(alpha+);
+            rule codes: Vec<String> = repeat_sep(code, " ");
+
+            patterns:lines(codes " | " codes)
+                => Self { patterns }
+        )
+    }
 }
 
 fn intersection<'a, I>(messages: I) -> HashSet<char>
@@ -35,13 +41,11 @@ where
     result
 }
 
-aoc!();
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        patterns,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -59,7 +63,8 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
         },
     ]: _,
 ) {
-    patterns
+    input
+        .patterns
         .iter()
         .map(|(_, right)| right)
         .map(|string| {
@@ -83,9 +88,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
 
 #[part]
 fn part_two(
-    Input {
-        patterns,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -141,7 +144,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
     // .    f  e    f  .    f  e    f  .    f
     // gggg    gggg    ....    gggg    gggg
 
-    for (message, scrambles) in patterns {
+    for (message, scrambles) in input.patterns {
         // &: intersect
         // \: exclude
 

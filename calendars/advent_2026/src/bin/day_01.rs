@@ -1,20 +1,22 @@
-use aoc_prelude::counter;
-use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part};
+use itertools::Itertools;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(u32))]
     pub(crate) numbers: Vec<u32>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, numbers:lines(u32) => Self { numbers })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: r"57
@@ -42,7 +44,7 @@ fn part_one(
         },
     ]: _,
 ) {
-    let numbers = numbers.clone();
+    let numbers = input.numbers;
 
     let cnt = numbers.iter().collect::<counter::Counter<_>>();
 
@@ -55,9 +57,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: r"57
@@ -85,7 +85,7 @@ fn part_two(
         },
     ]: _,
 ) {
-    let numbers = numbers.clone();
+    let numbers = input.numbers;
 
     let cnt = numbers.iter().collect::<counter::Counter<_>>();
 

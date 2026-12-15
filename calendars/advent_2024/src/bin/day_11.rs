@@ -1,11 +1,15 @@
 use std::collections::HashMap;
 
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(repeat_sep(u128, " ")))]
     stones: Vec<u128>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, stones:line(repeat_sep(u128, " ")) => Self { stones })
+    }
 }
 
 fn digit_count(value: u128) -> u32 {
@@ -41,7 +45,8 @@ fn blink(input: &Input, times: usize) -> u128 {
 
     stones.values().sum()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

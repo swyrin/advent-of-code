@@ -1,13 +1,17 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part};
-
 type Position = (isize, isize);
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(rows:lines(string(any_char+)) => to_garden(rows))]
     garden: Vec<Vec<u8>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, rows:lines(string(any_char+)) => Self { garden: to_garden(rows) })
+    }
 }
 
 fn to_garden(rows: Vec<String>) -> Vec<Vec<u8>> {
@@ -111,7 +115,8 @@ fn side_count(region: &HashSet<Position>) -> usize {
         })
         .sum()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

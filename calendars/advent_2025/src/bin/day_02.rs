@@ -1,17 +1,20 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(repeat_sep(i64 "-" i64, ",")))]
     ranges: Vec<(i64, i64)>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, ranges:line(repeat_sep(i64 "-" i64, ",")) => Self { ranges })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        ranges,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -22,7 +25,7 @@ fn part_one(
 ) {
     let mut result = 0;
 
-    for (head, tail) in ranges {
+    for (head, tail) in input.ranges {
         for i in head..=tail {
             let x = i.to_string();
             let l = x.len();
@@ -45,9 +48,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        ranges,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -58,7 +59,7 @@ fn part_two(
 ) {
     let mut result = 0;
 
-    for (head, tail) in ranges {
+    for (head, tail) in input.ranges {
         for i in head..=tail {
             let x = i.to_string();
             let l = x.len();

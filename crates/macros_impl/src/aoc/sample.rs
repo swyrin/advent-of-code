@@ -1,18 +1,13 @@
-use proc_macro2::{TokenStream, TokenTree};
+use proc_macro2::TokenStream;
 use quote::quote;
-use syn::{Error, FnArg, Pat, Signature, Type};
+use syn::{Error, FnArg, Pat, Path, Signature, Type};
 
-/// A sample test of an Advent of Code part, as an expression of type `macros::Sample`.
+/// One sample of a `#[part]`, taken out of its signature.
 pub struct Sample {
-    /// The `Sample { ... }` expression, with the user's tokens and spans kept.
+    /// The `Sample { input, expected }` pattern, reused as an expression in the sample's test.
     pub literal: TokenStream,
 }
 
-/// Take the samples out of a second parameter, then remove that parameter.
-///
-/// `fn part_one(input: Input, [Sample { input: "...", expected: "..." }]: _)`
-///
-/// Literals are valid patterns, so this is plain Rust that the IDE completes and rustfmt formats.
 pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Option<Type>)> {
     let looks_like_samples = signature.inputs.len() == 2
         && matches!(
@@ -32,7 +27,6 @@ pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Opti
         return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: _`"));
     };
 
-    // `_` stands for `[Sample]`, the way a missing return type stands for `impl Display`.
     let label = match *samples.ty {
         Type::Infer(_) => None,
         label => Some(label),
@@ -45,52 +39,19 @@ pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Opti
 
     let samples = patterns
         .into_iter()
-        .map(|pattern| {
-            let is_sample = matches!(
-                &pattern,
-                Pat::Struct(literal) if literal.path.segments.last().is_some_and(|segment| segment.ident == "Sample")
-            );
-
-            if !is_sample {
-                return Err(Error::new_spanned(pattern, "expected `Sample { input: ..., expected: ... }`"));
-            }
-
-            let literal = pattern_to_expression(quote! { #pattern })?;
-
-            Ok(Sample {
-                literal: quote! { { use ::macros::Sample; #literal } },
-            })
+        .map(|pattern| match &pattern {
+            Pat::Struct(sample) if sample.rest.is_none() && is_sample(&sample.path) => Ok(Sample {
+                literal: quote! { { use ::macros::Sample; #pattern } },
+            }),
+            _ => {
+                Err(Error::new_spanned(&pattern, "expected `Sample { input: ..., expected: ... }`"))
+            },
         })
         .collect::<syn::Result<Vec<_>>>()?;
 
     Ok((samples, label))
 }
 
-/// Turn a `Sample { ... }` pattern into the matching expression.
-///
-/// The tokens are the same, so every span still points at the source and the IDE maps the
-/// fields back to it. Only `..` is refused: a sample needs both of its fields.
-fn pattern_to_expression(pattern: TokenStream) -> syn::Result<TokenStream> {
-    for token in pattern.clone() {
-        let TokenTree::Group(fields) = token else {
-            continue;
-        };
-
-        let mut fields = fields.stream().into_iter().peekable();
-
-        while let Some(token) = fields.next() {
-            if let (TokenTree::Punct(first), Some(TokenTree::Punct(second))) =
-                (&token, fields.peek())
-                && first.as_char() == '.'
-                && second.as_char() == '.'
-            {
-                return Err(Error::new(
-                    first.span(),
-                    "a sample needs both `input` and `expected`, so `..` is not allowed",
-                ));
-            }
-        }
-    }
-
-    Ok(pattern)
+fn is_sample(path: &Path) -> bool {
+    path.segments.last().is_some_and(|segment| segment.ident == "Sample")
 }

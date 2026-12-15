@@ -1,11 +1,15 @@
 use std::collections::HashMap;
 
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(repeat_sep(i64, ",")))]
     pub(crate) numbers: Vec<i64>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, numbers:line(repeat_sep(i64, ",")) => Self { numbers })
+    }
 }
 
 // Why are all simulation days HashMap?
@@ -55,13 +59,12 @@ fn simulate(numbers: &[i64], days: i64) -> i64 {
 
     fishes.values().sum::<i64>()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "3,4,3,1,2",
@@ -69,14 +72,12 @@ fn part_one(
         },
     ]: _,
 ) {
-    simulate(&numbers, 80)
+    simulate(&input.numbers, 80)
 }
 
 #[part]
 fn part_two(
-    Input {
-        numbers,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "3,4,3,1,2",
@@ -84,5 +85,5 @@ fn part_two(
         },
     ]: _,
 ) {
-    simulate(&numbers, 256)
+    simulate(&input.numbers, 256)
 }

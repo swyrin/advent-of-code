@@ -1,11 +1,15 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(u64 ": " repeat_sep(u64, " ")))]
     pub(crate) equations: Vec<(u64, Vec<u64>)>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, equations:lines(u64 ": " repeat_sep(u64, " ")) => Self { equations })
+    }
 }
 
 fn concatenate(left: u64, right: u64) -> Option<u64> {
@@ -64,7 +68,8 @@ fn calibration_result(input: &Input, allow_concatenation: bool) -> u128 {
         .map(|(target, _)| u128::from(*target))
         .sum()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

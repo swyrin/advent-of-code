@@ -1,9 +1,13 @@
-use macros::{AocInput, aoc, part};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(digit+))]
     disk_map: Vec<usize>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, disk_map:line(digit+) => Self { disk_map })
+    }
 }
 
 fn expand(disk_map: &[usize]) -> Vec<Option<u64>> {
@@ -24,13 +28,12 @@ fn checksum(disk: &[Option<u64>]) -> u128 {
         .filter_map(|(index, file_id)| file_id.map(|file_id| index as u128 * u128::from(file_id)))
         .sum()
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        disk_map,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "2333133121414131402",
@@ -38,7 +41,7 @@ fn part_one(
         },
     ]: _,
 ) {
-    let mut disk = expand(&disk_map);
+    let mut disk = expand(&input.disk_map);
 
     if !disk.is_empty() {
         let mut left = 0;
@@ -64,9 +67,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        disk_map,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "2333133121414131402",
@@ -74,8 +75,8 @@ fn part_two(
         },
     ]: _,
 ) {
-    let mut disk = expand(&disk_map);
-    let file_count = disk_map.len().div_ceil(2);
+    let mut disk = expand(&input.disk_map);
+    let file_count = input.disk_map.len().div_ceil(2);
 
     for file_id in (0..file_count).rev().map(|file_id| file_id as u64) {
         let Some(start) = disk.iter().position(|&entry| entry == Some(file_id)) else {

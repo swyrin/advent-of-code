@@ -1,6 +1,5 @@
-use aoc_prelude::counter::Counter;
-use aoc_prelude::num::integer::gcd;
-use macros::{AocInput, aoc, part};
+use counter::Counter;
+use num::integer::gcd;
 
 #[derive(Clone, Debug, Eq, PartialEq, Hash)]
 struct Point(i32, i32);
@@ -37,25 +36,31 @@ impl Segment {
     }
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        lines(
-            x1:i32 "," y1:i32 " -> " x2:i32 "," y2:i32 => Segment {
-                from: Point(x1, y1),
-                to: Point(x2, y2)
-            }
-        )
-    )]
     pub(crate) segments: Vec<Segment>,
 }
-aoc!();
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            segments:lines(
+                x1:i32 "," y1:i32 " -> " x2:i32 "," y2:i32 => Segment {
+                    from: Point(x1, y1),
+                    to: Point(x2, y2)
+                }
+            )
+                => Self { segments }
+        )
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        segments,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -75,7 +80,7 @@ fn part_one(
 ) {
     let mut points: Vec<Point> = vec![];
 
-    for segment in segments {
+    for segment in input.segments {
         if segment.is_straight() {
             points.extend(segment.clone().points());
         }
@@ -88,9 +93,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        segments,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -110,7 +113,7 @@ fn part_two(
 ) {
     let mut points: Vec<Point> = vec![];
 
-    for segment in segments {
+    for segment in input.segments {
         points.extend(segment.clone().points());
     }
 

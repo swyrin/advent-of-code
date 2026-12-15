@@ -1,19 +1,22 @@
-use aoc_prelude::swiss_knife::matrix_traversal::neighbors::adjacent_neighbors;
-use macros::{AocInput, aoc, part};
+use swiss_knife::matrix_traversal::neighbors::adjacent_neighbors;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(digit+))]
     pub(crate) grid: Vec<Vec<usize>>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, grid:lines(digit+) => Self { grid })
+    }
+}
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        grid,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: "2199943210
@@ -25,19 +28,19 @@ fn part_one(
         },
     ]: _,
 ) {
-    let nrows = grid.len();
-    let ncols = grid[0].len();
+    let nrows = input.grid.len();
+    let ncols = input.grid[0].len();
 
     let mut total = 0;
 
     for row in 0..nrows {
         'outer: for col in 0..ncols {
-            let height = grid[row][col];
+            let height = input.grid[row][col];
 
-            let deltas = adjacent_neighbors(&grid, (row, col));
+            let deltas = adjacent_neighbors(&input.grid, (row, col));
 
             for (new_row, new_col) in deltas.iter().step_by(2) {
-                if let Some(r) = grid.get(*new_row)
+                if let Some(r) = input.grid.get(*new_row)
                     && let Some(&v) = r.get(*new_col)
                     && height >= v
                 {

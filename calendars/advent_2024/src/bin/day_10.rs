@@ -1,13 +1,18 @@
 use std::collections::HashMap;
 
-use aoc_prelude::petgraph::graph::{DiGraph, NodeIndex};
-use aoc_prelude::petgraph::visit::Bfs;
-use macros::{AocInput, aoc, part};
+use petgraph::graph::{DiGraph, NodeIndex};
+use petgraph::visit::Bfs;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(rows:lines(string(any_char+)) => to_heights(rows))]
     heights: Vec<Vec<u8>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, rows:lines(string(any_char+)) => Self { heights: to_heights(rows) })
+    }
 }
 
 fn to_heights(rows: Vec<String>) -> Vec<Vec<u8>> {
@@ -102,7 +107,8 @@ fn count_trails(
     memo.insert(node, count);
     count
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

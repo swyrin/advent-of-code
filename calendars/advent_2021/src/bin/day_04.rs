@@ -1,14 +1,20 @@
-use aoc_prelude::swiss_knife::math::linalg::transpose2;
-use macros::{AocInput, aoc, part};
+use swiss_knife::math::linalg::transpose2;
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(section(line(repeat_sep(i32, ","))))]
     pub(crate) calls: Vec<i32>,
-    #[parse(
-        sections(lines(repeat_sep(" " * n:i32 => n, " ")))
-    )]
     pub(crate) boards: Vec<Vec<Vec<i32>>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            calls:section(line(repeat_sep(i32, ",")))
+            boards:sections(lines(repeat_sep(" " * n:i32 => n, " ")))
+                => Self { calls, boards }
+        )
+    }
 }
 
 const MARKER: i32 = -1;
@@ -32,14 +38,12 @@ fn is_valid_bingo(board: Vec<Vec<i32>>) -> bool {
 
     false
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        calls,
-        boards,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -66,8 +70,8 @@ fn part_one(
         },
     ]: _,
 ) {
-    let mut boards = boards.clone();
-    for call in calls {
+    let mut boards = input.boards;
+    for call in input.calls {
         for board in boards.iter_mut() {
             for row in board.iter_mut() {
                 for number in row.iter_mut() {
@@ -94,10 +98,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        calls,
-        boards,
-    }: Input,
+    input: Input,
     [
         Sample {
             input:
@@ -124,11 +125,11 @@ fn part_two(
         },
     ]: _,
 ) {
-    let mut boards = boards.clone();
+    let mut boards = input.boards;
     let mut winning_boards: Vec<usize> = vec![];
     let board_count = boards.len();
 
-    for call in calls {
+    for call in input.calls {
         for (board_index, board) in boards.iter_mut().enumerate() {
             if winning_boards.contains(&board_index) {
                 continue;

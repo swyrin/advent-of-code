@@ -1,14 +1,19 @@
 use std::collections::{HashMap, HashSet};
 
-use aoc_prelude::itertools::Itertools;
-use macros::{AocInput, aoc, part};
+use itertools::Itertools;
 
 type Position = (isize, isize);
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(rows:lines(string(any_char+)) => to_grid(rows))]
     pub(crate) grid: Vec<Vec<char>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text, rows:lines(string(any_char+)) => Self { grid: to_grid(rows) })
+    }
 }
 
 fn to_grid(rows: Vec<String>) -> Vec<Vec<char>> {
@@ -56,7 +61,8 @@ impl Input {
         (0..self.rows()).contains(&row) && (0..self.columns()).contains(&column)
     }
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(

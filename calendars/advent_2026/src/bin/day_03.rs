@@ -1,24 +1,29 @@
 use std::collections::HashSet;
 
-use macros::{AocInput, aoc, part};
-
 #[derive(PartialEq, Eq)]
 pub(crate) enum GridCell {
     Fence,
     Grass,
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(
-        rule cell: GridCell = {
-            "#" => GridCell::Fence,
-            "." => GridCell::Grass
-        };
-
-        lines(cell+)
-    )]
     pub(crate) grid: Vec<Vec<GridCell>>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            rule cell: GridCell = {
+                "#" => GridCell::Fence,
+                "." => GridCell::Grass
+            };
+
+            grid:lines(cell+)
+                => Self { grid }
+        )
+    }
 }
 
 pub(crate) struct Point {
@@ -32,13 +37,11 @@ impl Point {
     }
 }
 
-aoc!();
+macros::aoc!();
 
 #[part]
 fn part_one(
-    Input {
-        grid,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: r"#...#
@@ -125,7 +128,7 @@ fn part_one(
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
-    for (r, row) in grid.iter().enumerate() {
+    for (r, row) in input.grid.iter().enumerate() {
         for (c, value) in row.iter().enumerate() {
             if *value == GridCell::Fence {
                 fences.insert((r as i32, c as i32));
@@ -188,9 +191,7 @@ fn part_one(
 
 #[part]
 fn part_two(
-    Input {
-        grid,
-    }: Input,
+    input: Input,
     [
         Sample {
             input: r"#...#
@@ -268,7 +269,7 @@ fn part_two(
 ) {
     let mut fences: HashSet<(i32, i32)> = HashSet::new();
 
-    for (r, row) in grid.iter().enumerate() {
+    for (r, row) in input.grid.iter().enumerate() {
         for (c, value) in row.iter().enumerate() {
             if *value == GridCell::Fence {
                 fences.insert((r as i32, c as i32));

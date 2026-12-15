@@ -1,5 +1,7 @@
-use aoc_prelude::image::{GrayImage, Luma};
-use macros::{AocInput, aoc, part};
+use image::{GrayImage, Luma};
+
+const SAMPLE_DIMENSIONS: (i64, i64) = (11, 7);
+const ACTUAL_DIMENSIONS: (i64, i64) = (101, 103);
 
 #[derive(Clone, Copy, Debug)]
 struct Robot {
@@ -7,13 +9,35 @@ struct Robot {
     velocity: (i64, i64),
 }
 
-#[derive(AocInput)]
 struct Input {
-    #[parse(lines(
-        "p=" x:i64 "," y:i64 " v=" vx:i64 "," vy:i64
-            => Robot { position: (x, y), velocity: (vx, vy) }
-    ))]
     pub(crate) robots: Vec<Robot>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parse!(text,
+            robots:lines(
+                "p=" x:i64 "," y:i64 " v=" vx:i64 "," vy:i64
+                    => Robot { position: (x, y), velocity: (vx, vy) }
+            )
+                => Self { robots }
+        )
+    }
+}
+
+impl Input {
+    /// The sample room is 11x7 and the real one 101x103: the sample's robots all fit in 11x7.
+    fn dimensions(&self) -> (i64, i64) {
+        if self.robots.iter().all(|robot| {
+            robot.position.0 < SAMPLE_DIMENSIONS.0 && robot.position.1 < SAMPLE_DIMENSIONS.1
+        }) {
+            SAMPLE_DIMENSIONS
+        } else {
+            ACTUAL_DIMENSIONS
+        }
+    }
 }
 
 fn position_at(robot: Robot, seconds: i64, (width, height): (i64, i64)) -> (u32, u32) {
@@ -22,7 +46,8 @@ fn position_at(robot: Robot, seconds: i64, (width, height): (i64, i64)) -> (u32,
         (robot.position.1 + robot.velocity.1 * seconds).rem_euclid(height) as u32,
     )
 }
-aoc!();
+
+macros::aoc!();
 
 #[part]
 fn part_one(
@@ -46,17 +71,12 @@ p=9,5 v=-3,-3",
         },
     ]: _,
 ) {
-    let Input {
-        robots,
-    } = &input;
-
-    // The sample room is 11 wide and 7 tall; the real one is 101 by 103.
-    let (width, height) = if cfg!(test) { (11, 7) } else { (101, 103) };
+    let (width, height) = input.dimensions();
     let mut quadrants = [0_u64; 4];
     let middle_x = (width / 2) as u32;
     let middle_y = (height / 2) as u32;
 
-    for &robot in robots {
+    for &robot in &input.robots {
         let (x, y) = position_at(robot, 100, (width, height));
         let quadrant = match (x.cmp(&middle_x), y.cmp(&middle_y)) {
             (std::cmp::Ordering::Less, std::cmp::Ordering::Less) => Some(0),
@@ -76,18 +96,13 @@ p=9,5 v=-3,-3",
 
 #[part]
 fn part_two(input: Input) {
-    let Input {
-        robots,
-    } = &input;
-
-    // The sample room is 11 wide and 7 tall; the real one is 101 by 103.
-    let (width, height) = if cfg!(test) { (11, 7) } else { (101, 103) };
+    let (width, height) = input.dimensions();
     let seconds = 7000;
 
     for second in 1..=seconds {
         let mut canvas = GrayImage::from_pixel(width as u32, height as u32, Luma([0]));
 
-        for &robot in robots {
+        for &robot in &input.robots {
             let (x, y) = position_at(robot, second, (width, height));
 
             canvas.put_pixel(x, y, Luma([255]));
