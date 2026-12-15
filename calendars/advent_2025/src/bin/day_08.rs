@@ -71,7 +71,8 @@ fn part_one(
     ]: [Sample],
 ) {
     let edges = sorted_edges(&points);
-    let connection_count = if points.len() == 20 { 10 } else { 1000 };
+    // The sample connects its 10 closest pairs; the real input connects 1000.
+    let connection_count = if cfg!(test) { 10 } else { 1000 };
     let mut components = UnionFind::new(points.len());
 
     for &(_, (a, b)) in edges.iter().take(connection_count) {
