@@ -1,16 +1,5 @@
 pub use aoc_parse;
-#[doc(hidden)]
-pub use inventory;
 pub use macros_impl::{AocInput, aoc, part};
-
-#[doc(hidden)]
-#[derive(Clone, Copy)]
-pub struct AocPart {
-    pub name: &'static str,
-    pub run: fn(&str),
-}
-
-inventory::collect!(AocPart);
 
 /// What `aoc!()` brings into scope for the whole file.
 ///

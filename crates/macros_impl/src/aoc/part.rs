@@ -10,6 +10,7 @@ pub fn expand(attribute: TokenStream, item: TokenStream) -> syn::Result<TokenStr
     }
 
     let mut function: ItemFn = syn::parse2(item)?;
+
     let (samples, label) = take_samples(&mut function.sig)?;
     let input_type = input_type(&function)?;
     blanket_output(&mut function);
@@ -101,6 +102,32 @@ fn generate(
         }
     });
 
+    // Only `part_one` and `part_two` run on your input: their runner replaces the do-nothing one of
+    // the same name that `aoc!()` imports through a glob. Any other name is a test-only part.
+    let runner = if matches!(function_name_string.as_str(), "part_one" | "part_two") {
+        let runner_name = Ident::new(&format!("__aoc_run_{function_name}"), Span::call_site());
+
+        quote! {
+            #[doc(hidden)]
+            fn #runner_name(content: &str) -> ::std::option::Option<::std::string::String> {
+                fn answer<T: ::std::fmt::Display>(result: T) -> ::std::string::String {
+                    result.to_string()
+                }
+
+                let input: #input_type = content.parse().unwrap_or_else(|_| {
+                    panic!("Failed to parse input.txt for {}", #function_name_string)
+                });
+
+                ::std::option::Option::Some(answer(#function_name(input)))
+            }
+        }
+    } else {
+        quote! {}
+    };
+
+    // A test-only part is not called outside the tests.
+    let test_only = runner.is_empty().then(|| quote!(#[cfg_attr(not(test), allow(dead_code))]));
+
     let test_module = if tests.is_empty() {
         quote! {
             #[cfg(test)]
@@ -120,33 +147,16 @@ fn generate(
     quote! {
         // `#[part]` requires the input by value, so this lint cannot be acted on.
         #[allow(clippy::needless_pass_by_value)]
+        #test_only
         #function
+
+        #runner
 
         #[doc(hidden)]
         mod #support_name {
             use super::*;
 
             #label
-
-            fn __aoc_assert_display<T: ::std::fmt::Display>(_: &T) {}
-
-            fn run(content: &str) {
-                let input: #input_type = content.parse().unwrap_or_else(|_| {
-                    panic!("Failed to parse input.txt for {}", #function_name_string)
-                });
-
-                let result = super::#function_name(input);
-
-                __aoc_assert_display(&result);
-                println!("Result of {}: {}", #function_name_string, result);
-            }
-
-            ::macros::inventory::submit! {
-                ::macros::AocPart {
-                    name: #function_name_string,
-                    run,
-                }
-            }
 
             #test_module
         }
@@ -175,10 +185,9 @@ mod tests {
         .unwrap()
         .to_string();
 
-        assert!(output.contains("inventory :: submit"));
+        assert!(output.contains("fn __aoc_run_part_one (content : & str)"));
         assert!(output.contains("sample_0"));
         assert!(output.contains("sample_1"));
-        assert!(output.contains("__aoc_assert_display"));
     }
 
     #[test]
@@ -236,6 +245,21 @@ mod tests {
         assert!(output.contains("sample_0"));
         assert!(output.contains("fn part_one (input : Input)"));
         assert!(!output.contains("type Label"), "`_` must not reach the expansion as a type");
+    }
+
+    #[test]
+    fn other_names_are_test_only() {
+        let output = expand(quote! {}, quote! {
+            fn full_sample_test(input: Input, [Sample { input: "1", expected: "1" }]: _) {
+                input.value
+            }
+        })
+        .unwrap()
+        .to_string();
+
+        assert!(output.contains("sample_0"));
+        assert!(!output.contains("__aoc_run_"), "only part_one and part_two run on the input");
+        assert!(output.contains("allow (dead_code)"));
     }
 
     #[test]

@@ -50,7 +50,11 @@ struct Input {
 ### Program definition: `aoc!` & `part` proc macros
 
 You may want to use the `aoc!` macro to not having to write `fn main()`
-with `input.txt` reading and processing every time. This macro alone will collect the `#[part]` functions thanks to the existence of [`inventory`](https://docs.rs/crate/inventory/latest).
+with `input.txt` reading and processing every time. Its `main` runs `part_one`, then `part_two`,
+on your input, skipping whichever is not written yet (like the second part of the last day).
+
+A `#[part]` with any other name is test-only: its samples run under `cargo test`, but it never
+runs on your input.
 
 Each `#[part]` function must:
 

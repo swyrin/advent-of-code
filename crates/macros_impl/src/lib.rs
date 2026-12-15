@@ -5,7 +5,8 @@ mod input;
 
 /// The entry point for everything.
 ///
-/// Calling `aoc!();` alone is enough.
+/// - Calling `aoc!();` alone is enough.
+/// - Its `main` runs `part_one`, then `part_two`, on `input.txt`, skipping a part not written yet.
 #[proc_macro]
 pub fn aoc(input: TokenStream) -> TokenStream {
     aoc::expand::expand(input.into()).unwrap_or_else(|error| error.into_compile_error()).into()
@@ -13,6 +14,7 @@ pub fn aoc(input: TokenStream) -> TokenStream {
 
 /// Registers a solution function and generates its sample tests.
 ///
+/// - `part_one` and `part_two` run on your input; any other name is a test-only part.
 /// - Takes exactly one input type, by value.
 /// - Returns a type that implements [`std::fmt::Display`].
 /// - Without a return type, `-> impl std::fmt::Display` is filled in.

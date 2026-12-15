@@ -15,21 +15,34 @@ pub fn expand(input: TokenStream) -> syn::Result<TokenStream> {
         #[allow(unused_imports)]
         use ::macros::scope::*;
 
-        fn main() {
-            let mut parts = ::macros::inventory::iter::<::macros::AocPart>()
-                .copied()
-                .collect::<Vec<_>>();
-
-            if parts.is_empty() {
-                return;
+        // Do-nothing runners, one per part. A `#[part]` defines its own runner of the same name,
+        // which wins over these because they only arrive through a glob, so a part that is not
+        // written yet (like day 25's second part) is simply skipped.
+        #[doc(hidden)]
+        #[allow(dead_code)]
+        mod __aoc_missing {
+            pub fn __aoc_run_part_one(_: &str) -> ::std::option::Option<::std::string::String> {
+                ::std::option::Option::None
             }
 
-            parts.sort_unstable_by_key(|part| part.name);
+            pub fn __aoc_run_part_two(_: &str) -> ::std::option::Option<::std::string::String> {
+                ::std::option::Option::None
+            }
+        }
 
+        #[allow(unused_imports)]
+        use self::__aoc_missing::*;
+
+        fn main() {
             let content = ::std::fs::read_to_string("input.txt").expect("No input.txt file");
 
-            for part in parts {
-                (part.run)(&content);
+            let parts: [(&str, fn(&str) -> ::std::option::Option<::std::string::String>); 2] =
+                [("part_one", __aoc_run_part_one), ("part_two", __aoc_run_part_two)];
+
+            for (name, run) in parts {
+                if let ::std::option::Option::Some(answer) = run(&content) {
+                    println!("Result of {name}: {answer}");
+                }
             }
         }
     })
@@ -46,7 +59,7 @@ mod tests {
         let output = expand(quote!()).unwrap().to_string();
 
         assert!(output.contains("fn main"));
-        assert!(output.contains("inventory :: iter"));
+        assert!(output.contains("__aoc_run_part_two"));
         assert!(output.contains("use :: macros :: scope :: *"), "`Sample` must be in scope");
     }
 
