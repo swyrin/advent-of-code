@@ -14,7 +14,7 @@ pub fn aoc(input: TokenStream) -> TokenStream {
 
 /// Registers a solution function and generates its sample tests.
 ///
-/// - `part_one` and `part_two` run on your input; any other name is a test-only part.
+/// - Must be named `part_one` or `part_two`; any other name is a compile error.
 /// - Takes exactly one input type, by value.
 /// - Returns a type that implements [`std::fmt::Display`].
 /// - Without a return type, `-> impl std::fmt::Display` is filled in.
