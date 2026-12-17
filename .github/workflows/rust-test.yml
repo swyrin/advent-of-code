@@ -11,9 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: dtolnay/rust-toolchain@nightly
-        with:
-          components: clippy,rustfmt
+      - run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
 
