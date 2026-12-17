@@ -1,5 +1,5 @@
-use range_set_blaze::RangeSetBlaze;
 use macros::aoc_parse::{Parser, parser};
+use range_set_blaze::RangeSetBlaze;
 
 #[derive(Clone, Copy)]
 enum Condition {
