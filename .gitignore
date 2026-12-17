@@ -6,3 +6,7 @@
 # Advent of Code
 **/input.txt
 images/
+
+# Advent of Code session token, read by `cargo aoc`
+.session
+.env
