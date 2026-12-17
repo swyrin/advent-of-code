@@ -1,21 +1,21 @@
 # My Advent of Code archives
 
-This repository is my Advent of Code solutions, hopefully in Rust.
+This repository is my Advent of Code submissions in Rust.
 
 ## What's inside?
 
-- `calendars/advent_[year]/day_[day].rs` - Submissions.
-- `examples/template.rs` - Scaffold for new submissions.
-
-## Which years are included?
-
-- [ ] 2021 (in-progress)
-- [x] 2024 (quited after D14)
-- [x] 2025
+- `crates/*` - cursed collection.
+- `calendars/[year]/src/bin/day_[dd].rs` - Submissions.
 
 Below are boring things, you have been warned.
 
 -----------------------
+
+## Cooking a day
+
+`cargo aoc new` + more.
+
+(or `cargo aoc --help`)
 
 ## The manual to use Swyrin-branded macros
 
@@ -25,75 +25,117 @@ Below are boring things, you have been warned.
 Random things I made for my AoC training in Rust:tm:, and felt like it deserves its own traction.
 
 > [!NOTE]
-> If reading is not something you can do, there exists `examples/template.rs`, or the "Minimum working code" at the
-> bottom of this page
+> If reading is not something you can do, there exists the "Minimum working code" at the bottom of this page
 
-### Input definition: `AocInput` derive macro
+### Input struct definition
 
-Inspired by [`serde`](https://lib.rs/crates/serde) syntax & powered by [`aoc_parse`](https://lib.rs/crates/aoc-parse)
-crate.
+A normal Rust struct with mandatory [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html),
+enforced by `#[part]`-ed functions.
 
-> [!WARNING]
-> The implementation of this one is VERY ATROCIOUS since AoC input varies a lot, so everything in this macro is just
-> whack-a-mole game.
->
-> If it doesn't work, perform manual [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html).
+> [!NOTE]
+> You should consider using [`aoc_parse`](https://lib.rs/crates/aoc-parse) to speed up the process of input parsing. However, whatever you are doing inside [`<FromStr>.from_str`](https://doc.rust-lang.org/std/str/trait.FromStr.html#tymethod.from_str) is outside of my concern.
+
+For an input like this one, 2021 day 13's sample:
+
+```text
+6,10
+0,14
+9,10
+0,3
+10,4
+4,11
+6,0
+6,12
+4,1
+0,13
+10,12
+3,4
+3,0
+8,4
+1,10
+2,14
+8,10
+9,0
+
+fold along y=7
+fold along x=5
+```
 
 ```rust
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(u32+))]
-    pub(crate) numbers: Vec<u32>
+    dots: Vec<Point>,
+    folds: Vec<Fold>,
+}
+
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parser!(
+            dots:section(lines(x:u32 "," y:u32 => Point { x, y }))
+            folds:section(lines(...))
+                => Self { dots, folds }
+        ).parse(text)
+    }
 }
 ```
 
-### Program definition: `aoc!` & `part` proc macros
+### Program definition
 
-You may want to use the `aoc!` macro to not having to write `fn main()`
-with `input.txt` reading and processing every time. This macro alone will collect the `#[part]` functions thanks to the existence of [`inventory`](https://docs.rs/crate/inventory/latest).
+There exists `aoc!` macro for you to not having to write `fn main()` boilerplates (file reading, part function calling)
 
-Each `#[part]` function must:
+> [!CAUTION]
+> `#[part]`-ed functions must have the name `part_one` or `part_two`, or else it will be a compilation error.
 
-- Not:
-  - `extern "C"` because why would you do that?
-  - `unsafe`, ensured(TM) by Clippy
-  - `async`
-  - `const`, [I am not stuttering](https://doc.rust-lang.org/reference/const_eval.html#const-functions)
-  - Having generic, like `part_one<T>(input: &T)`, had enough w/ lifetimes.
-  - Having variadic, like `part_one(input: &Input)`
-- Have ONE parameter, that is borrowed input type.
-- The input type must [`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html)
-  - `#[derive(AocInput)]` will do that one for you.
-- The return value of that function must [`impl std::fmt::Display`](https://doc.rust-lang.org/std/fmt/trait.Display.html)
+Each `#[part]` function must take ONE, OWNED type that satisfies
+[`impl std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html).
 
-Each `#[part]` will:
+And in turn:
 
-- Generate a `#[cfg(test)] mod tests`
-- Collect its sample tests from `#[sample(...)]`s placed
-  underneath & write directly to that module.
+- `-> impl std::fmt::Display` is waived in the declaration.
+- Support for sample test is provided as the "fake argument" after the `input`.
+
+### Imports
+
+To speed up development, `aoc!()` implicitly `use` these following crates:
+
+- `kitchensink::*`
+- [`aoc_parse::prelude::*`](https://docs.rs/aoc-parse/latest/aoc_parse/prelude/index.html)
+- [`aoc_parse::ParseError`](https://docs.rs/aoc-parse/latest/aoc_parse/struct.ParseError.html)
+- [`std::str::FromStr`](https://doc.rust-lang.org/std/str/trait.FromStr.html)
+- `aoc_parse::parser`
+- `macros::{part, Sample}`
 
 ### Minimum working code
 
 ```rust
-use macros::{AocInput, aoc, part, sample};
-
-#[derive(AocInput)]
 struct Input {
-    #[parse(line(u32+))]
-    pub(crate) numbers: Vec<u32>
+    numbers: Vec<u32>,
 }
 
-aoc!();
+impl FromStr for Input {
+    type Err = ParseError;
+
+    fn from_str(text: &str) -> Result<Self, Self::Err> {
+        parser!(numbers:line(repeat_sep(u32, " ")) => Self { numbers }).parse(text)
+    }
+}
+
+macros::aoc!();
 
 #[part]
-#[sample(input = "1", expected = "1")]
-#[sample(input = "2", expected = "2")]
-fn part_one(input: &Input) -> impl std::fmt::Display {
+fn part_one(
+    input: Input,
+    [
+        Sample { input: "1 2", expected: "1" },
+        Sample { input: "2 3", expected: "2" },
+    ]: [Sample],
+) {
     input.numbers[0]
 }
 
 #[part]
-fn part_two(input: &Input) -> impl std::fmt::Display {
+fn part_two(input: Input) {
     input.numbers.len()
 }
 ```
