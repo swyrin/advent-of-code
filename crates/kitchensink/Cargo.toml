@@ -1,0 +1,19 @@
+[package]
+name = "kitchensink"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license-file.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+counter = "0.7.1"
+geo = "0.33.1"
+good_lp = { version = "1.15.3", default-features = false, features = ["microlp"] }
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+itertools = "0.15.0"
+num = "0.4.3"
+pathfinding = "4.17.0"
+petgraph = "0.8.3"
+range-set-blaze = { version = "0.7.0", default-features = false }

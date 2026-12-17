@@ -1,0 +1,13 @@
+[package]
+name = "advent_2026"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+license-file.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+kitchensink.workspace = true
+macros.workspace = true
+macros_impl.workspace = true

@@ -12,7 +12,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 name = "advent_2021"
 version = "0.1.0"
 dependencies = [
- "aoc_prelude",
+ "kitchensink",
  "macros",
  "macros_impl",
 ]
@@ -21,7 +21,7 @@ dependencies = [
 name = "advent_2024"
 version = "0.1.0"
 dependencies = [
- "aoc_prelude",
+ "kitchensink",
  "macros",
  "macros_impl",
 ]
@@ -30,7 +30,7 @@ dependencies = [
 name = "advent_2025"
 version = "0.1.0"
 dependencies = [
- "aoc_prelude",
+ "kitchensink",
  "macros",
  "macros_impl",
 ]
@@ -39,16 +39,7 @@ dependencies = [
 name = "advent_2026"
 version = "0.1.0"
 dependencies = [
- "aoc_prelude",
- "macros",
- "macros_impl",
-]
-
-[[package]]
-name = "advent_of_code"
-version = "0.1.0"
-dependencies = [
- "aoc_prelude",
+ "kitchensink",
  "macros",
  "macros_impl",
 ]
@@ -78,22 +69,8 @@ dependencies = [
  "num-bigint",
  "num-traits",
  "regex",
- "thiserror",
+ "thiserror 1.0.69",
  "tuple_utils",
-]
-
-[[package]]
-name = "aoc_prelude"
-version = "0.1.0"
-dependencies = [
- "counter",
- "geo",
- "good_lp",
- "image",
- "itertools 0.15.0",
- "num",
- "petgraph",
- "range-set-blaze",
 ]
 
 [[package]]
@@ -189,6 +166,18 @@ name = "crossbeam-utils"
 version = "0.8.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d0a5c400df2834b80a4c3327b3aad3a4c4cd4de0629063962b03235697506a28"
+
+[[package]]
+name = "deprecate-until"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9d0795c0c5b2cab72b80d75b5cb08bde679e616c67e954669a2476668319ac3a"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "semver",
+ "syn 2.0.111",
+]
 
 [[package]]
 name = "earcut"
@@ -438,15 +427,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "inventory"
-version = "0.3.24"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a4f0c30c76f2f4ccee3fe55a2435f691ca00c0e4bd87abe4f4a851b1d4dac39b"
-dependencies = [
- "rustversion",
-]
-
-[[package]]
 name = "itertools"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -477,6 +457,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "kitchensink"
+version = "0.1.0"
+dependencies = [
+ "counter",
+ "geo",
+ "good_lp",
+ "image",
+ "itertools 0.15.0",
+ "num",
+ "pathfinding",
+ "petgraph",
+ "range-set-blaze",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -499,7 +494,7 @@ name = "macros"
 version = "0.1.0"
 dependencies = [
  "aoc-parse",
- "inventory",
+ "kitchensink",
  "macros_impl",
 ]
 
@@ -509,7 +504,7 @@ version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.6",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -652,6 +647,19 @@ name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
+
+[[package]]
+name = "pathfinding"
+version = "4.17.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1cf9910d63319d549898eb88a592472cb263891b9a23f448b72381914d502159"
+dependencies = [
+ "deprecate-until",
+ "indexmap",
+ "num-traits",
+ "rustc-hash",
+ "thiserror 2.0.21",
+]
 
 [[package]]
 name = "petgraph"
@@ -832,10 +840,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "rustc-hash"
+version = "2.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
+
+[[package]]
 name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "semver"
+version = "1.0.28"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
 
 [[package]]
 name = "serde"
@@ -934,9 +954,9 @@ dependencies = [
 
 [[package]]
 name = "syn"
-version = "3.0.6"
+version = "3.0.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee"
+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -949,7 +969,16 @@ version = "1.0.69"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
 dependencies = [
- "thiserror-impl",
+ "thiserror-impl 1.0.69",
+]
+
+[[package]]
+name = "thiserror"
+version = "2.0.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+dependencies = [
+ "thiserror-impl 2.0.21",
 ]
 
 [[package]]
@@ -961,6 +990,17 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.111",
+]
+
+[[package]]
+name = "thiserror-impl"
+version = "2.0.21"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
 ]
 
 [[package]]

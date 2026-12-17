@@ -1,9 +1,13 @@
 [package]
 name = "macros"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
+publish.workspace = true
+license-file.workspace = true
+repository.workspace = true
+authors.workspace = true
 
 [dependencies]
 aoc-parse = "0.2.18"
-inventory = "0.3.24"
+kitchensink = { workspace = true }
 macros_impl = { workspace = true }

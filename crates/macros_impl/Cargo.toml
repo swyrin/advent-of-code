@@ -1,12 +1,16 @@
 [package]
 name = "macros_impl"
 version = "0.1.0"
-edition = "2024"
+edition.workspace = true
+publish.workspace = true
+license-file.workspace = true
+repository.workspace = true
+authors.workspace = true
 
 [dependencies]
 proc-macro2 = "1.0.107"
 quote = "1.0.47"
-syn = { version = "3.0.6", features = ["full"] }
+syn = { version = "3.0.6", default-features = false, features = ["full", "parsing", "printing", "proc-macro"] }
 
 [lib]
 proc-macro = true

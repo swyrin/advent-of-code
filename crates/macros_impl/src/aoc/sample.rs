@@ -1,89 +1,59 @@
-use proc_macro2::Span;
-use syn::parse::{Parse, ParseStream};
-use syn::{Attribute, Error, Expr, LitStr, Result, parse_quote};
+use proc_macro2::TokenStream;
+use quote::quote;
+use syn::{Error, FnArg, Pat, Path, Signature, Type};
 
-pub(crate) const SAMPLE_MARKER: &str = "__aoc_part_sample";
-
-/// Represent a sample test of an Advent of Code part.
+/// One sample of a `#[part]`, taken out of its signature.
 pub struct Sample {
-    /// A literal `&str` of input.
-    pub input: LitStr,
-
-    /// A literal `&str` of expected output.
-    pub expected: Expr,
+    /// The `Sample { input, expected }` pattern, reused as an expression in the sample's test.
+    pub literal: TokenStream,
 }
 
-impl Parse for Sample {
-    fn parse(input: ParseStream<'_>) -> Result<Self> {
-        let mut sample_input = None;
-        let mut expected = None;
-
-        while !input.is_empty() {
-            let name: syn::Ident = input.parse()?;
-            input.parse::<syn::Token![=]>()?;
-
-            match name.to_string().as_str() {
-                "input" => {
-                    if sample_input.is_some() {
-                        return Err(Error::new(name.span(), "duplicate `input`"));
-                    }
-
-                    sample_input = Some(input.parse::<LitStr>()?);
-                },
-
-                "expected" => {
-                    if expected.is_some() {
-                        return Err(Error::new(name.span(), "duplicate `expected`"));
-                    }
-
-                    expected = Some(input.parse::<Expr>()?);
-                },
-
-                _ => {
-                    return Err(Error::new(name.span(), "expected `input` or `expected`"));
-                },
-            }
-
-            if input.peek(syn::Token![,]) {
-                input.parse::<syn::Token![,]>()?;
-            }
-        }
-
-        Ok(Self {
-            input: sample_input
-                .ok_or_else(|| Error::new(Span::call_site(), "missing `input = ...`"))?,
-
-            expected: expected
-                .ok_or_else(|| Error::new(Span::call_site(), "missing `expected = ...`"))?,
-        })
+pub fn take_samples(signature: &mut Signature) -> syn::Result<(Vec<Sample>, Option<Type>)> {
+    if signature.inputs.len() != 2 || !signature.inputs.last().is_some_and(is_samples) {
+        return Ok((Vec::new(), None));
     }
-}
 
-pub fn mark_for_expansion(attrs: &mut Vec<Attribute>) {
-    let original = std::mem::take(attrs);
-    let marker = syn::Ident::new(SAMPLE_MARKER, proc_macro2::Span::call_site());
+    let mut inputs = std::mem::take(&mut signature.inputs).into_iter().collect::<Vec<_>>();
+    let samples = inputs.pop().unwrap();
+    signature.inputs = inputs.into_iter().collect();
 
-    *attrs = original
+    let FnArg::Typed(samples) = samples else {
+        return Err(Error::new_spanned(samples, "expected `[Sample { ... }, ...]: [Sample]`"));
+    };
+
+    let label = *samples.ty;
+
+    let patterns = match *samples.pat {
+        Pat::Slice(slice) => slice.elems.into_iter().collect::<Vec<_>>(),
+        pattern => vec![pattern],
+    };
+
+    let samples = patterns
         .into_iter()
-        .flat_map(|attr| {
-            if attr.path().is_ident("sample") {
-                vec![attr, parse_quote!(#[#marker])]
-            } else {
-                vec![attr]
-            }
+        .map(|pattern| match &pattern {
+            Pat::Struct(sample) if sample.rest.is_none() && is_sample(&sample.path) => Ok(Sample {
+                literal: quote! { { use ::macros::Sample; #pattern } },
+            }),
+            _ => {
+                Err(Error::new_spanned(&pattern, "expected `Sample { input: ..., expected: ... }`"))
+            },
         })
-        .collect();
+        .collect::<syn::Result<Vec<_>>>()?;
+
+    Ok((samples, Some(label)))
 }
 
-/// Collect sample tests.
-pub fn extract_samples(attrs: &[Attribute]) -> Result<Vec<Sample>> {
-    let mut samples = Vec::new();
+/// Whether a parameter is written as samples: `[...]: [Sample]` or `Sample { ... }: Sample`.
+pub fn is_samples(argument: &FnArg) -> bool {
+    let FnArg::Typed(argument) = argument else { return false };
 
-    for attr in attrs.iter() {
-        if attr.path().is_ident("sample") {
-            samples.push(attr.parse_args::<Sample>()?);
-        }
+    match argument.pat.as_ref() {
+        Pat::Slice(_) => true,
+        Pat::Struct(sample) => is_sample(&sample.path),
+        _ => false,
     }
+}
 
-    Ok(samples)
+fn is_sample(path: &Path) -> bool {
+    path.segments.last().is_some_and(|segment| segment.ident == "Sample")
 }

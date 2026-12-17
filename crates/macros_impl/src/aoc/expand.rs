@@ -11,21 +11,38 @@ pub fn expand(input: TokenStream) -> syn::Result<TokenStream> {
     }
 
     Ok(quote! {
-        fn main() {
-            let mut parts = ::macros::inventory::iter::<::macros::AocPart>()
-                .copied()
-                .collect::<Vec<_>>();
+        #[allow(unused_imports)]
+        use ::macros::scope::*;
 
-            if parts.is_empty() {
+        #[doc(hidden)]
+        #[allow(dead_code)]
+        mod __aoc_missing {
+            pub const __AOC_PART_ONE: ::std::option::Option<fn(&str) -> ::std::string::String> =
+                ::std::option::Option::None;
+            pub const __AOC_PART_TWO: ::std::option::Option<fn(&str) -> ::std::string::String> =
+                ::std::option::Option::None;
+        }
+
+        #[allow(unused_imports)]
+        use self::__aoc_missing::*;
+
+        fn main() {
+            let parts = [("part_one", __AOC_PART_ONE), ("part_two", __AOC_PART_TWO)];
+
+            if parts.iter().all(|(_, run)| run.is_none()) {
                 return;
             }
 
-            parts.sort_unstable_by_key(|part| part.name);
+            // `cargo aoc run` passes the day's input; a bare `cargo run` reads `input.txt`.
+            let path = ::std::env::args().nth(1).unwrap_or_else(|| "input.txt".to_owned());
 
-            let content = ::std::fs::read_to_string("input.txt").expect("No input.txt file");
+            let content = ::std::fs::read_to_string(&path)
+                .unwrap_or_else(|error| panic!("cannot read {path}: {error}"));
 
-            for part in parts {
-                (part.run)(&content);
+            for (name, run) in parts {
+                if let ::std::option::Option::Some(run) = run {
+                    println!("Result of {name}: {}", run(&content));
+                }
             }
         }
     })
@@ -38,24 +55,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn properly_generates_registry_runner() {
+    fn expands_only_when_empty() {
         let output = expand(quote!()).unwrap().to_string();
 
-        assert!(output.contains("fn main"));
-        assert!(output.contains("inventory :: iter"));
-    }
+        assert!(output.contains("fn main") && output.contains("__AOC_PART_TWO"));
+        assert!(output.contains("use :: macros :: scope :: *"), "`Sample` must be in scope");
 
-    #[test]
-    fn nonempty_input_errors() {
-        let error = expand(quote! {
-            fn helper() {}
-        })
-        .unwrap_err();
-
-        assert!(
-            error
-                .to_string()
-                .contains("annotate part functions with #[part], not inside aoc!{} macro!")
-        );
+        let error = expand(quote! { fn helper() {} }).unwrap_err().to_string();
+        assert!(error.contains("annotate part functions with #[part], not inside aoc!{} macro!"));
     }
 }
